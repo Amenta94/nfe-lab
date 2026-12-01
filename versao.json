@@ -1,4 +1,4 @@
 {
- "build": "2026-11-12.7",
- "nota": "Relatório por tag: chave de acesso e números longos agora colam como texto no Excel (sem 4,32E+43)."
+ "build": "2026-12-01.1",
+ "nota": "Novo: botão \"Explicar esta nota\" no detalhe (descreve a operação e o que conferir) e visão \"Produtos\" separada por emitente, com CFOP/CST/alíquotas/ICMS-ST/preços e destaque de tributação divergente."
 }

@@ -1084,6 +1084,20 @@ html.thx,html.thx *{transition:background-color .3s var(--ease),border-color .3s
 #vbar .vb-p{width:140px;height:6px;border-radius:4px;background:rgba(127,127,127,.25);overflow:hidden}
 #vbar .vb-p i{display:block;height:100%;width:0;background:#2f6fed;transition:width .15s}
 .vmore{width:100%;margin:8px 0}
+
+.exbtn{margin-left:auto}
+.exbox{margin:10px 14px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.exh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:14px}
+.extg{margin:2px 0 6px}.extag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:8px;margin:0 6px 5px 0;background:rgba(40,100,200,.12);color:#1f4f9a}
+.extag.ok{background:rgba(11,122,85,.13);color:#0b6a49}.extag.at{background:rgba(190,130,20,.16);color:#8a5a00}.extag.er{background:rgba(200,50,50,.14);color:#a02020}
+.exp{margin:4px 0 8px;font-size:13.5px;line-height:1.55}.exlb{font-size:12px;color:var(--mut,#667);margin:8px 0 2px}
+.exck{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.45}.exi{width:16px;flex:none;text-align:center}
+.exok .exi{color:#0b7a55}.exat .exi{color:#b7791f}.exer .exi{color:#c0392b}.exin .exi{color:#667}.exsub{font-size:12px;color:var(--mut,#667)}
+.exfoot{margin-top:8px;font-size:11.5px;color:var(--mut,#667)}
+.prt tr.preh td{background:var(--panel2,#f3f5f4);font-size:12.5px;position:sticky;top:30px}
+.prt tr.prrow.dv td{background:rgba(190,130,20,.13)}.prt td.n,.prt th.n{text-align:right}
+.prt td{white-space:normal;max-width:260px}.prdt td{background:var(--panel2,#f7f8f7);white-space:normal}
+.prbox{padding:6px 4px}.prvt{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0}.prvt th,.prvt td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 </style>
 <script>window.LU={"plus": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>", "minus": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg>", "paste": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/></svg>", "spark": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z\"/><path d=\"M19 17v4M17 19h4\"/></svg>", "trash": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg>", "sheet": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M3 15h18M9 3v18\"/></svg>", "filedown": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z\"/><path d=\"M14 2v5h6\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/></svg>", "dl": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M12 15V3\"/></svg>", "cols": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M12 3v18\"/></svg>", "max": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M9 21H3v-6\"/><path d=\"M21 3l-7 7\"/><path d=\"M3 21l7-7\"/></svg>", "min": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 14h6v6\"/><path d=\"M20 10h-6V4\"/><path d=\"m14 10 7-7\"/><path d=\"m3 21 7-7\"/></svg>", "copy": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>", "search": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/></svg>", "help": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg>", "sun": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg>", "moon": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg>", "monitor": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg>", "fit": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m18 8 4 4-4 4\"/><path d=\"M2 12h20\"/><path d=\"m6 8-4 4 4 4\"/></svg>", "x": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg>", "panel": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 3v18\"/></svg>", "list": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/></svg>", "chev": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg>", "back": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg>", "cloud": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 13v8\"/><path d=\"m8 17 4 4 4-4\"/><path d=\"M4.39 15.66A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24\"/></svg>", "alert": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4M12 17h.01\"/></svg>", "link": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg>", "check": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>", "folder": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/><path d=\"m9 13 3 3 3-3\"/><path d=\"M12 8v8\"/></svg>", "key": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"7.5\" cy=\"15.5\" r=\"5.5\"/><path d=\"m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3\"/></svg>"};
 window.portalTag=function(ch){ch=String(ch||'').replace(/\D/g,'');return ch.length===50?'nfse':ch.substr(20,2)};
@@ -2969,6 +2983,8 @@ $('#btnCopyOk').onclick=()=>copyText(S.keys.filter(k=>k.ok).map(k=>k.k).join('\n
 $('#btnCsvKeys').onclick=()=>{const c=csvKeys();saveFile('chaves_validadas.csv',c,c)};
 render();
 (async()=>{try{if(window.claude&&claude.use){DL=await claude.use('downloads')}}catch(e){DL=null}refreshButtons()})();
+const inClaude=()=>{try{return window.top!==window.self}catch(e){return true}};
+const PA_MSG_IFRAME='A Pasta automática não funciona aqui dentro do Claude (o Chrome bloqueia pastas em página incorporada). Abra o NF-e Lab pelo arquivo index.html ou pelo link instalado/hospedado (GitHub Pages) no Chrome ou Edge do computador e clique de novo.';
 
 /* ===================== Pasta automática: importa sozinho os XML novos que chegarem numa pasta (ex.: Downloads) ===================== */
 const PA={h:null,on:false,start:0,seen:new Set(),timer:null,name:''};
@@ -2979,13 +2995,15 @@ function paTrocaBtns(){document.querySelectorAll('[data-pasta]').forEach(b=>{let
   if(!n||!n.hasAttribute('data-pastatroca')){n=document.createElement('button');n.className='btn pastatroca';n.setAttribute('data-pastatroca','');n.title='Escolher outra pasta para a Pasta automática';n.innerHTML=LU.folder+'<span class="tx">Trocar pasta</span>';b.after(n)}
   n.style.display=PA.h?'':'none'})}
 async function paTrocar(){
-  if(!window.showDirectoryPicker){toast(inClaude()?'Dentro do Claude o navegador não permite vigiar pastas. Use o NF-e Lab pelo arquivo ou pelo link instalado.':'Este navegador não permite vigiar pastas. Use o Chrome ou o Edge no computador.');return}
+  if(inClaude()||!window.showDirectoryPicker){toast(inClaude()?'Dentro do Claude não dá para vigiar a pasta sozinha. Escolha a pasta: importo todos os XML dela agora (para vigiar sozinho, abra o app pelo arquivo/link).':'Este navegador não permite vigiar pastas. Use o Chrome ou o Edge no computador.');if(inClaude())paDirInput().click();return}
+  if(false){toast(inClaude()?'Dentro do Claude o navegador não permite vigiar pastas. Use o NF-e Lab pelo arquivo ou pelo link instalado.':'Este navegador não permite vigiar pastas. Use o Chrome ou o Edge no computador.');return}
   try{
     const h=await window.showDirectoryPicker({id:'nfelab-xml-'+Date.now()%1000,mode:'read',startIn:PA.h||'downloads'});
     paStop();PA.h=h;PA.name=h.name;await paSave(h);const n=await paRun();
     toast(`Pasta trocada para "${h.name}"`+(n?`: ${n} arquivo(s) lido(s).`:'. Todo XML que chegar nela entra sozinho aqui.'));
   }catch(e){
     if(e&&e.name==='AbortError')return;
+    if(inClaude()&&e&&e.name==='SecurityError'){toast(PA_MSG_IFRAME);return}
     if(e&&(e.name==='SecurityError'||/blocked|system files|bloque/i.test(e.message||'')))toast('O navegador não deixa vigiar essa pasta inteira. Crie uma pasta dentro dela (ex.: Downloads\\XML SEFAZ) e escolha essa.');
     else toast('Não consegui abrir a pasta: '+(e&&e.message||e));
   }
@@ -3011,11 +3029,11 @@ async function paTick(){
       novos.push(f);
     }
     if(novos.length){
-      await handleFiles(novos);
+      try{await handleFiles(novos)}catch(er){console.error(er);toast('Pasta automática: erro ao importar ('+(er&&er.message||er)+'). Os arquivos foram lidos mas houve falha ao processar.');return}
       toast(`${novos.length} arquivo(s) da pasta "${PA.name}" entraram no app: ${novos.slice(0,2).map(f=>f.name).join(', ')}${novos.length>2?'…':''}`);
     }
     PA.erro=0;
-  }catch(e){if(++PA.erro>=3){paStop();toast('Perdi o acesso à pasta automática. Clique em "Retomar pasta automática".')}}
+  }catch(e){console.warn('pasta',e);PA.lastErr=e;if(++PA.erro>=3){paStop();toast('Perdi o acesso à pasta automática ('+(e&&(e.name+': '+e.message)||e)+'). Clique em "Retomar pasta automática" e autorize de novo; se a pasta foi movida/renomeada, use "Trocar pasta".')}}
   finally{PA.busy=false}
 }
 async function paRun(){PA.on=true;PA.seen=new Set();PA.erro=0;clearInterval(PA.timer);paBtn();
@@ -3025,7 +3043,8 @@ async function paImportarExistentes(){if(!PA.h)return;PA.seen=new Set();await pa
 function paStop(){PA.on=false;clearInterval(PA.timer);paBtn()}
 async function paLigar(){
   if(PA.on){paStop();toast('Pasta automática desligada.');return}
-  if(!window.showDirectoryPicker){toast(inClaude()?'Dentro do Claude o navegador não permite vigiar pastas. Use o NF-e Lab pelo arquivo ou pelo link instalado.':'Este navegador não permite vigiar pastas. Use o Chrome ou o Edge no computador.');return}
+  if(inClaude()||!window.showDirectoryPicker){toast(inClaude()?'Dentro do Claude não dá para vigiar a pasta sozinha. Escolha a pasta: importo todos os XML dela agora (para vigiar sozinho, abra o app pelo arquivo/link).':'Este navegador não permite vigiar pastas. Use o Chrome ou o Edge no computador.');if(inClaude())paDirInput().click();return}
+  if(false){toast(inClaude()?'Dentro do Claude o navegador não permite vigiar pastas. Use o NF-e Lab pelo arquivo ou pelo link instalado.':'Este navegador não permite vigiar pastas. Use o Chrome ou o Edge no computador.');return}
   try{
     if(PA.h){const p=await PA.h.requestPermission({mode:'read'});if(p==='granted'){const n=await paRun();toast(`Vigiando a pasta "${PA.name}": ${n} arquivo(s) lido(s); os novos entram sozinhos.`);return}}
     const h=await window.showDirectoryPicker({id:'nfelab-xml',mode:'read',startIn:'downloads'});
@@ -3033,6 +3052,7 @@ async function paLigar(){
     if(!n)toast(`Pronto! Vigiando a pasta "${h.name}" (ainda sem XML). Todo XML que chegar nela entra sozinho aqui.`);
   }catch(e){
     if(e&&e.name==='AbortError')return;
+    if(inClaude()&&e&&e.name==='SecurityError'){toast(PA_MSG_IFRAME);return}
     if(e&&(e.name==='SecurityError'||/blocked|system files|bloque/i.test(e.message||'')))toast('O navegador não deixa vigiar essa pasta inteira. Crie uma pasta dentro dela (ex.: Downloads\\XML SEFAZ), escolha essa pasta aqui e configure o navegador para salvar os downloads nela.');
     else toast('Não consegui abrir a pasta: '+(e&&e.message||e));
   }
@@ -3042,11 +3062,23 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-pasta]')){e.pre
   const h=await paLoad();if(!h){paBtn();return}
   PA.h=h;PA.name=h.name;
   try{if((await h.queryPermission({mode:'read'}))==='granted'){paRun();return}}catch(e){}
-  paBtn();
+  paBtn();setTimeout(()=>toast(`Pasta automática pausada: clique em "Retomar pasta automática" para autorizar a pasta "${PA.name}" de novo (o Chrome pede isso a cada sessão).`),1500);
 })();
 /* entrar no app sem documentos (área de trabalho vazia) */
 document.addEventListener('click',e=>{if(e.target.closest('[data-enter]')){S.enter=true;try{localStorage.setItem('nfelab-enter','1')}catch(x){}render()}});
 try{if(localStorage.getItem('nfelab-enter')==='1'){S.enter=true;render()}}catch(e){}
+
+/* alternativa que funciona até dentro do Claude: importar TODOS os XML/ZIP de uma pasta de uma vez (não vigia sozinha) */
+function paDirInput(){
+  let i=document.getElementById('paDirInp');
+  if(!i){i=document.createElement('input');i.type='file';i.id='paDirInp';i.hidden=true;i.multiple=true;i.setAttribute('webkitdirectory','');i.setAttribute('directory','');document.body.appendChild(i);
+    i.addEventListener('change',async()=>{
+      const L=[...i.files].filter(f=>/\.(xml|zip|txt)$/i.test(f.name)&&f.size);i.value='';
+      if(!L.length){toast('Nenhum XML/ZIP encontrado nessa pasta.');return}
+      toast(`Importando ${L.length.toLocaleString('pt-BR')} arquivo(s) da pasta…`);
+      await handleFiles(L);
+    })}
+  return i}
 /* ===================== Baixar XML pela chave (sem instalar nada): Portal Nacional NF-e, SVRS e NFS-e nacional ===================== */
 const PC={m:null,txt:''};
 const PC_MOD={'55':'NF-e','65':'NFC-e','57':'CT-e','67':'CT-e OS','58':'MDF-e','62':'NFCom','66':'NF3e','63':'BP-e'};
@@ -4289,6 +4321,383 @@ function rlCopiar(){
 const rlLongo=v=>/^\d{12,}$/.test(v)||/^0\d+$/.test(v);
 
 /* =====================================================================
+   EXPLICAR ESTA NOTA  +  VISÃO POR PRODUTO (separada por emitente)
+   ===================================================================== */
+const EX_ST=['10','30','70','201','202','203'],EX_RET=['60','500'],EX_TRIB=['00','10','20','51','70','90'];
+const EX_UFSSE=['SP','RJ','MG','PR','SC','RS'];
+const exNum=v=>(v==null||v===''||isNaN(v))?'—':Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const exMoeda=v=>'R$ '+exNum(v);
+
+/* ---------- classificação da operação pelo CFOP ---------- */
+function exCat(cf,d){
+  const s=String(cf||'').slice(1),n=+s,fin=d.ide&&d.ide.finNFe;
+  if(fin==='4'||(typeof CFOP_DEV!=='undefined'&&CFOP_DEV.has(s)))return'devolucao';
+  if(n>=151&&n<=159||n===408||n===409||n===552||n===557)return'transf';
+  if(n===910)return'bonif';if(n===911)return'amostra';
+  if(n===901||n===924)return'remind';if(n===902||n===903||n===925)return'retind';
+  if(n===915)return'remconserto';if(n===916)return'retconserto';
+  if(n===912)return'demo';if(n===913)return'retdemo';
+  if(n===905)return'remdep';if(n===906||n===907)return'retdep';
+  if(n===917)return'consig';if(n===918||n===919)return'devconsig';
+  if(n===904)return'forae';if(n===908||n===909)return'comodato';
+  if(n===920||n===921)return'vasilhame';
+  if(n===949)return'outras';
+  if(n>=101&&n<=129||n>=401&&n<=410||n===501||n===502||n===504||n===505||n===551)return'venda';
+  if(n>=201&&n<=213)return'devolucao';
+  return'outras';
+}
+const EX_CAT={
+ venda:['Venda','Venda de mercadoria'],devolucao:['Devolução','Devolução de mercadoria'],transf:['Transferência','Transferência entre estabelecimentos'],
+ bonif:['Bonificação','Bonificação, doação ou brinde'],amostra:['Amostra grátis','Amostra grátis'],remind:['Remessa p/ industrialização','Remessa para industrialização'],
+ retind:['Retorno de industrialização','Retorno de mercadoria industrializada'],remconserto:['Remessa p/ conserto','Remessa para conserto ou reparo'],
+ retconserto:['Retorno de conserto','Retorno de mercadoria consertada'],demo:['Demonstração','Remessa para demonstração'],retdemo:['Retorno de demonstração','Retorno de demonstração'],
+ remdep:['Remessa p/ depósito','Remessa para depósito ou armazém'],retdep:['Retorno de depósito','Retorno de mercadoria depositada'],
+ consig:['Consignação','Remessa em consignação'],devconsig:['Devolução de consignação','Devolução/retorno de consignação'],
+ forae:['Venda fora do estabelecimento','Remessa para venda fora do estabelecimento (venda ambulante)'],comodato:['Comodato','Remessa/retorno em comodato'],
+ vasilhame:['Vasilhame','Remessa/retorno de vasilhame ou sacaria'],outras:['Outra operação','Outra operação — confira o CFOP']};
+function exInfoCat(cat,ent){
+  const T={
+   venda:ent?'Compra de mercadoria. O fornecedor emitiu a nota para você; o ICMS destacado pode gerar crédito conforme o destino do produto (revenda, industrialização, uso e consumo).':'Venda de mercadoria. O emitente transfere a propriedade do produto ao destinatário e destaca os tributos da operação.',
+   devolucao:ent?'Devolução recebida: o cliente devolveu mercadoria que o emitente havia vendido. Em geral, estorna a venda original e o ICMS destacado na época.':'Devolução emitida: devolve ao fornecedor mercadoria comprada antes. Em geral, estorna o crédito da compra original e deve referenciar a nota de origem.',
+   transf:'Transferência entre estabelecimentos da mesma empresa (matriz/filiais). Não é venda, mas em muitas UFs há ICMS na saída.',
+   bonif:'Saída sem cobrança (bonificação, doação ou brinde). Exige atenção a ICMS e a ST, que podem incidir mesmo sem preço.',
+   amostra:'Saída de amostra grátis, normalmente para divulgação do produto.',
+   remind:'Remessa de insumo para ser industrializado por terceiro, com retorno posterior. Normalmente com suspensão/diferimento conforme a legislação.',
+   retind:'Retorno do produto industrializado por terceiro. Em geral referencia a nota de remessa.',
+   remconserto:'Mercadoria enviada para conserto ou reparo, com retorno previsto.',
+   retconserto:'Mercadoria que volta após conserto ou reparo.',
+   demo:'Remessa de mercadoria para demonstração, com retorno previsto.',
+   retdemo:'Retorno de mercadoria enviada para demonstração.',
+   remdep:'Remessa de mercadoria para depósito ou armazém (sem venda). O estoque continua sendo do remetente.',
+   retdep:'Retorno ou venda simbólica de mercadoria que estava em depósito.',
+   consig:'Remessa em consignação: o produto fica com terceiro e só vira venda quando ele vende.',
+   devconsig:'Devolução ou retorno de mercadoria em consignação.',
+   forae:'Remessa para venda fora do estabelecimento (ex.: venda ambulante). A venda é emitida depois.',
+   comodato:'Cessão temporária de bem em comodato, sem venda.',
+   vasilhame:'Remessa ou retorno de vasilhame, sacaria ou embalagem.',
+   outras:'Operação que não se encaixa nas mais comuns. Confira o CFOP e a natureza da operação informada.'};
+  return T[cat]||T.outras;
+}
+function exCheck(s,t,sub){return{s,t,sub:sub||''}}
+
+/* ---------- análise da nota ---------- */
+function exAnalisar(d){
+  const out={tags:[],par:[],checks:[]},ck=out.checks;
+  const tp=d.tipo,s=sumario(d);
+  const ni=d.itens||[];
+  if(tp==='RES'){out.tags.push(['nt','Só resumo']);out.par.push('Esta é só a nota-resumo (vem da manifestação/consulta de notas emitidas contra o CNPJ). Não traz itens nem tributos. Baixe o XML completo para auditar.');return out}
+  if(tp==='NFE'||tp==='NFCE'){
+    const ufE=d.emit.UF||'',ufD=d.dest.UF||'',ent=d.ide.tpNF==='0';
+    const peso={};ni.forEach(i=>{const c=String(i.CFOP||'');if(c)peso[c]=(peso[c]||0)+(+i.vProd||0)+.0001});
+    const cfops=Object.keys(peso).sort((a,b)=>peso[b]-peso[a]);
+    const cf=cfops[0]||'';const cat=cf?exCat(cf,d):'outras';
+    const cats=[...new Set(cfops.map(c=>exCat(c,d)))];
+    const dig=cf[0];
+    const inter=dig==='6'||dig==='2',ext=dig==='7'||dig==='3';
+    const csts=ni.map(i=>i.icms&&i.icms.CST||'');
+    const hasST=csts.some(c=>EX_ST.includes(c)),hasRet=csts.some(c=>EX_RET.includes(c));
+    out.tags.push(['nt',(EX_CAT[cat]||EX_CAT.outras)[0]]);
+    out.tags.push(['nt',tp==='NFCE'?'NFC-e (consumidor)':ent?'Nota de entrada (emitida pelo próprio declarante)':'Nota de saída']);
+    if(ext)out.tags.push(['nt',dig==='7'?'Exportação':'Importação']);
+    else if(ufE&&ufD)out.tags.push(['nt',inter||ufE!==ufD?`Interestadual ${ufE} → ${ufD}`:`Dentro de ${ufE}`]);
+    if(hasST)out.tags.push(['nt','ICMS-ST destacado']);else if(hasRet)out.tags.push(['nt','ICMS-ST já retido antes']);
+    const ncms=[...new Set(ni.map(i=>i.NCM))].filter(Boolean);
+    if(ncms.length)out.tags.push(['nt','NCM '+ncms.slice(0,2).map(x=>x.replace(/^(\d{4})(\d{2})(\d{2})$/,'$1.$2.$3')).join(', ')+(ncms.length>2?'…':'')]);
+    if(d.ide.finNFe==='2')out.tags.push(['at','Complementar']);
+    /* parágrafo */
+    let p=exInfoCat(cat,ent);
+    if(cats.length>1)p+=` A nota mistura operações (${cats.map(c=>EX_CAT[c][0]).join(', ')}); o resumo acima segue o CFOP de maior valor (${cf}).`;
+    const dest=d.dest.xNome?` Destinatário: ${d.dest.xNome}${ufD?' ('+ufD+')':''}.`:'';
+    p+=` ${ni.length} item(ns), total ${exMoeda(d.tot&&d.tot.vNF)}.`+dest;
+    if(hasST&&!ent)p+=` Há ICMS-ST: o emitente calculou e destacou o imposto que seria devido nas próximas etapas${inter?' e, em operação interestadual, normalmente recolhe para a UF de destino por GNRE':''}.`;
+    if(hasRet)p+=' Há itens com ST já retida em etapa anterior (CST 60/500): o emitente não destaca ST de novo.';
+    out.par.push(p);
+    /* conferências */
+    const n1=ni.length;
+    if(cf&&(dig==='5'||dig==='6')&&ufE&&ufD&&ufD!=='EX'){
+      if(dig==='5'&&ufE!==ufD)ck.push(exCheck('at',`CFOP ${cf} é de operação dentro do estado, mas origem (${ufE}) e destino (${ufD}) são diferentes`,'ajuste o CFOP para 6.xxx'));
+      else if(dig==='6'&&ufE===ufD)ck.push(exCheck('at',`CFOP ${cf} é interestadual, mas origem e destino são ${ufE}`,'ajuste o CFOP para 5.xxx'));
+      else ck.push(exCheck('ok',`CFOP ${cf} combina com a operação (${dig==='5'?'dentro do estado':'interestadual'})`));
+    }
+    /* ST x CFOP */
+    const stCf=cfops.filter(c=>['401','402','403'].includes(c.slice(1)));
+    const retCf=cfops.filter(c=>['404','405'].includes(c.slice(1)));
+    if(!ent&&cat==='venda'){
+      if(hasST&&!stCf.length)ck.push(exCheck('at','Há CST de ST destacada (10/30/70/201/202/203), mas o CFOP não é de venda com ST (x.401, x.402, x.403)','confira CFOP × CST'));
+      else if(stCf.length&&!hasST)ck.push(exCheck('at',`CFOP ${stCf[0]} indica venda com ST, mas nenhum item tem CST de ST destacada`,'confira CFOP × CST'));
+      else if(hasST)ck.push(exCheck('ok','CFOP de venda com ST combina com o CST de ST destacada'));
+      if(hasRet&&!retCf.length)ck.push(exCheck('at','Há CST 60/500 (ST já retida), mas o CFOP não é x.404/x.405','em geral, ST retida anteriormente usa CFOP 5.405 (dentro do estado) ou 6.404 (interestadual)'));
+      else if(retCf.length&&!hasRet)ck.push(exCheck('at',`CFOP ${retCf[0]} indica ST retida anteriormente, mas nenhum item tem CST 60/500`));
+      else if(hasRet)ck.push(exCheck('ok','CFOP e CST de ST já retida combinam'));
+    }
+    if(hasST){
+      const sem=ni.filter(i=>i.icms&&EX_ST.includes(i.icms.CST)&&!((+i.icms.vBCST>0)&&(+i.icms.vICMSST>=0)&&(+i.icms.vICMSST>0||+i.icms.vBCST>0)));
+      const semV=ni.filter(i=>i.icms&&EX_ST.includes(i.icms.CST)&&!(+i.icms.vICMSST>0));
+      if(sem.length||semV.length)ck.push(exCheck('at',`${Math.max(sem.length,semV.length)} item(ns) com CST de ST, mas sem base ou valor de ICMS-ST`,'itens '+[...new Set(sem.concat(semV).map(i=>i.n))].slice(0,8).join(', ')));
+      else ck.push(exCheck('ok','Itens com ST têm base e valor de ICMS-ST preenchidos'));
+      const comMVA=ni.filter(i=>i.icms&&EX_ST.includes(i.icms.CST)&&!(+i.icms.pMVAST>0));
+      if(comMVA.length&&comMVA.length===ni.filter(i=>i.icms&&EX_ST.includes(i.icms.CST)).length)ck.push(exCheck('info','Nenhum item traz MVA-ST no XML','se a base usou pauta/preço máximo, é normal; se usou MVA, confira o cálculo'));
+      if(inter&&!ent){
+        const txt=((d.infAdic&&d.infAdic.cpl)||'')+' '+((d.infAdic&&d.infAdic.fisco)||'');
+        if(/protocolo|conv[êe]nio|\bprot\.|icms\s*\d+\/\d+|\bmva\b|\bst\b/i.test(txt))ck.push(exCheck('ok','Informações complementares citam protocolo/convênio, MVA ou ST'));
+        else ck.push(exCheck('at','Informações complementares não citam protocolo/convênio nem MVA','na ST interestadual costuma ser exigido citar a base legal'));
+        ck.push(exCheck('info','Guia GNRE do ICMS-ST (UF de destino) e comprovante de pagamento','o XML não prova; confira no financeiro'));
+      }
+    }
+    /* alíquota interestadual */
+    if(inter&&!ent&&ufE&&ufD){
+      const bad=[],tot=[];
+      ni.forEach(i=>{const ic=i.icms;if(!ic||!EX_TRIB.includes(ic.CST)||!(+ic.pICMS>0))return;
+        const o=String(ic.orig||'0');let exp;
+        if(['1','2','3','8'].includes(o))exp=4;
+        else exp=(EX_UFSSE.includes(ufE)&&!EX_UFSSE.includes(ufD))?7:12;
+        tot.push(i);if(Math.abs(+ic.pICMS-exp)>0.009&&!ic.temRed)bad.push([i,exp])});
+      if(bad.length)ck.push(exCheck('at',`${bad.length} item(ns) com alíquota interestadual diferente da esperada (${[...new Set(bad.map(b=>b[1]))].join('% ou ')}%)`,'itens '+bad.slice(0,6).map(b=>`${b[0].n} (${b[0].icms.pICMS}%)`).join(', ')+' — pode haver benefício ou redução'));
+      else if(tot.length)ck.push(exCheck('ok',`Alíquota interestadual de ${[...new Set(tot.map(i=>+i.icms.pICMS))].join('% / ')}% coerente com origem ${ufE} e destino ${ufD}`));
+    }
+    /* DIFAL */
+    if(inter&&!ent&&d.dest.indIEDest==='9'&&d.ide.indFinal==='1'){
+      const sem=ni.filter(i=>!i.difal);
+      ck.push(sem.length?exCheck('at',`Venda a não contribuinte de outra UF: ${sem.length} item(ns) sem grupo de DIFAL (ICMSUFDest)`,'confira a partilha para a UF de destino'):exCheck('ok','Venda a não contribuinte: DIFAL/FCP informado'));
+    }
+    /* devolução / retorno / remessa */
+    const refs=(d.ide.refs||[]).length;
+    if(['devolucao','retind','retconserto','retdemo','retdep','devconsig'].includes(cat))ck.push(refs?exCheck('ok','Nota referencia o documento de origem'):exCheck('at','Não referencia a nota de origem (NFref)','retornos e devoluções devem apontar a nota original'));
+    if(['remind','remconserto','demo','remdep','consig'].includes(cat))ck.push(exCheck('info','Acompanhar o retorno desta remessa','confira se há a nota de retorno vinculada (aba Vínculos) dentro do prazo'));
+    if(cat==='transf')ck.push(exCheck('info','Confira se o destino é estabelecimento da mesma empresa e se a UF exige ICMS na transferência'));
+    if(cat==='bonif'||cat==='amostra')ck.push(exCheck('info','Confira ICMS e ST sobre a saída sem cobrança'));
+    if(ent)ck.push(exCheck('info','Escrituração: confira se o CFOP de entrada e o CST refletem o direito a crédito conforme a destinação do produto'));
+    /* IBS/CBS */
+    ck.push(ni.some(i=>i.ibs)?exCheck('info','Traz grupo de IBS/CBS (Reforma Tributária)'):exCheck('info','Sem grupo de IBS/CBS no XML'));
+    /* alertas do app */
+    const al=(d.alertas||[]),e=al.filter(a=>a.lvl==='e').length,w=al.filter(a=>a.lvl==='w').length;
+    ck.push(e?exCheck('er',`Auditoria do app: ${e} erro(s) e ${w} atenção(ões)`,'veja a aba Auditoria'):w?exCheck('at',`Auditoria do app: ${w} atenção(ões)`,'veja a aba Auditoria'):exCheck('ok','Auditoria do app: sem erros nem atenções'));
+    return out;
+  }
+  /* outros tipos */
+  const o=typeof opInfo==='function'?opInfo(d):{nat:'',tp:'',det:''};
+  const T={CTE:['CT-e','Conhecimento de transporte eletrônico: documento do serviço de transporte de carga prestado pelo emitente ao tomador. Confira o tomador, a rota, o valor da prestação, o ICMS (ou a cláusula de não incidência) e os documentos transportados (NF-e) na aba Vínculos.'],
+    CTEOS:['CT-e OS','CT-e para outros serviços de transporte (pessoas, valores, excesso de bagagem). Confira tomador, valor e ICMS.'],
+    MDFE:['MDF-e','Manifesto de documentos fiscais: reúne os CT-e/NF-e transportados na viagem. Confira se foi encerrado, os documentos vinculados, o veículo e o motorista.'],
+    NFSE:['NFS-e','Nota de serviço: prestação de serviço sujeita a ISS. Confira o item da lista, a alíquota e as retenções (ISS, PIS, COFINS, CSLL, IR, INSS).'],
+    NFSEM:['NFS-e','Nota de serviço municipal. Confira o item da lista, a alíquota e as retenções.'],
+    NFCOM:['NFCom','Nota de comunicação (telecom/internet). Confira o tomador, a competência e os tributos.'],
+    NF3E:['NF3-e','Nota de energia elétrica. Confira a distribuidora, o consumo e os tributos.'],BPE:['BP-e','Bilhete de passagem eletrônico.']}[tp]||[tp,'Documento fiscal eletrônico. Veja as abas Auditoria e Vínculos para conferir os dados.'];
+  out.tags.push(['nt',T[0]]);if(o.tp)out.tags.push(['nt',o.tp]);if(o.nat)out.tags.push(['nt',o.nat]);
+  out.par.push(T[1]);
+  const al=(d.alertas||[]),e=al.filter(a=>a.lvl==='e').length,w=al.filter(a=>a.lvl==='w').length;
+  ck.push(e?exCheck('er',`Auditoria do app: ${e} erro(s) e ${w} atenção(ões)`,'veja a aba Auditoria'):w?exCheck('at',`Auditoria do app: ${w} atenção(ões)`,'veja a aba Auditoria'):exCheck('ok','Auditoria do app: sem erros nem atenções'));
+  return out;
+}
+function exHTML(d){
+  const r=exAnalisar(d);
+  const ic={ok:['ti-circle-check','exok'],at:['ti-alert-triangle','exat'],er:['ti-circle-x','exer'],info:['ti-info-circle','exin']};
+  return `<div class="exbox" id="exBox"><div class="exh"><b>Explicando esta nota</b><button class="btn sm" data-exx title="Fechar">✕</button></div>
+  <div class="extg">${r.tags.map(([c,t])=>`<span class="extag ${c}">${esc(t)}</span>`).join('')}</div>
+  ${r.par.map(p=>`<p class="exp">${esc(p)}</p>`).join('')}
+  ${r.checks.length?`<div class="exlb">O que costuma ser conferido nessa operação</div>${r.checks.map(c=>`<div class="exck ${ic[c.s][1]}"><span class="exi">${c.s==='ok'?'✔':c.s==='at'?'⚠':c.s==='er'?'✖':'ℹ'}</span><div>${esc(c.t)}${c.sub?` <span class="exsub">· ${esc(c.sub)}</span>`:''}</div></div>`).join('')}`:''}
+  <div class="exfoot">Resumo automático a partir do XML: ajuda na conferência, não substitui a análise da legislação e dos benefícios fiscais aplicáveis.</div></div>`;
+}
+/* botão no detalhe */
+{const _rd=renderDetail;renderDetail=function(){
+  const r=_rd.apply(this,arguments);
+  try{
+    const D=document.getElementById('detail'),sub=D&&D.querySelector('.sub'),d=findDoc(S.sel);
+    if(sub&&d){
+      if(!sub.querySelector('[data-exp]')){const b=document.createElement('button');b.className='btn sm exbtn';b.setAttribute('data-exp','');b.title='Explica em linguagem simples que operação é esta e o que costuma ser conferido nela';b.innerHTML='💡 Explicar esta nota';sub.appendChild(b)}
+      const pane=D.querySelector('#pane');
+      if(S.expKey===d.key&&pane&&!D.querySelector('#exBox'))pane.insertAdjacentHTML('beforebegin',exHTML(d));
+    }
+  }catch(e){console.warn('explicar',e)}
+  return r;
+}}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-exp]')){const d=findDoc(S.sel);if(!d)return;
+    if(S.expKey===d.key){S.expKey=null;const b=document.getElementById('exBox');if(b)b.remove()}
+    else{S.expKey=d.key;const o=document.getElementById('exBox');if(o)o.remove();const pane=document.querySelector('#detail #pane');if(pane){pane.insertAdjacentHTML('beforebegin',exHTML(d));const b=document.getElementById('exBox');if(b)b.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+    return}
+  if(e.target.closest('[data-exx]')){S.expKey=null;const b=document.getElementById('exBox');if(b)b.remove()}
+});
+
+/* ===================== VISÃO POR PRODUTO ===================== */
+const PRD={m:null,mode:'emit',dir:'',q:'',soDiv:false,cache:null,lim:300,aberto:new Set(),t:null};
+const prFmtNcm=n=>String(n||'').replace(/^(\d{4})(\d{2})(\d{2})$/,'$1.$2.$3');
+const prCnpj=c=>String(c||'').replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5');
+function prFechar(){if(PRD.m){PRD.m.remove();PRD.m=null}}
+function prAbrir(){
+  prFechar();const m=document.createElement('div');m.className='modal rlo';m.innerHTML='<div class="card rlcard prcard" role="dialog" aria-label="Produtos"></div>';
+  document.body.appendChild(m);PRD.m=m;PRD.lim=300;PRD.aberto=new Set();
+  m.addEventListener('click',prClick);m.addEventListener('input',prInput);m.addEventListener('change',prChange);
+  prDesenhar();prCarregar();
+}
+function prAgrega(C,f,dirOk){
+  const emit=f.emit||{},eid=(emit.CNPJ||emit.CPF||emit.xNome||'?'),ufD=(f.dest&&f.dest.UF)||'';
+  (f.itens||[]).forEach(it=>{
+    const k=eid+'|'+(it.cProd||it.xProd||'?');let r=C.mapa.get(k);
+    if(!r){r={id:k,eid,enome:emit.xNome||'',euf:emit.UF||'',cnpj:emit.CNPJ||emit.CPF||'',cProd:it.cProd||'',desc:it.xProd||'',ncms:new Map(),cfops:new Map(),csts:new Map(),picms:new Map(),pst:new Map(),notas:0,_ld:'',pmin:null,pmax:null,qtd:0,vProd:0,vST:0,vars:new Map(),tp:new Set()};C.mapa.set(k,r)}
+    if(r._ld!==f.key){r.notas++;r._ld=f.key}
+    const ic=it.icms||{},cst=ic.CST||'',ncm=it.NCM||'';
+    const inc=(m,x)=>{if(x==null||x==='')return;m.set(x,(m.get(x)||0)+1)};
+    inc(r.ncms,ncm);inc(r.cfops,it.CFOP||'');inc(r.csts,cst);
+    inc(r.picms,ic.pICMS!=null?ic.pICMS:'');inc(r.pst,+ic.pICMSST>0?ic.pICMSST:'');
+    const p=+it.vUnCom;if(p>0){r.pmin=r.pmin==null?p:Math.min(r.pmin,p);r.pmax=r.pmax==null?p:Math.max(r.pmax,p)}
+    r.qtd+=+it.qCom||0;r.vProd+=+it.vProd||0;r.vST+=+ic.vICMSST||0;r.tp.add(f.ide&&f.ide.tpNF||'');
+    const ck=[it.CFOP||'',cst,ic.pICMS!=null?+ic.pICMS:'',+ic.pICMSST>0?+ic.pICMSST:'',ic.temRed?+ic.pRedBC:''].join('|');
+    let v=r.vars.get(ck);if(!v){v={cfop:it.CFOP||'',cst,pi:ic.pICMS!=null?+ic.pICMS:null,ps:+ic.pICMSST>0?+ic.pICMSST:null,red:ic.temRed?+ic.pRedBC:null,mva:+ic.pMVAST>0?+ic.pMVAST:null,n:0,ufs:new Set(),keys:[],_ld:''};r.vars.set(ck,v)}
+    if(v._ld!==f.key){v.n++;v._ld=f.key;if(v.keys.length<8)v.keys.push([f.key,f.ide&&f.ide.nNF||''])}
+    if(ufD)v.ufs.add(ufD);
+  });
+}
+async function prCarregar(){
+  const docs=S.docs.filter(d=>d.tipo==='NFE'||d.tipo==='NFCE');
+  const sig=docs.length+'|'+(docs.length?docs[0].key+'|'+docs[docs.length-1].key:'');
+  if(PRD.cache&&PRD.cache.sig===sig){prRefresh();return}
+  const C={sig,mapa:new Map(),lidos:0,total:docs.length,fim:false};PRD.cache=C;let t=performance.now();
+  for(const d of docs){
+    if(PRD.cache!==C)return;
+    let f;try{f=d._stub&&typeof vFull==='function'?await vFull(d,true):d}catch(e){C.lidos++;continue}
+    if(f&&f.itens)prAgrega(C,f);
+    C.lidos++;
+    if(performance.now()-t>150){t=performance.now();prRefresh();await new Promise(r=>setTimeout(r))}
+  }
+  C.fim=true;prRefresh();
+}
+function prMerge(a,b){
+  const m=(x,y)=>{y.forEach((n,k)=>x.set(k,(x.get(k)||0)+n))};
+  m(a.ncms,b.ncms);m(a.cfops,b.cfops);m(a.csts,b.csts);m(a.picms,b.picms);m(a.pst,b.pst);
+  a.notas+=b.notas;a.qtd+=b.qtd;a.vProd+=b.vProd;a.vST+=b.vST;b.tp.forEach(x=>a.tp.add(x));
+  if(b.pmin!=null)a.pmin=a.pmin==null?b.pmin:Math.min(a.pmin,b.pmin);if(b.pmax!=null)a.pmax=a.pmax==null?b.pmax:Math.max(a.pmax,b.pmax);
+  b.vars.forEach((v,k)=>{const x=a.vars.get(k);if(!x)a.vars.set(k,{...v,ufs:new Set(v.ufs),keys:v.keys.slice()});else{x.n+=v.n;v.ufs.forEach(u=>x.ufs.add(u));v.keys.forEach(q=>{if(x.keys.length<8)x.keys.push(q)})}});
+}
+function prLista(){
+  const C=PRD.cache;if(!C)return{recs:[],ncmDiv:[]};
+  let base=[...C.mapa.values()];
+  if(PRD.dir)base=base.filter(r=>r.tp.has(PRD.dir));
+  let recs;
+  if(PRD.mode==='emit')recs=base;
+  else{const M=new Map();base.forEach(r=>{const k=(r.cProd||'')+'|'+String(r.desc).toLowerCase().trim();let x=M.get(k);
+    if(!x){x={...r,id:'j|'+k,ncms:new Map(r.ncms),cfops:new Map(r.cfops),csts:new Map(r.csts),picms:new Map(r.picms),pst:new Map(r.pst),tp:new Set(r.tp),vars:new Map(),emitList:new Set([r.enome])};r.vars.forEach((v,kk)=>x.vars.set(kk,{...v,ufs:new Set(v.ufs),keys:v.keys.slice()}));M.set(k,x)}
+    else{prMerge(x,r);x.emitList.add(r.enome)}});recs=[...M.values()]}
+  recs.forEach(r=>{r.div=r.vars.size>1||r.ncms.size>1});
+  /* mesmo NCM, tributação diferente entre emitentes */
+  const ncmDiv=[];
+  if(PRD.mode==='emit'){const N=new Map();recs.forEach(r=>{const ncm=[...r.ncms.keys()][0];if(!ncm)return;let m=N.get(ncm);if(!m){m=new Map();N.set(ncm,m)}
+      const sig=[...r.csts.keys()].sort().join('/');let s=m.get(r.eid);if(!s){s=new Set();m.set(r.eid,s)}s.add(sig)});
+    N.forEach((m,ncm)=>{if(m.size<2)return;const sigs=new Set();m.forEach(s=>s.forEach(x=>sigs.add(x)));if(sigs.size>1){const det=[];m.forEach((s,eid)=>{const r=recs.find(q=>q.eid===eid);det.push((r&&r.enome||eid)+': CST '+[...s].join(' | '))});ncmDiv.push({ncm,det})}})}
+  const q=PRD.q.trim().toLowerCase();
+  if(q)recs=recs.filter(r=>(r.enome+' '+r.cnpj+' '+r.cProd+' '+r.desc+' '+[...r.ncms.keys()].join(' ')).toLowerCase().includes(q));
+  if(PRD.soDiv)recs=recs.filter(r=>r.div);
+  return{recs,ncmDiv};
+}
+const prTop=m=>[...m.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+const prPct=m=>prTop(m).map(x=>x===''?'—':String(x).replace('.',',')).join(', ')||'—';
+function prDetalhe(r){
+  const vs=[...r.vars.values()].sort((a,b)=>b.n-a.n);
+  const ncm=r.ncms.size>1?`<p class="exsub">NCMs diferentes para este código: ${prTop(r.ncms).map(n=>prFmtNcm(n)+' ('+r.ncms.get(n)+' itens)').join(', ')}</p>`:'';
+  return `<tr class="prdt"><td colspan="10"><div class="prbox">${r.emitList&&r.emitList.size>1?`<p class="exsub">Emitentes: ${esc([...r.emitList].slice(0,6).join(' · '))}${r.emitList.size>6?'…':''}</p>`:''}${ncm}
+   <table class="prvt"><thead><tr><th>CFOP</th><th>CST</th><th>ICMS %</th><th>Red. BC %</th><th>ICMS-ST %</th><th>Notas</th><th>UF destino</th><th>Abrir nota</th></tr></thead><tbody>
+   ${vs.map(v=>`<tr><td>${esc(v.cfop)}</td><td>${esc(v.cst)}</td><td>${v.pi==null?'—':exNum(v.pi)}</td><td>${v.red==null?'—':exNum(v.red)}</td><td>${v.ps==null?'—':exNum(v.ps)}</td><td>${v.n}</td><td>${esc([...v.ufs].sort().join(', ')||'—')}</td><td>${v.keys.slice(0,4).map(k=>`<button class="btn sm" data-propen="${esc(k[0])}">nº ${esc(k[1]||'?')}</button>`).join(' ')}</td></tr>`).join('')}
+   </tbody></table>
+   <p class="exsub">Total vendido/comprado: ${exMoeda(r.vProd)} · quantidade ${exNum(r.qtd)} · ICMS-ST ${exMoeda(r.vST)}. “Abrir nota” abre exemplos de notas com essa combinação.</p></div></td></tr>`;
+}
+function prTabela(L){
+  const {recs,ncmDiv}=L,C=PRD.cache;
+  if(!C)return'';
+  if(!recs.length)return`<div class="empty" style="padding:30px">${C.total?'Nenhum produto com esse filtro.':'Carregue NF-e/NFC-e para ver os produtos.'}</div>`;
+  const cab=`<thead><tr><th>Código</th><th>Descrição</th><th>NCM</th><th class="n">Notas</th><th>CFOPs</th><th>CSTs</th><th>ICMS %</th><th>ICMS-ST %</th><th class="n">Preço mín – máx</th><th></th></tr></thead>`;
+  let h='<table class="rlt0 prt">'+cab+'<tbody>',n=0,grupoAtual=null;
+  const rows=PRD.mode==='emit'?recs.slice().sort((a,b)=>(a.enome||a.eid).localeCompare(b.enome||b.eid)||b.notas-a.notas):recs.slice().sort((a,b)=>b.notas-a.notas);
+  const resumo=new Map();if(PRD.mode==='emit')rows.forEach(r=>{let x=resumo.get(r.eid);if(!x){x={prod:0,div:0,notas:new Set()};resumo.set(r.eid,x)}x.prod++;if(r.div)x.div++});
+  for(const r of rows){
+    if(n>=PRD.lim)break;
+    if(PRD.mode==='emit'&&r.eid!==grupoAtual){grupoAtual=r.eid;const x=resumo.get(r.eid);h+=`<tr class="preh"><td colspan="10"><b>${esc(r.enome||r.eid)}</b> <span class="exsub">· ${r.cnpj?esc(prCnpj(r.cnpj))+' · ':''}${esc(r.euf)} · ${x.prod} produto(s)${x.div?` · <span style="color:#b7791f">${x.div} divergente(s)</span>`:''}</span></td></tr>`}
+    const aberto=PRD.aberto.has(r.id);
+    h+=`<tr class="prrow ${r.div?'dv':''}" data-prrow="${esc(r.id)}"><td>${esc(r.cProd)}</td><td>${esc(r.desc)}</td><td>${esc(prTop(r.ncms).map(prFmtNcm).join(', ')||'—')}</td><td class="n">${r.notas.toLocaleString('pt-BR')}</td><td>${esc(prTop(r.cfops).join(', ')||'—')}</td><td>${esc(prTop(r.csts).join(', ')||'—')}</td><td>${esc(prPct(r.picms))}</td><td>${esc(prPct(r.pst))}</td><td class="n">${r.pmin==null?'—':exNum(r.pmin)+' – '+exNum(r.pmax)}</td><td>${r.div?'<span class="extag at" title="Mais de uma combinação de CFOP/CST/alíquota">⚠ diverge</span>':''}</td></tr>`;
+    if(aberto)h+=prDetalhe(r);
+    n++;
+  }
+  h+='</tbody></table>';
+  if(rows.length>n)h+=`<div style="padding:12px;text-align:center"><button class="btn" data-prmore>Mostrar mais ${Math.min(300,rows.length-n).toLocaleString('pt-BR')} (exibindo ${n.toLocaleString('pt-BR')} de ${rows.length.toLocaleString('pt-BR')})</button></div>`;
+  return h;
+}
+function prResumoHTML(L){
+  const {recs,ncmDiv}=L,C=PRD.cache;
+  const div=recs.filter(r=>r.div).length,emits=new Set(recs.map(r=>r.eid)).size;
+  let h=`<span class="extag nt">${recs.length.toLocaleString('pt-BR')} produto(s)</span>${PRD.mode==='emit'?`<span class="extag nt">${emits} emitente(s)</span>`:''}<span class="extag ${div?'er':'ok'}">${div} com tributação divergente</span><span class="extag ok">${(recs.length-div).toLocaleString('pt-BR')} consistentes</span>`;
+  if(PRD.mode==='emit'&&ncmDiv.length)h+=`<span class="extag at" title="${esc(ncmDiv.slice(0,8).map(x=>prFmtNcm(x.ncm)+' → '+x.det.join(' / ')).join('\n'))}">${ncmDiv.length} NCM com CST diferente entre emitentes</span>`;
+  if(C&&!C.fim)h+=`<span class="extag at">lendo ${C.lidos.toLocaleString('pt-BR')}/${C.total.toLocaleString('pt-BR')} notas…</span>`;
+  return h;
+}
+function prDesenhar(){
+  if(!PRD.m)return;const card=PRD.m.querySelector('.prcard');
+  card.innerHTML=`<div class="rlhd"><div><h2>Produtos</h2><p class="mut">Cada produto (código, descrição, NCM) com tudo que já teve nos XMLs: CFOPs, CSTs, alíquotas, ICMS-ST e preços. Linhas em destaque mudaram de tributação entre notas. Clique na linha para ver as combinações.</p></div><button class="btn sm" data-prx title="Fechar (Esc)">✕</button></div>
+  <div class="rltb"><label class="rlmod">Agrupar: <select id="prMode"><option value="emit" ${PRD.mode==='emit'?'selected':''}>por emitente</option><option value="juntos" ${PRD.mode==='juntos'?'selected':''}>todos juntos</option></select></label>
+   <label class="rlmod">Notas de: <select id="prDir"><option value="" ${PRD.dir===''?'selected':''}>entrada e saída</option><option value="1" ${PRD.dir==='1'?'selected':''}>só saída</option><option value="0" ${PRD.dir==='0'?'selected':''}>só entrada</option></select></label>
+   <label class="rlmod"><input type="checkbox" id="prDiv" ${PRD.soDiv?'checked':''}> só divergentes</label><span class="rlsp"></span>
+   <button class="btn xlsx" data-prxl>Exportar Excel</button><button class="btn" data-prcopy title="Copia a tabela (com cabeçalho) para colar no Excel">📋 Copiar p/ Excel</button></div>
+  <div class="rlsb"><span id="prRes"></span><span class="rlsp"></span><label>Pesquisar <input id="prQ" value="${esc(PRD.q)}" placeholder="emitente, código, descrição ou NCM"></label></div>
+  <div class="rltw" id="prTw"></div>`;
+  prRefresh();
+}
+function prRefresh(){
+  if(!PRD.m)return;const tw=PRD.m.querySelector('#prTw');if(!tw)return;
+  const L=prLista(),sc=tw.scrollTop;
+  tw.innerHTML=prTabela(L);tw.scrollTop=sc;
+  const r=PRD.m.querySelector('#prRes');if(r)r.innerHTML=prResumoHTML(L);
+}
+function prClick(e){
+  const t=e.target;
+  if(t===PRD.m||t.closest('[data-prx]')){prFechar();return}
+  const op=t.closest('[data-propen]');if(op){const k=op.dataset.propen;prFechar();S.sel=k;S.sub='aud';document.querySelector('nav.tabs button[data-tab="xml"]')?.click();render();return}
+  const rw=t.closest('[data-prrow]');if(rw){const id=rw.dataset.prrow;if(PRD.aberto.has(id))PRD.aberto.delete(id);else PRD.aberto.add(id);prRefresh();return}
+  if(t.closest('[data-prmore]')){PRD.lim+=300;prRefresh();return}
+  if(t.closest('[data-prxl]')){prExcel();return}
+  if(t.closest('[data-prcopy]')){prCopiar();return}
+}
+function prInput(e){if(e.target.id==='prQ'){PRD.q=e.target.value;PRD.lim=300;clearTimeout(PRD.t);PRD.t=setTimeout(prRefresh,200)}}
+function prChange(e){
+  const i=e.target.id;
+  if(i==='prMode'){PRD.mode=e.target.value;PRD.lim=300;PRD.aberto=new Set();prRefresh()}
+  else if(i==='prDir'){PRD.dir=e.target.value;PRD.lim=300;prRefresh()}
+  else if(i==='prDiv'){PRD.soDiv=e.target.checked;PRD.lim=300;prRefresh()}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&PRD.m&&!document.querySelector('.rlo2'))prFechar()});
+/* exportação */
+function prMatriz(){
+  const L=prLista(),rows=L.recs.slice().sort((a,b)=>(a.enome||a.eid).localeCompare(b.enome||b.eid)||b.notas-a.notas);
+  const H=['Emitente','CNPJ/CPF','UF emit.','Código','Descrição','NCM','Notas','CFOPs','CSTs','ICMS %','ICMS-ST %','Preço mínimo','Preço máximo','Quantidade','Valor total','ICMS-ST total','Divergente','Combinações (CFOP|CST|ICMS%|ST%: notas)'];
+  const R=rows.map(r=>[r.emitList?[...r.emitList].join(' / '):r.enome,r.cnpj,r.euf,r.cProd,r.desc,prTop(r.ncms).map(prFmtNcm).join(', '),r.notas,prTop(r.cfops).join(', '),prTop(r.csts).join(', '),prPct(r.picms),prPct(r.pst),r.pmin==null?'':r.pmin,r.pmax==null?'':r.pmax,r.qtd,r.vProd,r.vST,r.div?'Sim':'Não',[...r.vars.values()].sort((a,b)=>b.n-a.n).map(v=>`${v.cfop}|${v.cst}|${v.pi==null?'':v.pi}|${v.ps==null?'':v.ps}: ${v.n}`).join(' ; ')]);
+  const V2=[['Emitente','CNPJ/CPF','Código','Descrição','CFOP','CST','ICMS %','Red. BC %','ICMS-ST %','MVA-ST %','Notas','UF destino']];
+  rows.forEach(r=>[...r.vars.values()].sort((a,b)=>b.n-a.n).forEach(v=>V2.push([r.emitList?[...r.emitList].join(' / '):r.enome,r.cnpj,r.cProd,r.desc,v.cfop,v.cst,v.pi==null?'':v.pi,v.red==null?'':v.red,v.ps==null?'':v.ps,v.mva==null?'':v.mva,v.n,[...v.ufs].sort().join(', ')])));
+  return{H,R,V2};
+}
+async function prExcel(){
+  const C=PRD.cache;if(!C||!C.fim){toast('Aguarde terminar de ler as notas para exportar.');return}
+  const {H,R,V2}=prMatriz();if(!R.length){toast('Nada para exportar.');return}
+  const sh=[{name:'Produtos',rows:[H].concat(R),types:['s','s','s','s','s','s','q','s','s','s','s','n','n','p','n','n','s','s'],widths:[32,19,8,12,38,14,8,16,14,14,14,12,12,12,14,14,11,60]},
+            {name:'Combinações',rows:V2,types:['s','s','s','s','s','s','p','p','p','p','q','s'],widths:[32,19,12,38,9,8,10,10,10,10,8,24]}];
+  try{await saveFile(`Produtos_${new Date().toISOString().slice(0,10)}.xlsx`,xlBook(sh),null);toast(`Excel gerado: ${R.length.toLocaleString('pt-BR')} produto(s).`)}catch(e){toast('Não consegui gerar o Excel: '+e.message)}
+}
+function prCopiar(){
+  const C=PRD.cache;if(!C||!C.fim){toast('Aguarde terminar de ler as notas para copiar.');return}
+  const {H,R}=prMatriz();if(!R.length){toast('Nada para copiar.');return}
+  const cl=x=>String(x==null?'':x).replace(/[\t\r\n]+/g,' ').replace(/^(\d{12,}|0\d+)$/,'="$1"');
+  const num=new Set([11,12,13,14,15]);
+  const tsv=[H.join('\t')].concat(R.map(r=>r.map((x,i)=>cl(num.has(i)&&x!==''?String(x).replace('.',','):x)).join('\t'))).join('\r\n');
+  const ok=()=>toast(`Copiado: cabeçalho + ${R.length.toLocaleString('pt-BR')} linha(s). Cole no Excel (Ctrl+V).`);
+  try{navigator.clipboard.writeText(tsv).then(ok,()=>showCopyModal(tsv,'Copie o conteúdo e cole no Excel'))}catch(e){showCopyModal(tsv,'Copie o conteúdo e cole no Excel')}
+}
+/* botões */
+(function(){
+  const add=()=>{
+    document.querySelectorAll('[data-rel]').forEach(b=>{if(b.parentNode.querySelector('[data-prod]'))return;const g=document.createElement('button');g.className=b.className;g.setAttribute('data-prod','');g.title='Produtos: CFOPs, CSTs, alíquotas e preços de cada produto, separados por emitente';g.textContent='📦 Produtos';b.parentNode.insertBefore(g,b)});
+    const nav=document.querySelector('nav.tabs');if(nav&&!nav.querySelector('[data-prod]')){const b=document.createElement('button');b.setAttribute('data-prod','');b.textContent='Produtos';nav.appendChild(b)}
+  };
+  add();document.addEventListener('click',e=>{if(e.target.closest('[data-prod]')){e.preventDefault();prAbrir()}});
+  const _r=render;render=function(){const x=_r.apply(this,arguments);try{add();if(PRD.m&&PRD.cache&&PRD.cache.fim){const n=S.docs.filter(d=>d.tipo==='NFE'||d.tipo==='NFCE').length;if(n!==PRD.cache.total)prCarregar()}}catch(e){}return x};
+})();
+
+/* =====================================================================
    MODO VOLUME — milhares/centenas de milhares de XMLs
    - Os primeiros V.LIM documentos ficam completos (comportamento normal).
    - Acima disso cada documento vira um "resumo" leve (stub): fica só o que a lista,
@@ -4322,7 +4731,7 @@ function vRebuild(){
 function vIndexa(o){
   V.m.set(o.key,o);
   if(o.chave){const c=V.ch.get(o.chave);if(!c||c._gone||(c.tipo==='RES'&&o.tipo!=='RES'))V.ch.set(o.chave,o);if(o.tipo!=='RES')V.chSet.add(o.chave)}
-  const refs=[];(o.docsNFe||[]).forEach(k=>refs.push(k));(o.descargas||[]).forEach(m=>{(m.ctes||[]).forEach(k=>refs.push(k));(m.nfes||[]).forEach(k=>refs.push(k))});
+  const refs=[];const ar=x=>Array.isArray(x)?x:[];ar(o.docsNFe).forEach(k=>refs.push(k));ar(o.descargas).forEach(m=>{ar(m&&m.ctes).forEach(k=>refs.push(k));ar(m&&m.nfes).forEach(k=>refs.push(k))});
   refs.forEach(k=>{let a=V.rev.get(k);if(!a){a=[];V.rev.set(k,a)}if(a[a.length-1]!==o)a.push(o)});
   return refs;
 }
@@ -4568,7 +4977,7 @@ exportarExcel=async function(){
 })();
 
 /* ===================== Versão e aviso de atualização (versao.json ao lado do index.html) ===================== */
-window.NFELAB_BUILD='2026-11-12.7';
+window.NFELAB_BUILD='2026-12-01.1';
 (function(){
   const b=document.querySelector('.brand');if(b)b.title='NF-e Lab · versão '+NFELAB_BUILD;
   function check(){
