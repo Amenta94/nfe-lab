@@ -1,4 +1,4 @@
 {
- "build": "2026-12-01.1",
- "nota": "Novo: botão \"Explicar esta nota\" no detalhe (descreve a operação e o que conferir) e visão \"Produtos\" separada por emitente, com CFOP/CST/alíquotas/ICMS-ST/preços e destaque de tributação divergente."
+ "build": "2026-12-03.4",
+ "nota": "Tela Reforma Tributária: campos e listas do Mapa de NCM agora claros (antes ficavam escuros)."
 }

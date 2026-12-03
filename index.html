@@ -1098,6 +1098,27 @@ html.thx,html.thx *{transition:background-color .3s var(--ease),border-color .3s
 .prt tr.prrow.dv td{background:rgba(190,130,20,.13)}.prt td.n,.prt th.n{text-align:right}
 .prt td{white-space:normal;max-width:260px}.prdt td{background:var(--panel2,#f7f8f7);white-space:normal}
 .prbox{padding:6px 4px}.prvt{width:100%;border-collapse:collapse;font-size:12px;margin:4px 0}.prvt th,.prvt td{padding:4px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+
+.rfk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.rfk div{background:var(--panel2,#f3f5f4);border-radius:10px;padding:10px 12px}.rfk span{display:block;font-size:11.5px;color:var(--mut,#667)}
+.rfk b{font-size:20px;font-weight:600}.rfk small{display:block;font-size:11px;color:var(--mut,#667)}
+.rftabs{display:flex;gap:2px;padding:0 12px;border-bottom:1px solid var(--line);overflow-x:auto}
+.rftabs button{border:none;background:none;padding:10px;font-size:13px;color:var(--mut,#667);border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap}
+.rftabs button.on{color:inherit;border-bottom-color:#1f6feb;font-weight:600}
+.rfbar{height:7px;border-radius:4px;background:rgba(120,130,140,.22);position:relative;min-width:80px}.rfbar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#0b7a55}
+.rft td.n,.rft th.n{text-align:right}.rft td{white-space:normal;max-width:300px}
+.rfsb{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:12.5px}
+.rfin{font-size:12px;padding:3px 6px;max-width:190px}.rfg{cursor:pointer}
+@media(max-width:720px){.rfk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.rfmulti{cursor:pointer}.rfmulti:hover td{background:rgba(120,130,140,.1)}.rfdt td{background:var(--panel2,#f7f8f7);white-space:normal}
+
+.rfseg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin:0 0 10px}.rfseg button{border:none;background:none;padding:6px 14px;font-size:12.5px;cursor:pointer;color:var(--mut,#667)}.rfseg button.on{background:rgba(31,111,235,.14);color:inherit;font-weight:600}
+.rfin,.rfin option{background:var(--panel2,var(--panel,#fff));color:var(--ink,#1c2430);border:1px solid var(--line);border-radius:8px;font:inherit;font-size:12.5px;padding:5px 8px;color-scheme:light}
+.rfin::placeholder{color:var(--mut,#8a93a0)}
+.rfcard select,.rfcard input[type=text],.rfcard input:not([type]){color-scheme:light}
+.rfcard input[type=checkbox]{accent-color:#1f6feb}
+[data-theme=dark] .rfin,[data-theme=dark] .rfcard select,[data-theme=dark] .rfcard input{color-scheme:dark}
 </style>
 <script>window.LU={"plus": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>", "minus": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg>", "paste": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/></svg>", "spark": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z\"/><path d=\"M19 17v4M17 19h4\"/></svg>", "trash": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg>", "sheet": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M3 15h18M9 3v18\"/></svg>", "filedown": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z\"/><path d=\"M14 2v5h6\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/></svg>", "dl": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M12 15V3\"/></svg>", "cols": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M12 3v18\"/></svg>", "max": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M9 21H3v-6\"/><path d=\"M21 3l-7 7\"/><path d=\"M3 21l7-7\"/></svg>", "min": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 14h6v6\"/><path d=\"M20 10h-6V4\"/><path d=\"m14 10 7-7\"/><path d=\"m3 21 7-7\"/></svg>", "copy": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>", "search": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/></svg>", "help": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg>", "sun": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg>", "moon": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg>", "monitor": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg>", "fit": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m18 8 4 4-4 4\"/><path d=\"M2 12h20\"/><path d=\"m6 8-4 4 4 4\"/></svg>", "x": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg>", "panel": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 3v18\"/></svg>", "list": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/></svg>", "chev": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg>", "back": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg>", "cloud": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 13v8\"/><path d=\"m8 17 4 4 4-4\"/><path d=\"M4.39 15.66A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24\"/></svg>", "alert": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4M12 17h.01\"/></svg>", "link": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg>", "check": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>", "folder": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/><path d=\"m9 13 3 3 3-3\"/><path d=\"M12 8v8\"/></svg>", "key": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"7.5\" cy=\"15.5\" r=\"5.5\"/><path d=\"m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3\"/></svg>"};
 window.portalTag=function(ch){ch=String(ch||'').replace(/\D/g,'');return ch.length===50?'nfse':ch.substr(20,2)};
@@ -4698,6 +4719,332 @@ function prCopiar(){
 })();
 
 /* =====================================================================
+   TELA REFORMA TRIBUTÁRIA (IBS/CBS/IS) — Cobertura · Conferência · Mapa de NCM
+   Usa os dados que o app já lê (item.rtc, item.is, alertas da auditoria).
+   ===================================================================== */
+const RFS={m:null,aba:'cob',dir:'',mes:'',q:'',cache:null,lim:200,lvl:'',ex:new Set(),exN:new Set(),vis:'ncm',nf:'',exK:new Set(),det:new Map(),soDiv:false,soConf:false,t:null,ref:rfLerRef()};
+const RF_TRAT=['Alíquota cheia','Redução de 60%','Redução de 30%','Alíquota zero','Isento/imune/não incidência','Diferimento','Suspensão','Monofásica','Alíquota fixa','Outro (não comparar)'];
+function rfLerRef(){try{return JSON.parse(localStorage.getItem('nfelab-rf-ncm')||'{}')||{}}catch(e){return{}}}
+function rfSalvaRef(){try{localStorage.setItem('nfelab-rf-ncm',JSON.stringify(RFS.ref))}catch(e){}}
+const rfNorm=s=>String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').trim();
+const rfNcm=n=>String(n||'').replace(/^(\d{4})(\d{2})(\d{2})$/,'$1.$2.$3');
+const rfPct=(a,b)=>b?Math.round(a/b*1000)/10:0;
+const rfFm=v=>String(v).replace('.',',');
+const rfN=v=>Number(v||0).toLocaleString('pt-BR');
+/* tratamento efetivamente destacado no item */
+function rfTrat(r){
+  if(!r)return'Sem grupo IBS/CBS';
+  const cst=r.CST||'';
+  if(['400','410'].includes(cst))return'Isento/imune/não incidência';
+  if(['510','515'].includes(cst))return'Diferimento';
+  if(cst==='550')return'Suspensão';
+  if(cst==='620'||r.mono)return'Monofásica';
+  if(['220','221'].includes(cst))return'Alíquota fixa';
+  const g=[r.pCBS,r.pUF,r.pMun].find(x=>x&&x.red);
+  if(g){const pr=Math.round((g.pRed||0)*100)/100;return pr>=100?'Alíquota zero':'Redução de '+rfFm(pr)+'%'}
+  if(['000','010','011'].includes(cst))return'Alíquota cheia';
+  if(['200','210','222'].includes(cst))return'Redução (sem percentual)';
+  return'CST '+(cst||'—');
+}
+function rfAbrir(){
+  if(typeof prFechar==='function')prFechar();rfFechar();
+  const m=document.createElement('div');m.className='modal rlo';m.innerHTML='<div class="card rlcard rfcard" role="dialog" aria-label="Reforma Tributária"></div>';
+  document.body.appendChild(m);RFS.m=m;RFS.lim=200;RFS.ex=new Set();
+  m.addEventListener('click',rfClick);m.addEventListener('input',rfInput);m.addEventListener('change',rfChange);
+  rfDesenhar();rfCarregar();
+}
+function rfFechar(){if(RFS.m){RFS.m.remove();RFS.m=null}}
+/* ---------- leitura das notas ---------- */
+const rfInc=(m,x,cap)=>{if(x==null||x==='')return;if(cap&&m.size>=cap&&!m.has(x))return;m.set(x,(m.get(x)||0)+1)};
+function rfAgrega(C,f){
+  const emit=f.emit||{},eid=emit.CNPJ||emit.CPF||emit.xNome||'?';
+  if(!C.em.has(eid))C.em.set(eid,{nome:emit.xNome||'',uf:emit.UF||'',cnpj:emit.CNPJ||emit.CPF||'',crt:emit.CRT||''});
+  const dh=String(f.ide&&f.ide.dhEmi||''),mes=dh.slice(0,7)||'—',tp=(f.ide&&f.ide.tpNF)||'1';
+  const its=f.itens||[],nc=its.filter(i=>i.rtc).length;
+  const als=(f.alertas||[]).filter(a=>(a.cat==='IBS/CBS'||a.cat==='IS')&&(a.lvl==='e'||a.lvl==='w'));
+  const ne=als.filter(a=>a.lvl==='e').length;
+  C.D.push({key:f.key,nNF:(f.ide&&f.ide.nNF)||'',dh:dh.slice(0,10),vNF:(f.tot&&+f.tot.vNF)||0,cf:[...new Set(its.map(i=>i.CFOP).filter(Boolean))].slice(0,4).join(', '),eid,mes,tp,ni:its.length,nc,e:ne,w:als.length-ne});
+  als.forEach(a=>{
+    const msg=String(a.msg),tpl=msg.replace(/^Item \d+: /,'Item: ').replace(/\d+[.,]\d+/g,'#');
+    const k=tp+'|'+mes+'|'+a.lvl+'|'+tpl;let g=C.al.get(k);
+    if(!g){g={tp,mes,lvl:a.lvl,cat:a.cat,tpl,msg:msg.replace(/^Item \d+: /,''),n:0,notas:0,ex:[],em:new Map(),_ld:''};C.al.set(k,g)}
+    g.n++;if(g._ld!==f.key){g._ld=f.key;g.notas++;if(g.ex.length<8)g.ex.push([f.key,f.ide&&f.ide.nNF||'']);g.em.set(eid,(g.em.get(eid)||0)+1)}
+  });
+  its.forEach(i=>{
+    const ncm=String(i.NCM||'').replace(/\D/g,'')||'—',k=ncm+'|'+tp+'|'+mes;let g=C.ncm.get(k);
+    if(!g){g={ncm,tp,mes,desc:new Map(),itens:0,notas:0,em:new Set(),lab:new Map(),cst:new Map(),cct:new Map(),cbs:new Map(),cb:new Map(),_ld:''};C.ncm.set(k,g)}
+    g.itens++;if(g._ld!==f.key){g.notas++;g._ld=f.key}
+    rfInc(g.desc,i.xProd,5);if(g.em.size<60)g.em.add(eid);
+    rfInc(g.lab,rfTrat(i.rtc));
+    if(i.rtc){rfInc(g.cst,i.rtc.CST);rfInc(g.cct,i.rtc.cClassTrib);if(i.rtc.pCBS)rfInc(g.cbs,i.rtc.pCBS.p)}
+    const ck=(i.rtc?(i.rtc.CST||'—')+'|'+(i.rtc.cClassTrib||'—'):'—|—')+'|'+(i.CFOP||'—');let c=g.cb.get(ck);
+    if(!c){c={cfop:i.CFOP||'—',cst:i.rtc?(i.rtc.CST||'—'):'—',cct:i.rtc?(i.rtc.cClassTrib||'—'):'—',lab:rfTrat(i.rtc),cbs:i.rtc&&i.rtc.pCBS?i.rtc.pCBS.p:null,itens:0,notas:0,em:new Map(),ex:[],_ld:''};g.cb.set(ck,c)}
+    c.itens++;if(c._ld!==f.key){c._ld=f.key;c.notas++;if(c.ex.length<4)c.ex.push([f.key,f.ide&&f.ide.nNF||'']);if(c.em.size<30||c.em.has(eid))c.em.set(eid,(c.em.get(eid)||0)+1)}
+  });
+}
+async function rfCarregar(){
+  const docs=S.docs.filter(d=>d.tipo==='NFE'||d.tipo==='NFCE');
+  const sig=docs.length+'|'+(docs.length?docs[0].key+'|'+docs[docs.length-1].key:'');
+  if(RFS.cache&&RFS.cache.sig===sig){rfRefresh();return}
+  const C={sig,em:new Map(),D:[],al:new Map(),ncm:new Map(),lidos:0,total:docs.length,fim:false};RFS.cache=C;let t=performance.now();
+  for(const d of docs){
+    if(RFS.cache!==C)return;
+    let f;try{f=d._stub&&typeof vFull==='function'?await vFull(d,true):d}catch(e){C.lidos++;continue}
+    if(f&&f.itens)rfAgrega(C,f);
+    C.lidos++;
+    if(performance.now()-t>150){t=performance.now();rfRefresh();await new Promise(r=>setTimeout(r))}
+  }
+  C.fim=true;rfRefresh();
+}
+/* ---------- filtros ---------- */
+const rfDocs=()=>{const C=RFS.cache;return C?C.D.filter(x=>(!RFS.dir||x.tp===RFS.dir)&&(!RFS.mes||x.mes===RFS.mes)):[]};
+const rfOk=x=>(!RFS.dir||x.tp===RFS.dir)&&(!RFS.mes||x.mes===RFS.mes);
+/* ---------- Cobertura ---------- */
+function rfCobDados(){
+  const C=RFS.cache,D=rfDocs(),E=new Map();
+  D.forEach(x=>{let r=E.get(x.eid);if(!r){const m=C.em.get(x.eid)||{};r={eid:x.eid,nome:m.nome||x.eid,uf:m.uf||'',cnpj:m.cnpj||'',crt:m.crt||'',notas:0,com:0,itens:0,itensCom:0};E.set(x.eid,r)}
+    r.notas++;if(x.nc>0)r.com++;r.itens+=x.ni;r.itensCom+=x.nc});
+  const L=[...E.values()];L.forEach(r=>{r.pct=rfPct(r.com,r.notas);r.sit=r.com===r.notas?'ok':r.com===0?'none':'part'});
+  const M=new Map();D.forEach(x=>{let r=M.get(x.mes);if(!r){r={mes:x.mes,notas:0,com:0};M.set(x.mes,r)}r.notas++;if(x.nc>0)r.com++});
+  return{D,L,M:[...M.values()].sort((a,b)=>a.mes.localeCompare(b.mes))};
+}
+const rfCrtLb=c=>({'1':'Simples','2':'Simples (excesso)','3':'Regime normal'}[c]||'—');
+function rfCobHTML(){
+  const {D,L,M}=rfCobDados();
+  if(!D.length)return'<div class="empty" style="padding:30px">Carregue NF-e/NFC-e para ver a cobertura de IBS/CBS.</div>';
+  const nCom=D.filter(x=>x.nc>0).length,ni=D.reduce((a,x)=>a+x.ni,0),nic=D.reduce((a,x)=>a+x.nc,0);
+  const emDia=L.filter(r=>r.sit==='ok').length;
+  let h=`<div class="rfk"><div><span>Notas com grupo IBS/CBS</span><b>${rfFm(rfPct(nCom,D.length))}%</b><small>${rfN(nCom)} de ${rfN(D.length)}</small></div><div><span>Itens com grupo</span><b>${rfFm(rfPct(nic,ni))}%</b><small>${rfN(nic)} de ${rfN(ni)}</small></div><div><span>Emitentes em dia</span><b>${emDia} de ${L.length}</b><small>100% das notas com grupo</small></div><div><span>Notas sem grupo</span><b>${rfN(D.length-nCom)}</b><small>no filtro atual</small></div></div>`;
+  const q=RFS.q.trim().toLowerCase();
+  let R=L.filter(r=>!q||(r.nome+' '+r.cnpj).toLowerCase().includes(q)).sort((a,b)=>a.pct-b.pct||b.notas-a.notas);
+  h+=`<table class="rlt0 rft"><thead><tr><th>Emitente</th><th>CNPJ</th><th>UF</th><th>Regime</th><th class="n">Notas</th><th style="width:150px">Com grupo IBS/CBS</th><th>Situação</th></tr></thead><tbody>`;
+  R.slice(0,RFS.lim).forEach(r=>{
+    const sit=r.sit==='ok'?'<span class="extag ok">em dia</span>':r.sit==='none'?`<span class="extag ${r.crt==='3'?'er':'nt'}">${r.crt==='3'?'não destaca':'não destaca (Simples/MEI)'}</span>`:`<span class="extag at">parcial ${rfFm(r.pct)}%</span>`;
+    h+=`<tr><td>${esc(r.nome)}</td><td>${esc(prCnpjX(r.cnpj))}</td><td>${esc(r.uf)}</td><td>${esc(rfCrtLb(r.crt))}</td><td class="n">${rfN(r.notas)}</td><td><div class="rfbar"><i style="width:${r.pct}%"></i></div></td><td>${sit}</td></tr>`});
+  h+='</tbody></table>';
+  if(R.length>RFS.lim)h+=`<div style="padding:12px;text-align:center"><button class="btn" data-rfmore>Mostrar mais (exibindo ${rfN(RFS.lim)} de ${rfN(R.length)})</button></div>`;
+  if(M.length>1){h+=`<div class="exlb" style="margin:14px 0 4px">Cobertura por mês</div><table class="rlt0 rft"><thead><tr><th>Mês</th><th class="n">Notas</th><th class="n">Com grupo</th><th style="width:150px">%</th></tr></thead><tbody>`+M.map(r=>`<tr><td>${esc(r.mes)}</td><td class="n">${rfN(r.notas)}</td><td class="n">${rfN(r.com)}</td><td><div class="rfbar"><i style="width:${rfPct(r.com,r.notas)}%"></i></div></td></tr>`).join('')+'</tbody></table>'}
+  h+='<p class="exsub" style="margin-top:10px">Regime normal (CRT 3) emitindo desde 2026 sem o grupo gera alerta na auditoria. Simples/MEI mostrados à parte porque a obrigatoriedade depende do período e do regime: confira a norma vigente.</p>';
+  return h;
+}
+const prCnpjX=c=>String(c||'').replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/,'$1.$2.$3/$4-$5');
+/* ---------- Conferência ---------- */
+function rfConfDados(){
+  const C=RFS.cache,D=rfDocs();const G=new Map();
+  C.al.forEach(g=>{if(!rfOk(g))return;const k=g.lvl+'|'+g.tpl;let r=G.get(k);
+    if(!r){r={lvl:g.lvl,cat:g.cat,msg:g.msg,tpl:g.tpl,n:0,notas:0,ex:[],em:new Map()};G.set(k,r)}
+    r.n+=g.n;r.notas+=g.notas;g.ex.forEach(x=>{if(r.ex.length<8&&!r.ex.some(y=>y[0]===x[0]))r.ex.push(x)});g.em.forEach((v,e)=>r.em.set(e,(r.em.get(e)||0)+v))});
+  let L=[...G.values()].sort((a,b)=>(a.lvl===b.lvl?0:a.lvl==='e'?-1:1)||b.n-a.n);
+  L.forEach(r=>{r.vex=r.n>1&&r.tpl.includes('#');r.msg=r.msg.charAt(0).toUpperCase()+r.msg.slice(1)});
+  if(RFS.lvl)L=L.filter(x=>x.lvl===RFS.lvl);
+  return{D,L};
+}
+function rfConfHTML(){
+  const {D,L}=rfConfDados();const C=RFS.cache;
+  if(!D.length)return'<div class="empty" style="padding:30px">Carregue NF-e/NFC-e para conferir IBS/CBS.</div>';
+  const com=D.filter(x=>x.nc>0),sem=com.filter(x=>x.e===0&&x.w===0).length,err=com.filter(x=>x.e>0).length,at=com.filter(x=>x.e===0&&x.w>0).length;
+  const semGrupoAl=D.filter(x=>x.nc===0&&(x.e||x.w)).length;
+  let h=`<div class="rfk"><div><span>Notas com grupo conferidas</span><b>${rfN(com.length)}</b><small>de ${rfN(D.length)} no filtro</small></div><div><span>Sem pendência</span><b style="color:var(--text-success,#0b6a49)">${rfN(sem)}</b><small>&nbsp;</small></div><div><span>Atenção</span><b style="color:#8a5a00">${rfN(at)}</b><small>&nbsp;</small></div><div><span>Erro</span><b style="color:#a02020">${rfN(err)}</b><small>${semGrupoAl?rfN(semGrupoAl)+' sem grupo com alerta':'&nbsp;'}</small></div></div>`;
+  if(!L.length)h+=`<div class="exck exok"><span class="exi">✔</span><div>Nenhuma pendência de IBS/CBS/IS nas notas do filtro.${com.length?'':' (Nenhuma nota traz o grupo ainda.)'}</div></div>`;
+  L.forEach((g,i)=>{
+    const id=g.lvl+'|'+g.msg,ab=RFS.ex.has(id);
+    const top=[...g.em.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([e,n])=>((C.em.get(e)||{}).nome||e)+' ('+n+')').join(' · ');
+    h+=`<div class="exck ${g.lvl==='e'?'exer':'exat'} rfg" data-rfg="${esc(id)}"><span class="exi">${g.lvl==='e'?'✖':'⚠'}</span><div style="flex:1"><b style="font-weight:500">${esc(g.msg)}</b><div class="exsub">${rfN(g.n)} ocorrência(s) em ${rfN(g.notas)} nota(s)${g.vex?' · valores do 1º exemplo':''}${top?' · '+esc(top):''}</div>${ab?`<div style="margin-top:6px">${g.ex.map(x=>`<button class="btn sm" data-rfopen="${esc(x[0])}">nº ${esc(x[1]||'?')}</button>`).join(' ')}${g.notas>g.ex.length?` <span class="exsub">+ ${rfN(g.notas-g.ex.length)} nota(s)</span>`:''}</div>`:''}</div><span class="exsub">${ab?'▴':'▾'}</span></div>`});
+  h+='<p class="exsub" style="margin-top:10px">As regras vêm da auditoria de cada nota (CST × cClassTrib, alíquotas do período, cálculo dos valores, totais e base). Referência usada em 2026: IBS 0,1% e CBS 0,9%; 2027–2028: IBS 0,05% UF + 0,05% município. Clique numa linha para ver notas de exemplo.</p>';
+  return h;
+}
+/* ---------- Mapa de NCM ---------- */
+function rfNcmDados(){
+  const C=RFS.cache,M=new Map();
+  C.ncm.forEach(g=>{if(!rfOk(g))return;let r=M.get(g.ncm);
+    if(!r){r={ncm:g.ncm,desc:new Map(),itens:0,notas:0,em:new Set(),lab:new Map(),cst:new Map(),cct:new Map(),cbs:new Map(),cb:new Map()};M.set(g.ncm,r)}
+    r.itens+=g.itens;r.notas+=g.notas;g.em.forEach(e=>r.em.add(e));
+    [['desc'],['lab'],['cst'],['cct'],['cbs']].forEach(([k])=>g[k].forEach((v,x)=>r[k].set(x,(r[k].get(x)||0)+v)));
+    g.cb.forEach((c,k)=>{let x=r.cb.get(k);if(!x){x={cfop:c.cfop,cst:c.cst,cct:c.cct,lab:c.lab,cbs:c.cbs,itens:0,notas:0,em:new Map(),ex:[]};r.cb.set(k,x)}
+      x.itens+=c.itens;x.notas+=c.notas;c.em.forEach((v,e)=>x.em.set(e,(x.em.get(e)||0)+v));c.ex.forEach(y=>{if(x.ex.length<6&&!x.ex.some(z=>z[0]===y[0]))x.ex.push(y)})})});
+  const top=m=>[...m.entries()].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  let L=[...M.values()].map(r=>{
+    const lab=top(r.lab),ref=RFS.ref[r.ncm]||{};
+    const dom=lab[0]||'—',tem=ref.t&&rfNorm(ref.t)!=='outro (nao comparar)';
+    let st='conf';
+    if(tem){st=rfNorm(ref.t)===rfNorm(dom)?'ok':'div';
+      if(st==='ok'&&ref.c&&top(r.cct)[0]&&String(ref.c).trim()!==String(top(r.cct)[0]))st='divc'}
+    return{...r,labs:lab,dom,st,ref,cstT:top(r.cst),cctT:top(r.cct),cbsT:top(r.cbs),descT:top(r.desc)[0]||'',combos:[...r.cb.values()].sort((a,b)=>b.notas-a.notas)}});
+  const q=RFS.q.trim().toLowerCase();
+  if(q)L=L.filter(r=>(r.ncm+' '+rfNcm(r.ncm)+' '+r.descT).toLowerCase().includes(q));
+  if(RFS.soDiv)L=L.filter(r=>r.st==='div'||r.st==='divc'||r.labs.length>1);
+  if(RFS.soConf)L=L.filter(r=>r.st==='conf');
+  const ordem={div:0,divc:0,conf:1,ok:2};
+  L.sort((a,b)=>ordem[a.st]-ordem[b.st]||b.notas-a.notas);
+  return L;
+}
+function rfComboHTML(r){
+  const C=RFS.cache;
+  return`<tr class="rfdt"><td colspan="9"><div class="prbox"><table class="prvt"><thead><tr><th>CFOP</th><th>CST / cClassTrib</th><th>Tratamento</th><th>CBS efet.</th><th class="n">Itens</th><th class="n">Notas</th><th>Emitentes (itens)</th><th>Notas de exemplo</th></tr></thead><tbody>`+
+   r.combos.map(c=>`<tr><td>${esc(c.cfop)}</td><td>${esc(c.cst)} / ${esc(c.cct)}</td><td>${esc(c.lab)}</td><td>${c.cbs==null?'—':esc(rfFm(c.cbs))+'%'}</td><td class="n">${rfN(c.itens)}</td><td class="n">${rfN(c.notas)}</td><td style="white-space:normal">${esc([...c.em.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4).map(([e,n])=>((C.em.get(e)||{}).nome||e)+' ('+n+')').join(' · '))}${c.em.size>4?' …':''}</td><td>${c.ex.slice(0,4).map(x=>`<button class="btn sm" data-rfopen="${esc(x[0])}">nº ${esc(x[1]||'?')}</button>`).join(' ')}</td></tr>`).join('')+
+   `</tbody></table><p class="exsub">Cada linha é uma combinação diferente de CFOP, CST e cClassTrib destacada para este NCM. Se o NCM deveria ter um único tratamento, as linhas que fogem dele mostram o emitente e a nota para conferir.</p></div></td></tr>`;
+}
+function rfVisHTML(){return`<div class="rfseg"><button data-rfvis="ncm" class="${RFS.vis==='ncm'?'on':''}">Por NCM → notas</button><button data-rfvis="nota" class="${RFS.vis==='nota'?'on':''}">Por nota → produtos</button></div>`}
+function rfNotasHTML(){
+  const C=RFS.cache;let L=rfDocs();
+  const q=RFS.q.trim().toLowerCase();
+  if(q)L=L.filter(x=>(String(x.nNF)+' '+((C.em.get(x.eid)||{}).nome||'')+' '+x.key+' '+x.cf).toLowerCase().includes(q));
+  if(RFS.nf==='pend')L=L.filter(x=>x.e||x.w);else if(RFS.nf==='err')L=L.filter(x=>x.e);else if(RFS.nf==='sem')L=L.filter(x=>x.nc===0);
+  L=L.slice().sort((a,b)=>String(b.dh).localeCompare(String(a.dh))||String(b.nNF).localeCompare(String(a.nNF),undefined,{numeric:true}));
+  let h=`<div class="rfsb"><span>${rfN(L.length)} nota(s)</span><span class="rlsp"></span><label class="rlmod">Mostrar: <select id="rfNf"><option value="">todas</option><option value="pend" ${RFS.nf==='pend'?'selected':''}>com pendência de IBS/CBS</option><option value="err" ${RFS.nf==='err'?'selected':''}>com erro</option><option value="sem" ${RFS.nf==='sem'?'selected':''}>sem grupo IBS/CBS</option></select></label></div>`;
+  h+='<table class="rlt0 rft"><thead><tr><th></th><th>Nº</th><th>Data</th><th>Emitente</th><th>Tipo</th><th>CFOP</th><th class="n">Itens</th><th class="n">Valor</th><th>IBS/CBS</th></tr></thead><tbody>';
+  L.slice(0,RFS.lim).forEach(x=>{
+    const ab=RFS.exK.has(x.key),em=(C.em.get(x.eid)||{}).nome||x.eid;
+    const sit=x.nc===0?'<span class="extag nt">sem grupo</span>':x.e?`<span class="extag er">${x.e} erro(s)</span>`:x.w?`<span class="extag at">${x.w} atenção</span>`:'<span class="extag ok">ok</span>';
+    h+=`<tr class="rfnr rfmulti" data-rfnota="${esc(x.key)}"><td>${ab?'▴':'▾'}</td><td>${esc(x.nNF)}</td><td>${esc(x.dh)}</td><td>${esc(em)}</td><td>${x.tp==='0'?'Entrada':'Saída'}</td><td>${esc(x.cf||'—')}</td><td class="n">${rfN(x.ni)}</td><td class="n">${exNum(x.vNF)}</td><td>${sit}</td></tr>`;
+    if(ab)h+=rfItensHTML(x)});
+  h+='</tbody></table>';
+  if(L.length>RFS.lim)h+=`<div style="padding:12px;text-align:center"><button class="btn" data-rfmore>Mostrar mais (exibindo ${rfN(RFS.lim)} de ${rfN(L.length)})</button></div>`;
+  h+='<p class="exsub" style="margin-top:10px">Clique na nota para ver os produtos dela, com NCM, CFOP, CST do ICMS, CST e cClassTrib do IBS/CBS e o tratamento destacado.</p>';
+  return h;
+}
+function rfItensHTML(x){
+  const r=RFS.det.get(x.key);
+  if(!r)return`<tr class="rfdt"><td colspan="9"><div class="prbox exsub">Lendo itens da nota…</div></td></tr>`;
+  if(!r.length)return`<tr class="rfdt"><td colspan="9"><div class="prbox exsub">Nota sem itens.</div></td></tr>`;
+  return`<tr class="rfdt"><td colspan="9"><div class="prbox"><table class="prvt"><thead><tr><th>Item</th><th>Produto</th><th>NCM</th><th>CFOP</th><th>CST ICMS</th><th>CST IBS/CBS</th><th>cClassTrib</th><th>Tratamento</th><th class="n">CBS %</th><th class="n">BC IBS/CBS</th><th class="n">IBS</th><th class="n">CBS</th><th></th></tr></thead><tbody>`+
+   r.map(i=>`<tr><td>${esc(i.n)}</td><td style="white-space:normal">${esc(i.cProd)} · ${esc(i.desc)}</td><td>${esc(rfNcm(i.ncm))}</td><td>${esc(i.cfop)}</td><td>${esc(i.cstI)}</td><td>${esc(i.cst)}</td><td>${esc(i.cct)}</td><td>${esc(i.trat)}</td><td class="n">${i.cbs==null?'—':esc(rfFm(i.cbs))}</td><td class="n">${i.bc==null?'—':exNum(i.bc)}</td><td class="n">${i.ibs==null?'—':exNum(i.ibs)}</td><td class="n">${i.vcbs==null?'—':exNum(i.vcbs)}</td><td>${i.al.length?`<span class="extag ${i.al.some(a=>a[0]==='e')?'er':'at'}" title="${esc(i.al.map(a=>a[1]).join('\n'))}">${i.al.length} alerta(s)</span>`:''}</td></tr>`).join('')+
+   `</tbody></table><div style="margin-top:6px"><button class="btn sm" data-rfopen="${esc(x.key)}">Abrir nota completa</button></div></div></td></tr>`;
+}
+async function rfLoadNota(key){
+  if(RFS.det.has(key))return;
+  try{
+    const d=findDoc(key);if(!d){RFS.det.set(key,[]);return}
+    const f=d._stub&&typeof vFull==='function'?await vFull(d,true):d;
+    RFS.det.set(key,(f.itens||[]).map(i=>{const r=i.rtc;return{n:i.n,cProd:i.cProd||'',desc:i.xProd||'',ncm:String(i.NCM||'').replace(/\D/g,''),cfop:i.CFOP||'—',cstI:(i.icms&&i.icms.CST)||'—',cst:r?r.CST||'—':'—',cct:r?r.cClassTrib||'—':'—',trat:rfTrat(r),cbs:r&&r.pCBS?r.pCBS.p:null,bc:r?r.vBC:null,ibs:r?(r.vUF||0)+(r.vMun||0):null,vcbs:r?r.vCBS:null,
+      al:(f.alertas||[]).filter(a=>a.item===i.n&&(a.cat==='IBS/CBS'||a.cat==='IS')&&(a.lvl==='e'||a.lvl==='w')).map(a=>[a.lvl,a.msg])}}));
+  }catch(e){RFS.det.set(key,[])}
+}
+function rfNcmHTML(){
+  const C=RFS.cache;if(!C||!C.total)return'<div class="empty" style="padding:30px">Carregue NF-e/NFC-e para montar o mapa de NCM.</div>';
+  if(RFS.vis==='nota')return rfVisHTML()+rfNotasHTML();
+  const L=rfNcmDados();
+  const nref=Object.keys(RFS.ref).length;
+  const opt=v=>`<option value=""></option>`+RF_TRAT.map(t=>`<option ${rfNorm(v)===rfNorm(t)?'selected':''}>${esc(t)}</option>`).join('')+((v&&!RF_TRAT.some(t=>rfNorm(t)===rfNorm(v)))?`<option selected>${esc(v)}</option>`:'');
+  let h=rfVisHTML()+`<div class="rfsb"><span>${rfN(L.length)} NCM · ${rfN(nref)} com tratamento esperado informado</span><span class="rlsp"></span>
+   <label class="rlmod"><input type="checkbox" id="rfDiv" ${RFS.soDiv?'checked':''}> só divergentes/variando</label>
+   <label class="rlmod"><input type="checkbox" id="rfConfOnly" ${RFS.soConf?'checked':''}> só a confirmar</label>
+   <button class="btn sm" data-rfimp>Importar lista</button><button class="btn sm" data-rfmod>Modelo CSV</button><button class="btn sm" data-rflimpa>Limpar lista</button><input type="file" id="rfFile" accept=".csv,.txt,.tsv" hidden></div>`;
+  h+=`<table class="rlt0 rft"><thead><tr><th>NCM</th><th>Produto</th><th class="n">Notas</th><th>Destacado</th><th>CST / cClassTrib</th><th>CBS efet.</th><th>Esperado (você define)</th><th>cClassTrib esp.</th><th>Status</th></tr></thead><tbody>`;
+  L.slice(0,RFS.lim).forEach(r=>{
+    const st=r.st==='ok'?'<span class="extag ok">confere</span>':r.st==='div'?'<span class="extag er">diverge</span>':r.st==='divc'?'<span class="extag at">cClassTrib diverge</span>':'<span class="extag nt">a confirmar</span>';
+    const nc=r.combos.length,ab=RFS.exN.has(r.ncm);
+    const dest=nc>1?`<span class="extag at">${nc} combinações</span> <span class="exsub">principal: ${esc(r.dom)}</span>`:esc(r.dom);
+    const cc=nc>1?`<span class="exsub">${ab?'▴ ocultar':'▾ ver quem destacou o quê'}</span>`:`${esc(r.combos[0]?r.combos[0].cst+' / '+r.combos[0].cct:'—')}${nc===1?' <span class="exsub" data-rfncm-hint></span>':''}`;
+    h+=`<tr class="rfnr ${nc>1?'rfmulti':''}" data-rfncm="${esc(r.ncm)}"><td>${esc(rfNcm(r.ncm))}</td><td>${esc(r.descT)}</td><td class="n">${rfN(r.notas)}</td><td>${dest}</td><td>${cc}</td><td>${nc>1?'<span class="exsub">varia</span>':r.cbsT.length?esc(r.cbsT.slice(0,1).map(rfFm).join(''))+'%':'—'}</td>
+     <td><select data-rfsel="${esc(r.ncm)}" class="rfin">${opt(r.ref.t||'')}</select></td><td><input data-rfcc="${esc(r.ncm)}" class="rfin" size="7" maxlength="6" value="${esc(r.ref.c||'')}" placeholder="opcional"></td><td>${st}</td></tr>`;
+    if(RFS.exN.has(r.ncm)&&nc>1)h+=rfComboHTML(r)});
+  h+='</tbody></table>';
+  if(L.length>RFS.lim)h+=`<div style="padding:12px;text-align:center"><button class="btn" data-rfmore>Mostrar mais (exibindo ${rfN(RFS.lim)} de ${rfN(L.length)})</button></div>`;
+  h+='<p class="exsub" style="margin-top:10px">A coluna “Esperado” é sua: o app não define o enquadramento do NCM. Escolha o tratamento que você validou na LC 214/2025 (ou importe uma lista) e o app compara com o que o emitente destacou. A lista fica salva neste navegador.</p>';
+  return h;
+}
+/* ---------- tela ---------- */
+function rfDesenhar(){
+  if(!RFS.m)return;const card=RFS.m.querySelector('.rfcard');
+  const meses=RFS.cache?[...new Set(RFS.cache.D.map(x=>x.mes))].sort():[];
+  card.innerHTML=`<div class="rlhd"><div><h2>Reforma Tributária</h2><p class="mut">IBS, CBS e Imposto Seletivo nas notas carregadas: quem já destaca, o que a auditoria aponta e como cada NCM está sendo tratado.</p></div><button class="btn sm" data-rfx title="Fechar (Esc)">✕</button></div>
+  <div class="rftabs"><button data-rfab="cob" class="${RFS.aba==='cob'?'on':''}">Cobertura IBS/CBS</button><button data-rfab="conf" class="${RFS.aba==='conf'?'on':''}">Conferência</button><button data-rfab="ncm" class="${RFS.aba==='ncm'?'on':''}">Mapa de NCM</button></div>
+  <div class="rltb"><label class="rlmod">Notas de: <select id="rfDir"><option value="" ${RFS.dir===''?'selected':''}>entrada e saída</option><option value="1" ${RFS.dir==='1'?'selected':''}>só saída</option><option value="0" ${RFS.dir==='0'?'selected':''}>só entrada</option></select></label>
+   <label class="rlmod">Mês: <select id="rfMes"><option value="">todos</option>${meses.map(m=>`<option ${RFS.mes===m?'selected':''}>${esc(m)}</option>`).join('')}</select></label>
+   ${RFS.aba==='conf'?`<label class="rlmod">Nível: <select id="rfLvl"><option value="">erros e atenção</option><option value="e" ${RFS.lvl==='e'?'selected':''}>só erros</option><option value="w" ${RFS.lvl==='w'?'selected':''}>só atenção</option></select></label>`:''}<span class="rlsp"></span>
+   <button class="btn xlsx" data-rfxl>Exportar Excel</button></div>
+  <div class="rlsb"><span id="rfRes"></span><span class="rlsp"></span>${RFS.aba!=='conf'?`<label>Pesquisar <input id="rfQ" value="${esc(RFS.q)}" placeholder="${RFS.aba==='ncm'?(RFS.vis==='nota'?'nº da nota, emitente ou CFOP':'NCM ou produto'):'emitente ou CNPJ'}"></label>`:''}</div>
+  <div class="rltw" id="rfTw"></div>`;
+  rfRefresh();
+}
+function rfRefresh(){
+  if(!RFS.m)return;const tw=RFS.m.querySelector('#rfTw');if(!tw)return;
+  const C=RFS.cache,sc=tw.scrollTop;
+  tw.innerHTML=!C?'':RFS.aba==='cob'?rfCobHTML():RFS.aba==='conf'?rfConfHTML():rfNcmHTML();tw.scrollTop=sc;
+  const r=RFS.m.querySelector('#rfRes');
+  if(r)r.innerHTML=C&&!C.fim?`<span class="extag at">lendo ${rfN(C.lidos)}/${rfN(C.total)} notas…</span>`:C?`<span class="extag nt">${rfN(C.D.length)} nota(s) NF-e/NFC-e analisadas</span>`:'';
+  const ms=RFS.m.querySelector('#rfMes');
+  if(ms&&C){const tem=[...new Set(C.D.map(x=>x.mes))].sort();if(ms.options.length-1!==tem.length){ms.innerHTML='<option value="">todos</option>'+tem.map(m=>`<option ${RFS.mes===m?'selected':''}>${esc(m)}</option>`).join('')}}
+}
+function rfClick(e){
+  const t=e.target;
+  if(t===RFS.m||t.closest('[data-rfx]')){rfFechar();return}
+  const ab=t.closest('[data-rfab]');if(ab){RFS.aba=ab.dataset.rfab;RFS.lim=200;RFS.q='';rfDesenhar();return}
+  const op=t.closest('[data-rfopen]');if(op){const k=op.dataset.rfopen;rfFechar();S.sel=k;S.sub='aud';const b=document.querySelector('nav.tabs button[data-tab="xml"]');if(b)b.click();render();return}
+  const nr=t.closest('[data-rfncm]');if(nr&&!t.closest('select,input,button')){const n=nr.dataset.rfncm;if(RFS.exN.has(n))RFS.exN.delete(n);else RFS.exN.add(n);rfRefresh();return}
+  const vs=t.closest('[data-rfvis]');if(vs){RFS.vis=vs.dataset.rfvis;RFS.lim=200;RFS.q='';rfDesenhar();return}
+  const nt=t.closest('[data-rfnota]');if(nt&&!t.closest('button')){const k=nt.dataset.rfnota;if(RFS.exK.has(k))RFS.exK.delete(k);else{RFS.exK.add(k);rfLoadNota(k).then(rfRefresh)}rfRefresh();return}
+  const g=t.closest('[data-rfg]');if(g&&!t.closest('button')){const id=g.dataset.rfg;if(RFS.ex.has(id))RFS.ex.delete(id);else RFS.ex.add(id);rfRefresh();return}
+  if(t.closest('[data-rfmore]')){RFS.lim+=200;rfRefresh();return}
+  if(t.closest('[data-rfxl]')){rfExcel();return}
+  if(t.closest('[data-rfimp]')){const f=RFS.m.querySelector('#rfFile');if(f)f.click();return}
+  if(t.closest('[data-rfmod]')){rfModelo();return}
+  if(t.closest('[data-rflimpa]')){if(Object.keys(RFS.ref).length&&confirm('Apagar toda a lista de tratamento esperado por NCM?')){RFS.ref={};rfSalvaRef();rfRefresh()}return}
+}
+function rfInput(e){
+  if(e.target.id==='rfQ'){RFS.q=e.target.value;RFS.lim=200;clearTimeout(RFS.t);RFS.t=setTimeout(rfRefresh,200)}
+  else if(e.target.dataset.rfcc!==undefined){const n=e.target.dataset.rfcc;const r=RFS.ref[n]||(RFS.ref[n]={});r.c=e.target.value.replace(/\D/g,'').slice(0,6);if(!r.t&&!r.c)delete RFS.ref[n];rfSalvaRef()}
+}
+function rfChange(e){
+  const i=e.target.id;
+  if(i==='rfDir'){RFS.dir=e.target.value;RFS.lim=200;rfRefresh()}
+  else if(i==='rfMes'){RFS.mes=e.target.value;RFS.lim=200;rfRefresh()}
+  else if(i==='rfNf'){RFS.nf=e.target.value;RFS.lim=200;rfRefresh()}
+  else if(i==='rfLvl'){RFS.lvl=e.target.value;rfRefresh()}
+  else if(i==='rfDiv'){RFS.soDiv=e.target.checked;RFS.lim=200;rfRefresh()}
+  else if(i==='rfConfOnly'){RFS.soConf=e.target.checked;RFS.lim=200;rfRefresh()}
+  else if(i==='rfFile'){const f=e.target.files&&e.target.files[0];e.target.value='';if(f)rfImporta(f)}
+  else if(e.target.dataset.rfsel!==undefined){const n=e.target.dataset.rfsel,v=e.target.value;const r=RFS.ref[n]||(RFS.ref[n]={});r.t=v;if(!r.t&&!r.c)delete RFS.ref[n];rfSalvaRef();rfRefresh()}
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&RFS.m&&!document.querySelector('.rlo2')){const a=document.activeElement;if(a&&a.tagName==='SELECT')return;rfFechar()}});
+/* ---------- importar / modelo / exportar ---------- */
+function rfImporta(file){
+  const rd=new FileReader();
+  rd.onload=()=>{
+    const txt=String(rd.result||'').replace(/^﻿/,'');const lin=txt.split(/\r?\n/).filter(x=>x.trim());
+    if(!lin.length){toast('Arquivo vazio.');return}
+    const sep=lin[0].includes(';')?';':lin[0].includes('\t')?'\t':',';let ok=0,ign=0;
+    lin.forEach(l=>{const c=l.split(sep).map(x=>x.trim().replace(/^"|"$/g,''));const ncm=(c[0]||'').replace(/\D/g,'');
+      if(ncm.length<4||ncm.length>8){ign++;return}
+      const trat=RF_TRAT.find(t=>rfNorm(t)===rfNorm(c[1]))||c[1]||'';
+      const cc=(c[2]||'').replace(/\D/g,'').slice(0,6);
+      if(!trat&&!cc){ign++;return}
+      RFS.ref[ncm]={t:trat,c:cc};ok++});
+    rfSalvaRef();rfRefresh();toast(`Lista importada: ${ok} NCM${ign?` (${ign} linha(s) ignorada(s), incluindo cabeçalho)`:''}.`);
+  };
+  rd.readAsText(file,'utf-8');
+}
+function rfModelo(){
+  const t='NCM;Tratamento esperado;cClassTrib (opcional)\r\n02032900;Alíquota cheia;\r\n16010000;Redução de 60%;\r\n\r\n# Tratamentos aceitos: '+RF_TRAT.join(' | ')+'\r\n';
+  try{saveFile('modelo_ncm_reforma.csv',new Blob(['﻿'+t],{type:'text/csv;charset=utf-8'}),null)}catch(e){toast('Não consegui gerar o modelo: '+e.message)}
+}
+async function rfExcel(){
+  const C=RFS.cache;if(!C||!C.fim){toast('Aguarde terminar de ler as notas para exportar.');return}
+  const {L:cob,M}=rfCobDados(),{L:conf}=rfConfDados(),ncm=rfNcmDados();
+  const stT={ok:'Confere',div:'Diverge',divc:'cClassTrib diverge',conf:'A confirmar'};
+  const sh=[
+   {name:'Cobertura',rows:[['Emitente','CNPJ/CPF','UF','Regime','Notas','Com grupo IBS/CBS','% com grupo','Itens','Itens com grupo','Situação']].concat(cob.sort((a,b)=>a.pct-b.pct||b.notas-a.notas).map(r=>[r.nome,r.cnpj,r.uf,rfCrtLb(r.crt),r.notas,r.com,r.pct,r.itens,r.itensCom,r.sit==='ok'?'Em dia':r.sit==='none'?'Não destaca':'Parcial'])),types:['s','s','s','s','q','q','n','q','q','s'],widths:[34,19,6,16,8,12,10,8,12,14]},
+   {name:'Cobertura por mês',rows:[['Mês','Notas','Com grupo','% com grupo']].concat(M.map(r=>[r.mes,r.notas,r.com,rfPct(r.com,r.notas)])),types:['s','q','q','n'],widths:[12,10,12,12]},
+   {name:'Conferência',rows:[['Nível','Origem','Mensagem','Ocorrências','Notas','Emitentes mais afetados','Notas de exemplo (nº)']].concat(conf.map(g=>[g.lvl==='e'?'Erro':'Atenção',g.cat,g.msg,g.n,g.notas,[...g.em.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([e,n])=>((C.em.get(e)||{}).nome||e)+' ('+n+')').join(' | '),g.ex.map(x=>x[1]).join(', ')])),types:['s','s','s','q','q','s','s'],widths:[9,9,80,11,8,50,30]},
+   {name:'Notas',rows:[['Nº','Data','Emitente','Tipo','CFOPs','Itens','Valor','Itens com IBS/CBS','Erros','Atenções','Chave']].concat(rfDocs().slice().sort((a,b)=>String(b.dh).localeCompare(String(a.dh))).map(x=>[x.nNF,x.dh,(C.em.get(x.eid)||{}).nome||x.eid,x.tp==='0'?'Entrada':'Saída',x.cf,x.ni,x.vNF,x.nc,x.e,x.w,x.key])),types:['s','d','s','s','s','q','n','q','q','q','s'],widths:[10,12,34,9,16,7,13,14,8,9,46]},
+   {name:'NCM por combinação',rows:[['NCM','Produto','CFOP','CST','cClassTrib','Tratamento','CBS efetiva %','Itens','Notas','Emitentes (itens)','Notas de exemplo (nº)']].concat(ncm.flatMap(r=>r.combos.map(c=>[rfNcm(r.ncm),r.descT,c.cfop,c.cst,c.cct,c.lab,c.cbs==null?'':rfFm(c.cbs),c.itens,c.notas,[...c.em.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6).map(([e,n])=>((C.em.get(e)||{}).nome||e)+' ('+n+')').join(' | '),c.ex.map(x=>x[1]).join(', ')]))),types:['s','s','s','s','s','s','s','q','q','s','s'],widths:[13,36,8,7,12,26,12,8,8,60,26]},
+   {name:'Mapa de NCM',rows:[['NCM','Produto','Itens','Notas','Emitentes','Destacado (principal)','Todos os tratamentos','CST','cClassTrib','CBS efetiva %','Esperado','cClassTrib esperado','Status']].concat(ncm.map(r=>[rfNcm(r.ncm),r.descT,r.itens,r.notas,r.em.size,r.dom,r.labs.join(' | '),r.cstT.join(', '),r.cctT.join(', '),r.cbsT.map(rfFm).join(', '),r.ref.t||'',r.ref.c||'',stT[r.st]])),types:['s','s','q','q','q','s','s','s','s','s','s','s','s'],widths:[13,36,8,8,10,26,40,12,16,12,26,14,18]}];
+  try{await saveFile(`Reforma_Tributaria_${new Date().toISOString().slice(0,10)}.xlsx`,xlBook(sh),null);toast('Excel gerado: cobertura, conferência e mapa de NCM.')}catch(e){toast('Não consegui gerar o Excel: '+e.message)}
+}
+/* ---------- botão no cabeçalho ---------- */
+(function(){
+  const add=()=>{const nav=document.querySelector('nav.tabs');if(nav&&!nav.querySelector('[data-rf]')){const b=document.createElement('button');b.setAttribute('data-rf','');b.textContent='Reforma Tributária';b.title='IBS/CBS: cobertura, conferência e mapa de NCM';nav.appendChild(b)}};
+  add();document.addEventListener('click',e=>{if(e.target.closest('[data-rf]')){e.preventDefault();rfAbrir()}});
+  const _r=render;render=function(){const x=_r.apply(this,arguments);try{add();if(RFS.m&&RFS.cache&&RFS.cache.fim){const n=S.docs.filter(d=>d.tipo==='NFE'||d.tipo==='NFCE').length;if(n!==RFS.cache.total)rfCarregar()}}catch(e){}return x};
+  try{if(typeof HELP_SEC!=='undefined')HELP_SEC.push(['reforma','⚖','Reforma Tributária',`<h3>Tela Reforma Tributária</h3>
+   <div class="hrow"><span class="htab">Cobertura IBS/CBS</span><p>Quantas notas e itens já trazem o grupo de IBS/CBS, por emitente e por mês. Mostra quem ainda não destaca.</p></div>
+   <div class="hrow"><span class="htab">Conferência</span><p>Junta os alertas de IBS/CBS/IS da auditoria de todas as notas em grupos, com contagem e notas de exemplo.</p></div>
+   <div class="hrow"><span class="htab">Mapa de NCM</span><p>Mostra o tratamento destacado por NCM (cheia, redução, zero, isento…). Você informa o tratamento esperado, ou importa uma lista, e o app aponta divergência.</p></div>
+   <div class="hnote">O app não define o enquadramento do NCM: a lista esperada é sua e fica salva neste navegador.</div>`])}catch(e){}
+})();
+
+/* =====================================================================
    MODO VOLUME — milhares/centenas de milhares de XMLs
    - Os primeiros V.LIM documentos ficam completos (comportamento normal).
    - Acima disso cada documento vira um "resumo" leve (stub): fica só o que a lista,
@@ -4977,7 +5324,7 @@ exportarExcel=async function(){
 })();
 
 /* ===================== Versão e aviso de atualização (versao.json ao lado do index.html) ===================== */
-window.NFELAB_BUILD='2026-12-01.1';
+window.NFELAB_BUILD='2026-12-03.4';
 (function(){
   const b=document.querySelector('.brand');if(b)b.title='NF-e Lab · versão '+NFELAB_BUILD;
   function check(){
