@@ -1,4 +1,4 @@
 {
- "build": "2026-12-03.4",
- "nota": "Tela Reforma Tributária: campos e listas do Mapa de NCM agora claros (antes ficavam escuros)."
+ "build": "2026-12-15.2",
+ "nota": "Validador de XML: agora dá para COLAR o XML (botão Colar XML ou Ctrl+V). Inclui schema XSD oficial, regras do app e assinatura digital para NF-e, CT-e, MDF-e e NFS-e."
 }

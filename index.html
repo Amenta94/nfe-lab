@@ -1119,6 +1119,25 @@ html.thx,html.thx *{transition:background-color .3s var(--ease),border-color .3s
 .rfcard select,.rfcard input[type=text],.rfcard input:not([type]){color-scheme:light}
 .rfcard input[type=checkbox]{accent-color:#1f6feb}
 [data-theme=dark] .rfin,[data-theme=dark] .rfcard select,[data-theme=dark] .rfcard input{color-scheme:dark}
+/* ===== visual etapa 1: menu lateral + barra de ações ===== */
+body.vis1{padding-left:64px}
+body.vis1 header nav.tabs{display:none}
+.vrail{position:fixed;left:0;top:0;bottom:0;width:64px;background:var(--panel,#fff);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;padding:78px 0 12px;gap:4px;z-index:40}
+.vrail button{width:54px;border:none;background:none;border-radius:10px;padding:8px 0 6px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;line-height:1.1;color:var(--mut,#667);cursor:pointer;font-family:inherit}
+.vrail button svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.vrail button:hover{background:rgba(120,130,140,.14);color:var(--ink,#1c2430)}
+.vrail button.on{background:rgba(31,111,235,.13);color:#1f6feb;font-weight:600}
+.vmais{position:relative;display:inline-block}
+.vmais>.btn{display:inline-flex;align-items:center;gap:6px}.vmais>.btn svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.vmenu{position:absolute;right:0;top:calc(100% + 6px);min-width:230px;background:var(--panel,#fff);border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(15,25,40,.16);padding:6px;display:none;flex-direction:column;gap:1px;z-index:60}
+.vmenu.on{display:flex}
+.vmenu .btn.vitem{width:100%;justify-content:flex-start;text-align:left;border:none;background:none;box-shadow:none;border-radius:8px;height:34px;padding:0 10px;font-weight:500}
+.vmenu .btn.vitem:hover{background:rgba(120,130,140,.14)}
+.vmenu .vdanger{color:#b42318;margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 8px 8px}
+.vmenu .vhide{display:none}
+@media(max-width:720px){body.vis1{padding-left:0;padding-bottom:62px}.vrail{top:auto;right:0;width:auto;height:58px;flex-direction:row;justify-content:space-around;padding:4px 6px;border-right:none;border-top:1px solid var(--line)}}
+.vrail button{font-size:9.5px;letter-spacing:-.1px}.vrail button.on{font-weight:500}
+.vmenu .vitem svg{display:none}
 </style>
 <script>window.LU={"plus": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M12 5v14\"/></svg>", "minus": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg>", "paste": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"8\" y=\"2\" width=\"8\" height=\"4\" rx=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/></svg>", "spark": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z\"/><path d=\"M19 17v4M17 19h4\"/></svg>", "trash": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/></svg>", "sheet": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M3 9h18M3 15h18M9 3v18\"/></svg>", "filedown": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z\"/><path d=\"M14 2v5h6\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/></svg>", "dl": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M12 15V3\"/></svg>", "cols": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M12 3v18\"/></svg>", "max": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M9 21H3v-6\"/><path d=\"M21 3l-7 7\"/><path d=\"M3 21l7-7\"/></svg>", "min": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 14h6v6\"/><path d=\"M20 10h-6V4\"/><path d=\"m14 10 7-7\"/><path d=\"m3 21 7-7\"/></svg>", "copy": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"9\" width=\"13\" height=\"13\" rx=\"2\"/><path d=\"M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1\"/></svg>", "search": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m21 21-4.3-4.3\"/></svg>", "help": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/></svg>", "sun": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41\"/></svg>", "moon": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg>", "monitor": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg>", "fit": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m18 8 4 4-4 4\"/><path d=\"M2 12h20\"/><path d=\"m6 8-4 4 4 4\"/></svg>", "x": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18 6 6 18M6 6l12 12\"/></svg>", "panel": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M9 3v18\"/></svg>", "list": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/></svg>", "chev": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 9 6 6 6-6\"/></svg>", "back": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"/></svg>", "cloud": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 13v8\"/><path d=\"m8 17 4 4 4-4\"/><path d=\"M4.39 15.66A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24\"/></svg>", "alert": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4M12 17h.01\"/></svg>", "link": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71\"/><path d=\"M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71\"/></svg>", "check": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg>", "folder": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/><path d=\"m9 13 3 3 3-3\"/><path d=\"M12 8v8\"/></svg>", "key": "<svg class=\"lu\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"7.5\" cy=\"15.5\" r=\"5.5\"/><path d=\"m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3\"/></svg>"};
 window.portalTag=function(ch){ch=String(ch||'').replace(/\D/g,'');return ch.length===50?'nfse':ch.substr(20,2)};
@@ -5293,6 +5312,38 @@ exportarExcel=async function(){
 
 /* ---------- limpar ---------- */
 {const b=document.getElementById('btnClear');if(b){const _c=b.onclick;b.onclick=function(){vReset();return _c&&_c.apply(this,arguments)}}}
+
+/* =====================================================================
+   VISUAL — etapa 1: menu lateral + barra de ações enxuta (Mais)
+   Só reorganiza elementos existentes; ids e eventos continuam os mesmos.
+   ===================================================================== */
+(function(){
+  try{
+    const IC={
+      doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+      key:'<circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M14 9l2 2"/>',
+      box:'<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+      scale:'<path d="M12 3v18M6 21h12M5 7h14"/><path d="M5 7l-3 7a3.2 3.2 0 0 0 6 0zM19 7l-3 7a3.2 3.2 0 0 0 6 0z"/>',
+      rep:'<path d="M5 3h14v18H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+      chk:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+      dots:'<circle cx="5" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="19" cy="12" r="1.2"/>'};
+    const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+    const nav=document.querySelector('nav.tabs');
+    const tabBtn=t=>nav&&nav.querySelector(`[data-tab="${t}"]`);
+    const itens=[
+      ['doc','Documentos',()=>{const b=tabBtn('xml');b&&b.click()},'xml'],
+      ['key','Chaves',()=>{const b=tabBtn('chaves');b&&b.click()},'chaves'],
+      ['box','Produtos',()=>{if(typeof prAbrir==='function')prAbrir()}],
+      ['scale','Reforma',()=>{if(typeof rfAbrir==='function')rfAbrir()}],
+      ['chk','Validador',()=>{if(typeof vdAbrir==='function')vdAbrir()}],
+      ['rep','Relatório',()=>{const b=document.querySelector('[data-rel]');b&&b.click()}]];
+    const rail=document.createElement('aside');rail.className='vrail';rail.setAttribute('aria-label','Menu principal');
+    itens.forEach(([ic,lb,fn,tab])=>{const b=document.createElement('button');b.type='button';b.innerHTML=svg(ic)+'<span>'+lb+'</span>';b.title=lb==='Reforma'?'Reforma Tributária':lb==='Relatório'?'Relatório por tag':lb;if(tab)b.dataset.vt=tab;b.addEventListener('click',()=>{fn();sync()});rail.appendChild(b)});
+    document.body.appendChild(rail);document.body.classList.add('vis1');
+    const sync=()=>{const on=nav&&nav.querySelector('button.on');const t=on&&on.dataset.tab;rail.querySelectorAll('button[data-vt]').forEach(b=>b.classList.toggle('on',b.dataset.vt===t))};
+    if(nav)new MutationObserver(sync).observe(nav,{attributes:true,subtree:true,attributeFilter:['class']});sync();
+  }catch(e){console.warn('visual',e)}
+})();
 /* ===================== NF-e Lab instalável (PWA) ===================== */
 (function(){
   const podeSW='serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&window.parent===window;
@@ -5324,7 +5375,7 @@ exportarExcel=async function(){
 })();
 
 /* ===================== Versão e aviso de atualização (versao.json ao lado do index.html) ===================== */
-window.NFELAB_BUILD='2026-12-03.4';
+window.NFELAB_BUILD='2026-12-15.2';
 (function(){
   const b=document.querySelector('.brand');if(b)b.title='NF-e Lab · versão '+NFELAB_BUILD;
   function check(){
@@ -5342,6 +5393,856 @@ window.NFELAB_BUILD='2026-12-03.4';
   }
   setTimeout(()=>{check();setInterval(check,10*60*1000)},3000);
 })();
+
+/* ===================== Validador de XML (NF-e, CT-e, MDF-e, NFS-e) =====================
+   1) Schema: XSD oficial (PL da NT vigente) validado por libxml2 compilado em WebAssembly (pasta validador/).
+   2) Regras: auditoria do próprio NF-e Lab (parseXML + auditar), sem duplicar lógica.
+   3) Assinatura: C14N + DigestValue + SignatureValue (RSA) pelo WebCrypto.
+   Rejeições que dependem da base da SEFAZ (situação cadastral, duplicidade, certificado revogado) não são possíveis aqui. */
+(function(){
+'use strict';
+const BASE='validador/';
+const NSD='http://www.w3.org/2000/09/xmldsig#';
+const NS={nfe:'http://www.portalfiscal.inf.br/nfe',cte:'http://www.portalfiscal.inf.br/cte',mdfe:'http://www.portalfiscal.inf.br/mdfe',nfse:'http://www.sped.fazenda.gov.br/nfse'};
+const VD={m:null,res:[],sel:-1,tab:'schema',f:'all',eng:null,engErr:'',busy:false,txt:'',cache:new Map(),lim:300};
+window.VD=VD;
+
+const PACOTE={nfe:'NF-e 4.00 · PL_010_V1.30 (NT 2025.002 v1.30)',cte:'CT-e 4.00 · PL_CTe_400','cte-rtc':'CT-e 4.00 RTC · PL_CTe_400_RTC (com IBS/CBS)',mdfe:'MDF-e 3.00 · PL_MDFe_300b','nfse-1.01':'NFS-e nacional 1.01 · esquemas de 24/11/2026','nfse-1.02':'NFS-e nacional 1.02 · esquemas de 08/12/2026 (NT 009)'};
+/* ---------- utilidades ---------- */
+const E=s=>typeof esc==='function'?esc(s):String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const loc=n=>n.localName||String(n.nodeName).replace(/^.*:/,'');
+const kids=(el,nm)=>[...el.children].filter(c=>loc(c)===nm);
+const kid=(el,nm)=>kids(el,nm)[0]||null;
+const walk=(el,path)=>{let c=el;for(const p of path.split('/')){if(!c)return null;c=kid(c,p)}return c};
+const txt=(el,path)=>{const n=el&&walk(el,path);return n?n.textContent.trim():''};
+const allByLoc=(root,nm)=>[...root.getElementsByTagName('*')].filter(e=>loc(e)===nm);
+const fmtB=n=>n>1048576?(n/1048576).toFixed(1)+' MB':n>1024?(n/1024).toFixed(0)+' KB':n+' B';
+
+/* ---------- leitura do arquivo com a codificação declarada ---------- */
+function decodifica(buf){
+  const u=new Uint8Array(buf);
+  const head=new TextDecoder('latin1').decode(u.slice(0,200));
+  let enc='utf-8';const m=head.match(/<\?xml[^>]*encoding\s*=\s*["']([^"']+)["']/i);
+  if(m)enc=m[1].toLowerCase();
+  try{return new TextDecoder(enc).decode(u).replace(/^﻿/,'')}catch(e){return new TextDecoder('utf-8').decode(u).replace(/^﻿/,'')}
+}
+
+/* ---------- XML "bonito" + mapa linha → caminho ----------
+   Muitos XMLs vêm em uma linha só; o libxml2 informaria sempre "linha 1". Reformatamos (só entre tags,
+   sem alterar nenhum valor) para ter linha por tag. A assinatura é conferida no texto original. */
+function vdPretty(src){
+  src=src.replace(/^﻿/,'').replace(/(<\?xml[^>]*?encoding\s*=\s*)(["'])[^"']*\2/i,'$1"UTF-8"');
+  const re=/<\?[\s\S]*?\?>|<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<!DOCTYPE[^>]*>|<\/?[^\s>\/<]+(?:"[^"]*"|'[^']*'|[^>"'])*>|[^<]+/g;
+  const T=src.match(re)||[];
+  const out=[],lineEl=[null];let cur='',curEl=null,inline=false;const stack=[];
+  const ind=n=>'  '.repeat(n);
+  const flush=()=>{if(cur===''&&!curEl)return;out.push(cur);const n=(cur.match(/\n/g)||[]).length;for(let i=0;i<=n;i++)lineEl.push(curEl);cur='';curEl=null};
+  for(let i=0;i<T.length;i++){
+    const t=T[i];
+    if(t[0]!=='<'){
+      if(/^\s*$/.test(t)){const nx=T[i+1];if(inline&&nx&&nx.startsWith('</'))cur+=t;continue}
+      cur+=t.replace(/\r\n?/g,'\n');continue;
+    }
+    if(t.startsWith('</')){
+      const el=stack.pop();
+      if(inline){cur+=t;flush();inline=false}
+      else{flush();cur=ind(stack.length)+t;curEl=el;flush()}
+      continue;
+    }
+    if(t.startsWith('<?')||t.startsWith('<!')){flush();cur=t;flush();inline=false;continue}
+    const self=/\/>$/.test(t);const nm=t.slice(1).match(/^[^\s>\/]+/)[0].replace(/^.*:/,'');
+    flush();inline=false;
+    const parent=stack[stack.length-1]||null;const node={name:nm,parent,cnt:{},idx:0};
+    if(parent){parent.cnt[nm]=(parent.cnt[nm]||0)+1;node.idx=parent.cnt[nm]}
+    cur=ind(stack.length)+t;curEl=node;
+    if(self){flush()}else{stack.push(node);inline=true}
+  }
+  flush();
+  const pathOf=n=>{const seg=[];for(let x=n;x;x=x.parent)seg.push(x.name+(x.parent&&x.parent.cnt[x.name]>1?'['+x.idx+']':''));return seg.reverse().join('/')};
+  return{text:out.join('\n'),lines:out.join('\n').split('\n'),path:ln=>{const n=lineEl[ln];return n?pathOf(n):''}};
+}
+
+/* ---------- identificação do documento e escolha do pacote XSD ---------- */
+function vdDetecta(doc){
+  const r=doc.documentElement,rn=loc(r),ns=r.namespaceURI||'';
+  const out={root:rn,ns,versao:r.getAttribute('versao')||'',tipo:'',pack:null,main:null,alt:null,aviso:'',nao:''};
+  const mod=()=>txt(r,'infNFe/ide/mod')||txt(r,'NFe/infNFe/ide/mod');
+  if(ns===NS.nfe){
+    const M={NFe:'nfe_v4.00.xsd',nfeProc:'procNFe_v4.00.xsd',procEventoNFe:'procEventoNFe_v1.00.xsd',procInutNFe:'procInutNFe_v4.00.xsd'};
+    if(!M[rn]){out.nao=`Raiz <${rn}> da NF-e não é um documento nem um evento processado (não há XSD de documento para ela).`;return out}
+    out.pack='nfe';out.main=M[rn];
+    const md=allByLoc(r,'mod')[0];const m=md?md.textContent.trim():'';
+    out.tipo=rn==='procEventoNFe'?'Evento de NF-e':rn==='procInutNFe'?'Inutilização de NF-e':m==='65'?'NFC-e':'NF-e';
+    out.versao=out.versao||txt(r,'NFe/infNFe/@versao');
+    const inf=allByLoc(r,'infNFe')[0];if(inf)out.versao=inf.getAttribute('versao')||out.versao;
+    return out;
+  }
+  if(ns===NS.cte){
+    const M={CTe:['cte_v4.00.xsd','CT-e'],cteProc:['procCTe_v4.00.xsd','CT-e'],CTeOS:['cteOS_v4.00.xsd','CT-e OS'],cteOSProc:['procCTeOS_v4.00.xsd','CT-e OS'],CTeSimp:['cteSimp_v4.00.xsd','CT-e Simplificado'],cteSimpProc:['procCTeSimp_v4.00.xsd','CT-e Simplificado'],GTVe:['GTVe_v4.00.xsd','GTV-e'],GTVeProc:['procGTVe_v4.00.xsd','GTV-e'],procEventoCTe:['procEventoCTe_v4.00.xsd','Evento de CT-e']};
+    if(!M[rn]){out.nao=`Raiz <${rn}> do CT-e não tem XSD de documento aqui.`;return out}
+    out.pack='cte';out.alt='cte-rtc';out.main=M[rn][0];out.tipo=M[rn][1];
+    const inf=allByLoc(r,'infCte')[0];if(inf)out.versao=inf.getAttribute('versao')||out.versao;
+    return out;
+  }
+  if(ns===NS.mdfe){
+    const M={MDFe:'mdfe_v3.00.xsd',mdfeProc:'procMDFe_v3.00.xsd',procEventoMDFe:'procEventoMDFe_v3.00.xsd'};
+    if(!M[rn]){out.nao=`Raiz <${rn}> do MDF-e não tem XSD de documento aqui.`;return out}
+    out.pack='mdfe';out.main=M[rn];out.tipo=rn==='procEventoMDFe'?'Evento de MDF-e':'MDF-e';
+    const inf=allByLoc(r,'infMDFe')[0];if(inf)out.versao=inf.getAttribute('versao')||out.versao;
+    return out;
+  }
+  if(ns===NS.nfse){
+    const v=r.getAttribute('versao')||'';
+    const ver=v==='1.02'?'1.02':v==='1.01'?'1.01':v>'1.02'?'1.02':'1.01';
+    if(v!==ver)out.aviso=`Versão do leiaute informada: ${v||'(sem versao)'}. Não há pacote XSD dessa versão aqui; validado pelo ${ver} (o mais próximo).`;
+    const M={NFSe:'NFSe',DPS:'DPS',evento:'evento',pedRegEvento:'pedRegEvento'};
+    if(!M[rn]){out.nao=`Raiz <${rn}> da NFS-e nacional não tem XSD aqui.`;return out}
+    out.pack='nfse-'+ver;out.main=`${M[rn]}_v${ver}.xsd`;
+    out.tipo=rn==='NFSe'?'NFS-e (padrão nacional)':rn==='DPS'?'DPS (NFS-e nacional)':'Evento de NFS-e';
+    return out;
+  }
+  if(/Nfse|CompNfse|ConsultarNfse|GerarNfse|RPS/i.test(rn)||!ns){
+    out.nao='NFS-e de padrão municipal/ABRASF (ou XML sem namespace): cada prefeitura tem o seu XSD, e eles não estão neste validador. Só a NFS-e do padrão nacional é validada por schema.';return out;
+  }
+  out.nao=`Namespace não reconhecido (${ns||'vazio'}, raiz <${rn}>). Tipos validados: NF-e/NFC-e, CT-e, MDF-e e NFS-e padrão nacional.`;
+  return out;
+}
+
+/* ---------- motor XSD (libxml2 WASM) ---------- */
+async function vdMotor(){
+  if(VD.eng)return VD.eng;
+  try{
+    const url=new URL(BASE+'xmllint/index-browser.mjs',document.baseURI).href;
+    VD.eng=await import(url);VD.engErr='';
+  }catch(e){
+    VD.engErr='Motor de schema indisponível aqui ('+(e&&e.message||e)+'). Ele funciona quando o app é aberto pelo endereço do GitHub Pages (ou outro servidor) com a pasta validador/ publicada ao lado do index.html — não funciona abrindo o arquivo direto do disco nem dentro do visualizador do Claude.';
+    throw new Error(VD.engErr);
+  }
+  return VD.eng;
+}
+/*FIXXSD-INI*/
+/* O libxml2 compila mal expressões regulares com contadores dentro de alternativas: por exemplo
+   [0-9]{2}|[0-9]{8} aceita 9 dígitos e [0-9]{3}|[0-9]{8} aceita 10. Para não ter falso "válido"/"inválido",
+   cada xs:pattern é reescrito, na hora de carregar o XSD, com os contadores expandidos
+   ([0-9]{2} -> [0-9][0-9]). O significado é o mesmo; os arquivos oficiais ficam intactos. */
+function vdFixPattern(p){
+  let i=0;
+  function exp(atom,q){
+    const t=q[1];
+    if(t==='?'||t==='*'||t==='+')return atom+t;
+    const n=+q[2],comma=t.includes(','),m=q[3];
+    const rep=(k)=>atom.repeat(k);
+    if(!comma)return rep(n);
+    if(m===undefined||m==='')return rep(n)+atom+'*';
+    const k=+m-n;const opt=j=>j<=0?'':'('+atom+opt(j-1)+')?';
+    return rep(n)+opt(k);
+  }
+  function seq(){
+    let out='';
+    while(i<p.length){
+      const c=p[i];if(c===')'||c==='|')break;
+      let atom,opc=false;
+      if(c==='['){let j=i+1;if(p[j]==='^')j++;if(p[j]===']')j++;while(j<p.length&&p[j]!==']'){if(p[j]==='\\')j++;j++}atom=p.slice(i,j+1);i=j+1}
+      else if(c==='\\'){atom=p.slice(i,i+2);i+=2;if((atom==='\\p'||atom==='\\P')&&p[i]==='{'){const j=p.indexOf('}',i);atom+=p.slice(i,j+1);i=j+1}}
+      else if(c==='('){i++;const a=alt();i++;atom=a.t===''?'':'('+a.t+')';opc=a.vazio&&a.t!==''}
+      else{atom=c;i++}
+      const q=p.slice(i).match(/^(\{(\d+)(?:,(\d*))?\}|[?*+])/);
+      if(q){i+=q[1].length;
+        if(atom==='')continue;
+        const x=exp(atom,q);
+        out+=opc&&!/^[?*]$/.test(q[1])?'('+x+')?':(opc&&q[1]==='?'?x:x)}
+      else out+=opc?atom+'?':atom;
+    }
+    return out;
+  }
+  function alt(){
+    const parts=[seq()];while(p[i]==='|'){i++;parts.push(seq())}
+    const nv=parts.filter(x=>x!=='');
+    return{t:nv.join('|'),vazio:nv.length<parts.length};
+  }
+  const a=alt();
+  return a.vazio&&a.t!==''?'('+a.t+')?':a.t;
+}
+function vdFixXsd(txt){
+  const dec=s=>s.replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#(\d+);/g,(_,n)=>String.fromCharCode(+n)).replace(/&amp;/g,'&');
+  const enc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+  return txt.replace(/(<xs:pattern\s+value=")([^"]*)(")/g,(m,a,v,b)=>{
+    const d=dec(v);if(!/\{/.test(d))return m;
+    try{return a+enc(vdFixPattern(d))+b}catch(e){return m}
+  });
+}
+/*FIXXSD-FIM*/
+async function vdXsd(pack,file){
+  const k=pack+'/'+file;if(VD.cache.has(k))return VD.cache.get(k);
+  const p=fetch(BASE+'xsd/'+k).then(r=>{if(!r.ok)throw new Error('Não achei '+k+' ('+r.status+')');return r.text()}).then(vdFixXsd);
+  VD.cache.set(k,p);return p;
+}
+async function vdPacote(pack,main){
+  const k='@'+pack+'/'+main;if(VD.cache.has(k))return VD.cache.get(k);
+  const p=(async()=>{
+    const seen=new Map(),q=[main];
+    while(q.length){const f=q.pop();if(seen.has(f))continue;const t=await vdXsd(pack,f);seen.set(f,t);
+      for(const m of t.matchAll(/schemaLocation="([^"]+)"/g))q.push(m[1])}
+    const mainTxt=seen.get(main);
+    return{main:mainTxt,deps:[...seen].filter(([f])=>f!==main).map(([f,c])=>({fileName:f,contents:c}))};
+  })();
+  VD.cache.set(k,p);return p;
+}
+
+/* ---------- tradução das mensagens do libxml2 ---------- */
+function padraoLegivel(p){
+  let m;
+  if((m=p.match(/^\[0-9\]\{(\d+)\}$/)))return `exatamente ${m[1]} dígitos numéricos`;
+  if((m=p.match(/^\[0-9\]\{(\d+),(\d+)\}$/)))return `de ${m[1]} a ${m[2]} dígitos numéricos`;
+  {const alts=p.split('|');if(alts.length>1&&alts.every(a=>/^\[0-9\]\{\d+(,\d+)?\}$/.test(a))){
+    return alts.map(a=>{const q=a.match(/\{(\d+)(?:,(\d+))?\}/);return q[2]?`${q[1]} a ${q[2]}`:q[1]}).join(' ou ')+' dígitos numéricos'}}
+  if(/\\\.\[0-9\]\{(\d+)(?:,(\d+))?\}/.test(p)&&/\[0-9\]\{0,(\d+)\}|\[1-9\]/.test(p)){
+    const d=p.match(/\\\.\[0-9\]\{(\d+)(?:,(\d+))?\}/);const casas=d[2]?`${d[1]} a ${d[2]}`:d[1];
+    return `número decimal com ponto e ${casas} casa(s) decimal(is), sem zeros à esquerda`;
+  }
+  return '';
+}
+function vdTrad(m){
+  m=m.replace(/^.*?Schemas (?:validity|parser) error\s*:\s*/,'').replace(/\{https?:[^}]*\}/g,'');
+  const mm=m.match(/^Element '([^']+)'(?:, attribute '([^']+)')?/)||[];
+  const tag=mm[1]||'',att=mm[2]||'';
+  const onde=att?`atributo ${att} de <${tag}>`:`<${tag}>`;
+  const lst=s=>s.split(/\s*,\s*/).map(x=>'<'+x.trim()+'>').join(', ');
+  let r;
+  if((r=m.match(/This element is not expected\. Expected is(?: one of)? \( (.+) \)\./)))
+    return{tipo:'ordem',tag,pt:`Encontrei <${tag}>, mas neste ponto o leiaute espera ${lst(r[1])}. Tag obrigatória ausente, fora de ordem ou que não existe nesta versão do leiaute.`,dica:`Confira se ${lst(r[1])} está no XML e na ordem do Manual; se <${tag}> é uma tag nova, o XSD usado pode ser de uma NT anterior.`};
+  if(/This element is not expected\./.test(m))
+    return{tipo:'ordem',tag,pt:`<${tag}> não é esperada neste ponto do leiaute (não há mais tags possíveis aqui).`};
+  if((r=m.match(/Missing child element\(s\)\. Expected is(?: one of)? \( (.+) \)\./)))
+    return{tipo:'falta',tag,pt:`Falta tag obrigatória dentro de <${tag}>: ${lst(r[1])}.`};
+  if((r=m.match(/\[facet 'pattern'\] The value '([\s\S]*?)' is not accepted by the pattern '([\s\S]*)'\.$/))){
+    const v=r[1],leg=padraoLegivel(r[2]);
+    if(/^[\w\\.]+$/.test(r[2])&&!/^\[/.test(r[2])){const exato=r[2].replace(/\\/g,'');
+      if(/versao/i.test(att))return{tipo:'versao',tag,valor:v,pt:`Versão do leiaute "${v}" em <${tag}> não é a aceita pelo XSD atual (exigido: ${exato}). O XML foi gerado em um leiaute diferente do vigente neste pacote.`,dica:'Gere o XML novamente pelo sistema emissor, já na versão do leiaute vigente.'};
+      return{tipo:'formato',tag,valor:v,pt:`Valor "${v}" de ${onde} deveria ser exatamente "${exato}".`}}
+    const vazio=v===''?' A tag está vazia: informe o valor ou retire a tag (se for opcional).':'';
+    return{tipo:'formato',tag,valor:v,pt:`Valor "${v}" de ${onde} fora do formato exigido${leg?': '+leg:''}.${vazio}`,dica:leg?'':`Padrão do XSD: ${r[2]}`};
+  }
+  if((r=m.match(/\[facet 'maxLength'\] The value has a length of '(\d+)'; this exceeds the allowed maximum length of '(\d+)'/)))
+    return{tipo:'tamanho',tag,pt:`${onde} tem ${r[1]} caracteres; o máximo permitido é ${r[2]}.`};
+  if((r=m.match(/\[facet 'minLength'\] The value has a length of '(\d+)'; this underruns the allowed minimum length of '(\d+)'/)))
+    return{tipo:'tamanho',tag,pt:`${onde} tem ${r[1]} caractere(s); o mínimo exigido é ${r[2]}.`};
+  if((r=m.match(/\[facet 'length'\] The value has a length of '(\d+)'; this differs from the allowed length of '(\d+)'/)))
+    return{tipo:'tamanho',tag,pt:`${onde} tem ${r[1]} caracteres; deve ter exatamente ${r[2]}.`};
+  if((r=m.match(/\[facet 'enumeration'\] The value '([\s\S]*?)' is not an element of the set \{([^}]*)\}/)))
+    return{tipo:'enum',tag,valor:r[1],pt:`Valor "${r[1]}" de ${onde} não é permitido. Valores aceitos: ${r[2].replace(/'/g,'')}.`};
+  if((r=m.match(/\[facet 'totalDigits'\] The value '([^']*)' has more digits than are allowed \('(\d+)'\)/)))
+    return{tipo:'formato',tag,pt:`Valor "${r[1]}" de ${onde} passa de ${r[2]} dígitos no total.`};
+  if((r=m.match(/\[facet 'fractionDigits'\] The value '([^']*)' has more fractional digits than are allowed \('(\d+)'\)/)))
+    return{tipo:'formato',tag,pt:`Valor "${r[1]}" de ${onde} tem mais de ${r[2]} casas decimais.`};
+  if((r=m.match(/\[facet '(minInclusive|maxInclusive|minExclusive|maxExclusive)'\] The value '([^']*)' is (?:less|greater) than[^(]*\('([^']*)'\)/)))
+    return{tipo:'faixa',tag,pt:`Valor "${r[2]}" de ${onde} fora da faixa permitida (limite ${r[3]}).`};
+  if((r=m.match(/The attribute '([^']+)' is required but missing/)))
+    return{tipo:'falta',tag,pt:`<${tag}> não tem o atributo obrigatório ${r[1]}.`};
+  if((r=m.match(/The attribute '([^']+)' is not allowed/)))
+    return{tipo:'ordem',tag,pt:`<${tag}> tem o atributo ${r[1]}, que não existe no leiaute.`};
+  if(/No matching global declaration available for the validation root/.test(m))
+    return{tipo:'raiz',tag,pt:`A tag raiz <${tag}> não é reconhecida pelo XSD escolhido (namespace ou nome da raiz diferente do esperado).`};
+  if(/Character content other than whitespace is not allowed/.test(m))
+    return{tipo:'ordem',tag,pt:`<${tag}> só pode conter outras tags, mas tem texto solto dentro.`};
+  if(/Element content is not allowed, because the content type is a simple type/.test(m))
+    return{tipo:'ordem',tag,pt:`<${tag}> deveria conter apenas um valor, mas tem tags dentro.`};
+  if((r=m.match(/'([\s\S]*?)' is not a valid value of the (?:atomic|list|union) type '([^']+)'/)))
+    return{tipo:'tipo',tag,valor:r[1],pt:`Valor "${r[1]}" de ${onde} é inválido para o tipo ${r[2]}.`,dup:true};
+  if((r=m.match(/This element is not expected/)))return{tipo:'ordem',tag,pt:m};
+  return{tipo:'outro',tag,pt:m};
+}
+
+function vdTradParse(m){
+  m=m.replace(/^.*?(?:parser|Schemas parser) error\s*:\s*/,'').trim();let r;
+  if(/xmlParseEntityRef: no name|xmlParseEntityRef: expecting ';'/.test(m))return'Há um "&" solto no texto (por exemplo em "A & B"). Em XML ele precisa ser escrito como &amp;.';
+  if((r=m.match(/Opening and ending tag mismatch: (\S+) line (\d+) and (\S+)/)))return`A tag <${r[1]}> aberta na linha ${r[2]} foi fechada como </${r[3]}>: abertura e fechamento não combinam.`;
+  if((r=m.match(/Premature end of data in tag (\S+) line (\d+)/)))return`O arquivo termina antes de fechar a tag <${r[1]}> (aberta na linha ${r[2]}). XML cortado ou incompleto.`;
+  if(/Extra content at the end of the document/.test(m))return'Há conteúdo depois do fim do documento (duas raízes ou lixo depois da última tag).';
+  if(/Document is empty|Start tag expected/.test(m))return'O arquivo não começa com uma tag XML (vazio ou não é XML).';
+  if((r=m.match(/Entity '([^']+)' not defined/)))return`A entidade &${r[1]}; não existe em XML (só &amp; &lt; &gt; &quot; &apos; e códigos numéricos).`;
+  if(/Input is not proper UTF-8/.test(m))return'O arquivo tem caracteres que não são UTF-8 válido (provavelmente está em outra codificação, como ISO-8859-1, sem declarar).';
+  if(/StartTag: invalid element name/.test(m))return'Há um "<" que não inicia uma tag válida (se for um sinal de menor no texto, escreva &lt;).';
+  if(/AttValue: " or \' expected|Specification mandates value for attribute/.test(m))return'Atributo sem valor ou sem aspas.';
+  if(/attributes construct error|Couldn't find end of Start Tag/.test(m))return'Tag mal formada (atributo ou ">" faltando).';
+  if(/xmlParseCharRef: invalid xmlChar value/.test(m))return'Caractere de controle inválido no XML.';
+  return m;
+}
+/* ---------- validação por lote (um schema compilado por pacote) ---------- */
+async function vdSchemaLote(grupo,pack,main,onTick){
+  const eng=await vdMotor();const pk=await vdPacote(pack,main);
+  const out=new Map();
+  for(let i=0;i<grupo.length;i+=25){
+    const part=grupo.slice(i,i+25);
+    const r=await eng.validateXML({xml:part.map(d=>({fileName:'d'+d.id+'.xml',contents:d.pretty.text})),schema:[pk.main],preload:pk.deps,initialMemoryPages:512,maxMemoryPages:4096});
+    part.forEach(d=>out.set(d.id,[]));
+    for(const e of (r.errors||[])){
+      const fn=e.loc&&e.loc.fileName;const m=fn&&fn.match(/^d(\d+)\.xml$/);if(!m)continue;
+      const id=+m[1];const t=e.message||e.rawMessage||'';
+      out.get(id).push({line:+(e.loc.lineNumber||0),msg:t});
+    }
+    if(onTick)onTick(Math.min(i+25,grupo.length));
+    await new Promise(r=>setTimeout(r));
+  }
+  return out;
+}
+function vdMontaErros(d,lst){
+  const A=[];
+  lst.forEach(x=>{
+    const t=vdTrad(x.msg);
+    if(t.dup&&A.length&&A[A.length-1].line===x.line)return;
+    A.push({line:x.line,path:d.pretty.path(x.line),tag:t.tag,tipo:t.tipo,pt:t.pt,dica:t.dica||'',raw:x.msg.replace(/^.*?Schemas (?:validity|parser) error\s*:\s*/,'')});
+  });
+  return A;
+}
+
+/* ====================== ASSINATURA DIGITAL ====================== */
+function c14n(el,exc,skip){
+  const esc_t=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r/g,'&#xD;');
+  const esc_a=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;').replace(/\t/g,'&#x9;').replace(/\n/g,'&#xA;').replace(/\r/g,'&#xD;');
+  const decl=n=>{const m=new Map();[...n.attributes].forEach(a=>{if(a.name==='xmlns')m.set('',a.value);else if(a.name.startsWith('xmlns:'))m.set(a.name.slice(6),a.value)});return m};
+  const inscope0=new Map();const chain=[];for(let x=el;x&&x.nodeType===1;x=x.parentNode)chain.push(x);
+  for(let i=chain.length-1;i>=0;i--)decl(chain[i]).forEach((v,k)=>inscope0.set(k,v));
+  function ser(n,sc,outNs){
+    if(n.nodeType===3||n.nodeType===4)return esc_t(n.nodeValue);
+    if(n.nodeType!==1||n===skip)return '';
+    const own=decl(n);const scope=new Map(sc);own.forEach((v,k)=>scope.set(k,v));
+    const qn=n.nodeName;const pf=qn.includes(':')?qn.split(':')[0]:'';
+    let cand=[];
+    if(exc){
+      const used=new Set([pf]);[...n.attributes].forEach(a=>{if(a.name==='xmlns'||a.name.startsWith('xmlns:'))return;if(a.name.includes(':'))used.add(a.name.split(':')[0])});
+      used.forEach(p=>{if(scope.has(p))cand.push([p,scope.get(p)])});
+    }else scope.forEach((v,k)=>cand.push([k,v]));
+    const newOut=new Map(outNs);const nsx=[];
+    cand.forEach(([p,u])=>{
+      if(p==='xml')return;
+      if(p===''&&u===''){if(outNs.has('')&&outNs.get('')!==''){nsx.push(['',''])}return}
+      if(outNs.get(p)!==u)nsx.push([p,u]);
+    });
+    nsx.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0).forEach(([p,u])=>newOut.set(p,u));
+    let s='<'+qn;
+    nsx.forEach(([p,u])=>{s+=p===''?` xmlns="${esc_a(u)}"`:` xmlns:${p}="${esc_a(u)}"`});
+    const at=[...n.attributes].filter(a=>a.name!=='xmlns'&&!a.name.startsWith('xmlns:')).map(a=>({n:a.name,ns:a.namespaceURI||'',l:a.localName,v:a.value}));
+    at.sort((a,b)=>a.ns<b.ns?-1:a.ns>b.ns?1:a.l<b.l?-1:a.l>b.l?1:0);
+    at.forEach(a=>{s+=` ${a.n}="${esc_a(a.v)}"`});
+    s+='>';
+    for(const c of n.childNodes)s+=ser(c,scope,newOut);
+    return s+'</'+qn+'>';
+  }
+  return ser(el,inscope0,new Map());
+}
+/* DER mínimo para ler o certificado X.509 */
+function der(b,o=0){
+  const tag=b[o];let l=b[o+1],h=2;
+  if(l&0x80){const n=l&0x7f;l=0;for(let i=0;i<n;i++)l=l*256+b[o+2+i];h=2+n}
+  return{tag,start:o,hdr:h,len:l,val:o+h,end:o+h+l};
+}
+function derKids(b,n){const r=[];let o=n.val;while(o<n.end){const k=der(b,o);r.push(k);o=k.end}return r}
+function derStr(b,n){return new TextDecoder(n.tag===0x1e?'utf-16be':'utf-8').decode(b.slice(n.val,n.end))}
+function derTime(b,n){
+  const s=new TextDecoder().decode(b.slice(n.val,n.end));let m;
+  if(n.tag===0x17&&(m=s.match(/^(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?Z$/))){const y=+m[1]<50?2000+ +m[1]:1900+ +m[1];return new Date(Date.UTC(y,+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)))}
+  if((m=s.match(/^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?Z$/)))return new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)));
+  return null;
+}
+function lerCert(b64){
+  const bin=atob(b64.replace(/\s/g,''));const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);
+  const cert=der(b,0),tbs=derKids(b,cert)[0],f=derKids(b,tbs);let i=0;if(f[0].tag===0xa0)i=1;
+  const validity=derKids(b,f[i+3]),subj=f[i+4],spki=f[i+5];
+  const rdn={};
+  derKids(b,subj).forEach(set=>derKids(b,set).forEach(seq=>{const [o,v]=derKids(b,seq);const oid=[...b.slice(o.val,o.end)].map(x=>x.toString(16).padStart(2,'0')).join('');
+    if(oid==='550403')rdn.CN=derStr(b,v);if(oid==='55040a')rdn.O=derStr(b,v)}));
+  return{spki:b.slice(spki.start,spki.end).buffer.slice(spki.start-spki.start,spki.end-spki.start),de:derTime(b,validity[0]),ate:derTime(b,validity[1]),cn:rdn.CN||'',org:rdn.O||''};
+}
+const HASH={'http://www.w3.org/2000/09/xmldsig#sha1':'SHA-1','http://www.w3.org/2001/04/xmlenc#sha256':'SHA-256','http://www.w3.org/2001/04/xmlenc#sha512':'SHA-512','http://www.w3.org/2001/04/xmldsig-more#sha384':'SHA-384'};
+const SIGA={'http://www.w3.org/2000/09/xmldsig#rsa-sha1':'SHA-1','http://www.w3.org/2001/04/xmldsig-more#rsa-sha256':'SHA-256','http://www.w3.org/2001/04/xmldsig-more#rsa-sha512':'SHA-512','http://www.w3.org/2001/04/xmldsig-more#rsa-sha384':'SHA-384'};
+const b64u8=s=>{const bin=atob(s.replace(/\s/g,''));const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u};
+const b64s=u=>{let s='';u.forEach(x=>s+=String.fromCharCode(x));return btoa(s)};
+async function vdAssinaturas1(doc,emisHint){
+  const R=[];const sigs=allByLoc(doc,'Signature').filter(s=>s.namespaceURI===NSD);
+  if(!sigs.length)return{n:0,itens:[{ok:null,t:'Assinatura',d:'O XML não tem o grupo <Signature>. Documentos fiscais autorizados precisam estar assinados (se for NFS-e/MDF-e de outro padrão, confirme).'}]};
+  for(let k=0;k<sigs.length;k++){
+    const sg=sigs[k],pre=sigs.length>1?`[${k+1}/${sigs.length}] `:'';
+    const si=kid(sg,'SignedInfo');
+    const add=(ok,t,d)=>R.push({ok,t:pre+t,d});
+    if(!si){add(false,'Estrutura','<SignedInfo> ausente.');continue}
+    const cmAlg=(kid(si,'CanonicalizationMethod')||{getAttribute:()=>''}).getAttribute('Algorithm');
+    const sm=(kid(si,'SignatureMethod')||{getAttribute:()=>''}).getAttribute('Algorithm');
+    const refs=kids(si,'Reference');
+    if(!refs.length){add(false,'Referência','<Reference> ausente.');continue}
+    const exc=/xml-exc-c14n/.test(cmAlg);
+    /* cada Reference: URI, transformações, digest */
+    for(const ref of refs){
+      const uri=ref.getAttribute('URI')||'';const id=uri.replace(/^#/,'');
+      let alvo=null;
+      if(uri==='')alvo=doc.documentElement;
+      else alvo=[...doc.getElementsByTagName('*')].find(e=>e.getAttribute('Id')===id||e.getAttribute('ID')===id||e.getAttribute('id')===id)||null;
+      if(!alvo){add(false,'Referência assinada',`O elemento com Id "${id}" apontado em <Reference URI="${uri}"> não existe no XML.`);continue}
+      const trans=kids(kid(ref,'Transforms')||ref,'Transform').map(t=>t.getAttribute('Algorithm'));
+      const excRef=trans.some(a=>/xml-exc-c14n/.test(a||''));
+      const dmAlg=(kid(ref,'DigestMethod')||{getAttribute:()=>''}).getAttribute('Algorithm');
+      const hash=HASH[dmAlg];
+      if(!hash){add(false,'Digest',`Algoritmo de digest não suportado: ${dmAlg||'(vazio)'}.`);continue}
+      let skip=null;
+      if(trans.some(a=>/enveloped-signature/.test(a||'')))skip=sg;
+      const can=c14n(alvo,excRef||exc,skip);
+      const dig=await crypto.subtle.digest(hash,new TextEncoder().encode(can));
+      const calc=b64s(new Uint8Array(dig));const inf=(txt(ref,'DigestValue')||'').replace(/\s/g,'');
+      const nome=alvo.getAttribute('Id')?`<${loc(alvo)} Id="${alvo.getAttribute('Id').slice(0,12)}…">`:`<${loc(alvo)}>`;
+      if(calc===inf)add(true,'DigestValue',`O conteúdo de ${nome} não foi alterado depois de assinado (${hash}).`);
+      else add(false,'DigestValue',`O conteúdo de ${nome} NÃO confere com o digest da assinatura (informado ${inf.slice(0,16)}…, calculado ${calc.slice(0,16)}…). O XML foi alterado depois de assinado — ou foi reformatado de um jeito que muda o conteúdo.`);
+      R[R.length-1].dv=inf;R[R.length-1].alvo=alvo;
+    }
+    /* SignatureValue com a chave pública do certificado */
+    const x509=txt(sg,'KeyInfo/X509Data/X509Certificate');const sv=txt(sg,'SignatureValue');
+    const sh=SIGA[sm];
+    let cert=null;
+    if(!x509){add(false,'Certificado','<X509Certificate> ausente na assinatura.')}
+    else{
+      try{cert=lerCert(x509)}catch(e){add(false,'Certificado','O <X509Certificate> não é um certificado X.509 legível (conteúdo inválido ou truncado).')}
+    }
+    if(cert){
+      const hoje=new Date();
+      add(null,'Certificado',`Titular: ${cert.cn||'(não identificado)'} · válido de ${cert.de?cert.de.toLocaleDateString('pt-BR'):'?'} até ${cert.ate?cert.ate.toLocaleDateString('pt-BR'):'?'}.`);
+      R[R.length-1].cert=cert;
+    }
+    if(!sh)add(false,'SignatureValue',`Algoritmo de assinatura não suportado: ${sm||'(vazio)'}.`);
+    else if(cert&&sv){
+      try{
+        const key=await crypto.subtle.importKey('spki',cert.spki,{name:'RSASSA-PKCS1-v1_5',hash:sh},false,['verify']);
+        const si14=c14n(si,exc);
+        const ok=await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,b64u8(sv),new TextEncoder().encode(si14));
+        if(ok)add(true,'SignatureValue',`A assinatura RSA (${sh}) confere com a chave pública do certificado embutido: quem assinou é o titular do certificado e o <SignedInfo> está íntegro.`);
+        else add(false,'SignatureValue','A assinatura RSA NÃO confere com o certificado embutido — o <SignedInfo> foi alterado ou a assinatura não foi feita com esse certificado.');
+      }catch(e){add(false,'SignatureValue','Não consegui verificar a assinatura RSA: '+e.message)}
+    }
+    /* vigência do certificado na data de emissão */
+    if(cert&&emisHint){
+      const dt=new Date(emisHint);
+      if(!isNaN(dt)&&cert.de&&cert.ate){
+        if(dt<cert.de||dt>cert.ate)add(false,'Vigência',`A emissão (${dt.toLocaleDateString('pt-BR')}) está fora da validade do certificado (${cert.de.toLocaleDateString('pt-BR')} a ${cert.ate.toLocaleDateString('pt-BR')}).`);
+        else add(true,'Vigência','Certificado vigente na data de emissão.');
+      }
+    }
+  }
+  return{n:sigs.length,itens:R};
+}
+async function vdAssinaturas(doc,emisHint,texto){
+  const r=await vdAssinaturas1(doc,emisHint);
+  const falhou=r.itens.some(i=>i.ok===false&&/DigestValue|SignatureValue/.test(i.t));
+  if(falhou&&texto&&/>\s+</.test(texto)){
+    const d2=new DOMParser().parseFromString(texto.replace(/>\s+</g,'><'),'application/xml');
+    if(!d2.getElementsByTagName('parsererror').length){
+      const r2=await vdAssinaturas1(d2,emisHint);
+      if(!r2.itens.some(i=>i.ok===false&&/DigestValue|SignatureValue/.test(i.t))){
+        r2.itens.unshift({ok:false,t:'Formatação',d:'O arquivo tem quebras de linha/espaços entre as tags (foi indentado depois de assinado). Com esses espaços o DigestValue não confere; sem eles, confere — ou seja, o conteúdo é o assinado, só foi reformatado. Para transmitir à SEFAZ isso é rejeitado (caracteres de edição entre as tags); para guardar, prefira o XML original compacto.'});
+        return r2;
+      }
+    }
+  }
+  return r;
+}
+/* protocolo: chave e digVal batendo com o documento */
+function vdProtocolo(doc,sigRes){
+  const r=[];const prot=allByLoc(doc,'infProt')[0];if(!prot)return r;
+  const ch=txt(prot,'chNFe')||txt(prot,'chCTe')||txt(prot,'chMDFe');const st=txt(prot,'cStat'),mt=txt(prot,'xMotivo');
+  const inf=['infNFe','infCte','infMDFe'].map(n=>allByLoc(doc,n)[0]).find(Boolean);
+  if(inf){const id=(inf.getAttribute('Id')||'').replace(/^(NFe|CTe|MDFe)/,'');
+    r.push({ok:ch===id,t:'Protocolo × chave',d:ch===id?'A chave do protocolo é a da nota.':`A chave do protocolo (${ch}) difere da chave da nota (${id}).`})}
+  r.push({ok:['100','150'].includes(st)?true:false,t:'Situação no protocolo',d:`cStat ${st} — ${mt}`});
+  const dv=txt(prot,'digVal');
+  if(dv){const ds=sigRes.itens.filter(i=>i.t.includes('DigestValue')&&i.dv);
+    if(ds.length){const ok=ds.some(i=>i.dv===dv);r.push({ok,t:'digVal do protocolo',d:ok?'O digest gravado pela SEFAZ no protocolo é o mesmo da assinatura: a nota é a que foi autorizada.':'O digVal do protocolo é diferente do DigestValue da assinatura: este XML não é o mesmo que a SEFAZ autorizou.'})}}
+  return r;
+}
+
+/* ====================== processamento ====================== */
+let _id=0;
+async function vdProcessa(nome,texto,tam){
+  const d={id:++_id,nome,tam,texto,pretty:null,doc:null,det:null,schema:{estado:'pend',erros:[],pack:'',alt:'',nota:''},regras:null,sig:null,prot:[],resumo:{}};
+  const doc=new DOMParser().parseFromString(texto.replace(/^﻿/,''),'application/xml');
+  const pe=doc.getElementsByTagName('parsererror')[0];
+  if(pe){
+    const m=(pe.textContent||'').match(/line (\d+) at column (\d+)[:\s]*([^\n]*)/i);
+    d.schema={estado:'malformado',erros:[{line:m?+m[1]:0,path:'',tag:'',tipo:'xml',pt:'XML malformado: '+(m?m[3].replace(/Below is a rendering.*$/i,'').trim():(pe.textContent||'').trim().slice(0,200)),raw:(pe.textContent||'').trim().slice(0,300)}],pack:'',alt:'',nota:''};
+    d.pretty={text:texto,lines:texto.split('\n'),path:()=>''};
+    return d;
+  }
+  d.doc=doc;d.det=vdDetecta(doc);d.pretty=vdPretty(texto);
+  if(d.det.nao)d.schema={estado:'na',erros:[],pack:'',alt:'',nota:d.det.nao};
+  const r=doc.documentElement;
+  const inf=['infNFe','infCte','infMDFe','infNFSe','infDPS'].map(n=>allByLoc(r,n)[0]).find(Boolean);
+  const ch=inf?(inf.getAttribute('Id')||'').replace(/^(NFe|CTe|MDFe|NFS)/,''):'';
+  d.resumo={tipo:d.det.tipo||'—',raiz:d.det.root,versao:d.det.versao,chave:ch,
+    numero:txt(inf||r,'ide/nNF')||txt(inf||r,'ide/nCT')||txt(inf||r,'ide/nMDF')||txt(inf||r,'nNFSe')||'',
+    emissao:txt(inf||r,'ide/dhEmi')||txt(inf||r,'dhEmi')||txt(inf||r,'ide/dEmi')||'',
+    emit:txt(inf||r,'emit/xNome')||txt(inf||r,'emit/xFant')||txt(inf||r,'emit/xNome')||'',
+    emitDoc:txt(inf||r,'emit/CNPJ')||txt(inf||r,'emit/CPF'),
+    pacote:d.det.pack?((PACOTE[d.det.pack]||d.det.pack)+' · '+d.det.main):'—'};
+  /* regras do NF-e Lab */
+  try{
+    if(typeof parseXML==='function'&&typeof auditar==='function'){
+      const pr=parseXML(texto);
+      if(pr&&pr.docs&&pr.docs[0]){const dd=pr.docs[0];dd.xml=texto;let A=auditar(dd)||[];if(/<avulsa>/.test(texto))A=A.filter(a=>!/CNPJ\/CPF contido na chave difere/.test(a.msg||a.t||a.txt||JSON.stringify(a)));d.regras={al:A,tipo:dd.tipo,nota:''}}
+      else d.regras={al:[],nota:(pr&&pr.err)||(pr&&pr.evento?'Evento: sem regras de negócio neste app.':'O NF-e Lab não interpreta este tipo de documento para auditoria.')};
+    }else d.regras={al:[],nota:'Auditoria indisponível.'};
+  }catch(e){d.regras={al:[],nota:'Falha na auditoria: '+e.message}}
+  /* assinatura */
+  try{d.sig=await vdAssinaturas(doc,d.resumo.emissao||'',texto);d.prot=vdProtocolo(doc,d.sig)}
+  catch(e){d.sig={n:0,itens:[{ok:false,t:'Assinatura',d:'Erro ao verificar: '+e.message}]}}
+  return d;
+}
+async function vdValidaSchemas(L,tick){
+  const pend=L.filter(d=>d.det&&d.det.pack&&d.schema.estado==='pend');
+  const G=new Map();pend.forEach(d=>{const k=d.det.pack+'|'+d.det.main;if(!G.has(k))G.set(k,[]);G.get(k).push(d)});
+  let feitos=0;
+  try{await vdMotor()}catch(e){pend.forEach(d=>{d.schema={estado:'sem-motor',erros:[],pack:d.det.pack,alt:'',nota:VD.engErr}});return}
+  for(const [k,grupo] of G){
+    const [pack,main]=k.split('|');
+    try{
+      const res=await vdSchemaLote(grupo,pack,main,n=>{tick&&tick(feitos+n,pend.length)});
+      const retry=[];
+      grupo.forEach(d=>{
+        const e=vdMontaErros(d,res.get(d.id)||[]);
+        d.schema={estado:e.length?'erro':'ok',erros:e,pack:d.det.pack,alt:'',nota:d.det.aviso||''};
+        if(e.length&&d.det.alt)retry.push(d);
+      });
+      if(retry.length){
+        const altMain=main;
+        try{
+          const r2=await vdSchemaLote(retry,retry[0].det.alt,altMain);
+          retry.forEach(d=>{const e2=vdMontaErros(d,r2.get(d.id)||[]);
+            if(!e2.length){d.schema={estado:'ok',erros:[],pack:d.det.alt,alt:d.det.pack,nota:`Não passou no pacote ${d.det.pack} (CT-e 4.00 sem RTC), mas é válido no pacote ${d.det.alt} (leiaute com IBS/CBS).`};d.resumo.pacote=PACOTE[d.det.alt]+' · '+main}
+            else if(e2.length<d.schema.erros.length){d.schema.alt=d.det.alt;d.schema.nota=`Erros do pacote ${d.det.alt} (menos erros que o pacote ${d.det.pack}: ${e2.length} × ${d.schema.erros.length}).`;d.schema.erros=e2;d.schema.pack=d.det.alt}})
+        }catch(e){}
+      }
+    }catch(e){grupo.forEach(d=>{d.schema={estado:'sem-motor',erros:[],pack:d.det.pack,alt:'',nota:'Falha ao validar: '+e.message}})}
+    feitos+=grupo.length;
+  }
+}
+
+
+/* ---------- modal (CT-e / MDF-e): o XSD principal deixa <infModal> livre; o modal tem XSD próprio ---------- */
+const MODAL={cte:{rodo:'cteModalRodoviario_v4.00.xsd',rodoOS:'cteModalRodoviarioOS_v4.00.xsd',aereo:'cteModalAereo_v4.00.xsd',aquav:'cteModalAquaviario_v4.00.xsd',ferrov:'cteModalFerroviario_v4.00.xsd',duto:'cteModalDutoviario_v4.00.xsd',multimodal:'cteMultiModal_v4.00.xsd'},
+  mdfe:{rodo:'mdfeModalRodoviario_v3.00.xsd',aereo:'mdfeModalAereo_v3.00.xsd',aquav:'mdfeModalAquaviario_v3.00.xsd',ferrov:'mdfeModalFerroviario_v3.00.xsd'}};
+function vdModalSnip(d){
+  const pk=d.schema.pack||d.det.pack;const fam=pk==='mdfe'?'mdfe':/^cte/.test(pk)?'cte':null;if(!fam||/^proc?Evento|Evento/.test(d.det.root))return null;
+  const im=allByLoc(d.doc.documentElement,'infModal')[0];if(!im||!im.children.length)return null;
+  const nome=loc(im.children[0]),main=MODAL[fam][nome];if(!main)return null;
+  const L=d.pretty.lines,P=d.pretty.path;let i=-1,j=-1;
+  for(let k=0;k<L.length;k++){const t=L[k].trim();if(t.startsWith('<'+nome)&&/[\s>\/]/.test(t[nome.length+1]||'>')&&/infModal\/[^/]+$/.test(P(k+1))&&P(k+1).endsWith('infModal/'+nome)){i=k;break}}
+  if(i<0)return null;
+  if(/<\/[^>]+>\s*$/.test(L[i])&&L[i].includes('</'+nome+'>')||/\/>\s*$/.test(L[i]))j=i;
+  else for(let k=i+1;k<L.length;k++){if(L[k].trim()==='</'+nome+'>'&&P(k+1)===P(i+1)){j=k;break}}
+  if(j<0)return null;
+  const ind=(L[i].match(/^\s*/)||[''])[0].length;
+  const ns=d.doc.documentElement.namespaceURI;
+  const snip=L.slice(i,j+1).map(l=>l.slice(ind));snip[0]=snip[0].replace(/^(<[^\s>\/]+)/,'$1 xmlns="'+ns+'"');
+  return{nome,main,pack:fam==='mdfe'?'mdfe':pk,ini:i+1,text:snip.join('\n')};
+}
+let _mid=1e6;
+async function vdValidaModais(L){
+  const G=new Map();
+  L.forEach(d=>{if(!d.det||!d.det.pack||d.schema.estado==='malformado'||d.schema.estado==='sem-motor'||d.schema.estado==='na')return;const m=vdModalSnip(d);if(!m)return;
+    const k=m.pack+'|'+m.main;if(!G.has(k))G.set(k,[]);G.get(k).push({d,m,id:++_mid})});
+  for(const [k,arr] of G){
+    const [pack,main]=k.split('|');
+    try{
+      const res=await vdSchemaLote(arr.map(x=>({id:x.id,pretty:{text:x.m.text}})),pack,main);
+      arr.forEach(({d,m,id})=>{
+        const lst=res.get(id)||[];if(!lst.length)return;
+        const add=[];
+        lst.forEach(x=>{
+          const t=vdTrad(x.msg);const ln=m.ini+Math.max(1,x.line)-1;
+          if(t.dup&&add.length&&add[add.length-1].line===ln)return;
+          add.push({line:ln,path:d.pretty.path(ln),tag:t.tag,tipo:t.tipo,pt:'[Modal <'+m.nome+'>] '+t.pt,dica:t.dica||'',raw:x.msg.replace(/^.*?Schemas (?:validity|parser) error\s*:\s*/,''),modal:m.nome});
+        });
+        d.schema.erros=d.schema.erros.concat(add).sort((a,b)=>a.line-b.line);d.schema.estado='erro';
+      });
+    }catch(e){arr.forEach(({d})=>{d.schema.nota=(d.schema.nota?d.schema.nota+' ':'')+'Não consegui validar o trecho do modal: '+e.message})}
+  }
+}
+const XSD_VAZIO='<?xml version="1.0"?><xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"><xs:element name="x" type="xs:string"/></xs:schema>';
+async function vdMalformados(L){
+  const M=L.filter(d=>d.schema.estado==='malformado'&&d.texto);if(!M.length)return;
+  let eng;try{eng=await vdMotor()}catch(e){return}
+  for(const d of M){
+    try{
+      const r=await eng.validateXML({xml:[{fileName:'m.xml',contents:d.texto}],schema:[XSD_VAZIO]});
+      const E1=(r.errors||[]).filter(x=>x.loc&&x.loc.fileName==='m.xml'&&/parser error/.test(x.message||x.rawMessage||''));
+      if(E1.length){const x=E1[0];const ln=+x.loc.lineNumber||0;const raw=x.message||x.rawMessage;
+        d.schema.erros=[{line:ln,path:'',tag:'',tipo:'xml',pt:'XML malformado: '+vdTradParse(raw),raw:raw.replace(/^.*?parser error\s*:\s*/,'')}];
+        d.pretty={text:d.texto,lines:d.texto.split('\n'),path:()=>''}}
+    }catch(e){}
+  }
+}
+const sitD=d=>{
+  const s=d.schema.estado;
+  const sigErr=d.sig&&d.sig.itens.some(i=>i.ok===false);
+  const regE=d.regras&&d.regras.al.filter(a=>a.lvl==='e').length;
+  if(s==='malformado')return'err';
+  if(s==='erro'||sigErr)return'err';
+  if(regE)return'wrn';
+  if(s==='ok'&&d.regras&&d.regras.al.some(a=>a.lvl==='w'))return'ok';
+  if(s==='ok')return'ok';
+  return'na';
+};
+
+/* ====================== ingestão de arquivos ====================== */
+async function vdLer(files){
+  const out=[];
+  for(const f of files){
+    try{
+      if(/\.zip$/i.test(f.name)){
+        await loadScript(LIB.zip);const z=await JSZip.loadAsync(f);
+        for(const [nm,en] of Object.entries(z.files)){if(!en.dir&&/\.xml$/i.test(nm)){const b=await en.async('arraybuffer');out.push({nome:nm.split('/').pop(),buf:b})}}
+      }else if(/\.(xml|txt)$/i.test(f.name)||f.type==='text/xml'){out.push({nome:f.name,buf:await f.arrayBuffer(),texto:f._texto})}
+    }catch(e){out.push({nome:f.name,erro:e.message})}
+  }
+  return out;
+}
+try{if(typeof IE_LEN==='object'&&IE_LEN.MT&&!IE_LEN.MT.includes(9))IE_LEN.MT=[9,10,11]}catch(e){}
+let _colN=0;
+function vdColarEnvia(){
+  let t=(VD.colTxt||'').replace(/^\uFEFF/,'').trim();
+  if(!t){toast('Cole o XML na caixa primeiro.');return}
+  if(t.indexOf('<')<0){toast('O texto colado não parece um XML.');return}
+  // vários XMLs colados: separa por declaração <?xml
+  let partes=t.split(/(?=<\?xml\s)/i).map(x=>x.trim()).filter(Boolean);
+  if(partes.length<2)partes=[t];
+  const fs=partes.map(p=>{
+    const mm=p.match(/Id="(?:NFe|CTe|MDFe)?(\d{44})"/)||p.match(/<chNFe>(\d{44})</)||p.match(/<chCTe>(\d{44})</)||p.match(/<chMDFe>(\d{44})</);
+    const nm=(mm?mm[1]:'colado-'+(++_colN))+'.xml';
+    const buf=new TextEncoder().encode(p);
+    return{name:nm,type:'text/xml',_texto:p,arrayBuffer:async()=>buf.buffer};
+  });
+  VD.colTxt='';VD.colAberto=false;
+  vdAdd(fs);
+}
+async function vdAdd(files){
+  if(VD.busy)return toast('Aguarde a validação em andamento.');
+  VD.busy=true;
+  try{
+    const arqs=await vdLer(files);
+    if(!arqs.length){toast('Nenhum XML ou ZIP com XML.');return}
+    VD.prog={n:0,t:arqs.length,fase:'Lendo e conferindo assinaturas…'};vdDesenha();
+    const novos=[];
+    for(const a of arqs){
+      if(a.erro){novos.push({id:++_id,nome:a.nome,tam:0,texto:'',pretty:{text:'',lines:[],path:()=>''},schema:{estado:'malformado',erros:[{line:0,path:'',tag:'',tipo:'xml',pt:'Não consegui abrir o arquivo: '+a.erro,raw:a.erro}],pack:'',alt:'',nota:''},regras:null,sig:null,prot:[],resumo:{}});continue}
+      const t=a.texto!=null?a.texto:decodifica(a.buf);
+      novos.push(await vdProcessa(a.nome,t,a.buf.byteLength));
+      VD.prog.n++;if(VD.prog.n%5===0){vdDesenha();await new Promise(r=>setTimeout(r))}
+    }
+    VD.res.push(...novos);if(VD.sel<0)VD.sel=VD.res.indexOf(novos[0]);
+    VD.prog={n:0,t:novos.length,fase:'Validando pelo schema (XSD)…'};vdDesenha();
+    await vdValidaSchemas(novos,(n,t)=>{VD.prog.n=n;VD.prog.t=t;vdDesenha()});await vdValidaModais(novos);await vdMalformados(novos);
+  }catch(e){console.error(e);toast('Erro no validador: '+e.message)}
+  finally{VD.busy=false;VD.prog=null;vdDesenha()}
+}
+window.vdAdicionar=vdAdd;
+
+/* ====================== interface ====================== */
+const CSS=`
+.rlo .vdcard{width:min(1500px,98vw);height:94vh;max-height:94vh;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.vdhd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 20px 8px}
+.vdhd h2{margin:0;font-size:19px}.vdhd p{margin:3px 0 0;font-size:12.5px;color:var(--mut)}
+.vddz{margin:6px 20px 0;border:2px dashed var(--line);border-radius:12px;padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--soft);transition:.15s}
+.vdcol{margin:8px 20px 0}.vdcol textarea{width:100%;height:150px;box-sizing:border-box;font:12px/1.4 ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);resize:vertical}.vdcolb{display:flex;gap:8px;margin-top:8px}
+.vddz.on{border-color:var(--acc);background:var(--acc2)}
+.vddz b{font-size:14px}.vddz span.sm{font-size:12px;color:var(--mut)}
+.vdkp{display:flex;gap:8px;flex-wrap:wrap;padding:10px 20px 4px;align-items:center}
+.vdk{border:1px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--panel);font-size:12px;cursor:pointer;display:flex;flex-direction:column;min-width:96px}
+.vdk b{font-size:18px;line-height:1.1}.vdk.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.vdk.ok b{color:var(--ok)}.vdk.err b{color:var(--err)}.vdk.wrn b{color:var(--wrn)}
+.vdbody{flex:1;display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:12px;padding:8px 20px 16px;min-height:0}
+.vdlist{border:1px solid var(--line);border-radius:10px;overflow:auto;background:var(--panel)}
+.vdit{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;font-size:12.5px}
+.vdit:hover{background:var(--soft)}.vdit.on{background:var(--acc2)}
+.vdit .nm{font-weight:600;word-break:break-all}.vdit .sb{color:var(--mut);font-size:11.5px}
+.vddot{width:10px;height:10px;border-radius:50%;margin-top:4px;flex:none;background:#9aa1a8}
+.vddot.ok{background:var(--ok)}.vddot.err{background:var(--err)}.vddot.wrn{background:var(--wrn)}
+.vdmain{border:1px solid var(--line);border-radius:10px;overflow:auto;background:var(--panel);display:flex;flex-direction:column;min-width:0}
+.vdtabs{display:flex;gap:2px;padding:8px 12px 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--panel);z-index:2;flex-wrap:wrap}
+.vdtabs button{border:none;background:none;padding:8px 12px;cursor:pointer;border-bottom:2px solid transparent;font-size:13px;color:var(--mut)}
+.vdtabs button.on{color:var(--ink);border-bottom-color:var(--acc);font-weight:600}
+.vdtabs .bd{display:inline-block;min-width:18px;padding:0 6px;border-radius:9px;font-size:11px;margin-left:5px;background:var(--soft);color:var(--ink)}
+.vdtabs .bd.e{background:var(--errb);color:var(--err)}.vdtabs .bd.o{background:var(--okb);color:var(--ok)}.vdtabs .bd.w{background:var(--wrnb);color:var(--wrn)}
+.vdpane{padding:12px 16px;font-size:13px}
+.vdbanner{border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:13px}
+.vdbanner.ok{background:var(--okb);color:var(--ok)}.vdbanner.err{background:var(--errb);color:var(--err)}.vdbanner.wrn{background:var(--wrnb);color:var(--wrn)}.vdbanner.inf{background:var(--infb);color:var(--inf)}
+.vder{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.vder .h{display:flex;gap:10px;padding:8px 12px;cursor:pointer;align-items:flex-start;background:var(--panel)}
+.vder .h:hover{background:var(--soft)}
+.vder .ln{font-family:var(--mono);font-size:11.5px;background:var(--errb);color:var(--err);border-radius:6px;padding:1px 7px;flex:none}
+.vder .tg{font-family:var(--mono);font-size:11.5px;color:var(--mut);word-break:break-all}
+.vder .ms{font-size:13px;margin-top:2px}.vder .dc{font-size:12px;color:var(--mut);margin-top:3px}
+.vdcode{font-family:var(--mono);font-size:11.5px;background:#10151a;color:#d6dde3;overflow:auto;max-height:280px;border-top:1px solid var(--line)}
+.vdcode div{white-space:pre;padding:0 10px;display:flex;line-height:18px;min-height:18px}.vdcode i{font-style:normal;color:#6c7a86;display:inline-block;min-width:46px;text-align:right;margin-right:12px;user-select:none}
+.vdcode .hl{background:#5b1d1d;color:#fff}
+.vdsg{display:flex;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line);align-items:flex-start}
+.vdsg .ic{font-weight:700;width:18px;flex:none}.vdsg .t{font-weight:600;min-width:150px;flex:none}
+.vdsg.ok .ic{color:var(--ok)}.vdsg.err .ic{color:var(--err)}.vdsg.na .ic{color:var(--mut)}
+.vdkv{display:grid;grid-template-columns:160px 1fr;gap:4px 12px;font-size:13px}.vdkv span:nth-child(odd){color:var(--mut)}
+.vdkv code{font-family:var(--mono);font-size:12px;word-break:break-all}
+.vdal{display:flex;gap:8px;padding:6px 2px;border-bottom:1px solid var(--line);align-items:flex-start}
+.vdal .l{font-size:11px;border-radius:5px;padding:1px 7px;flex:none;margin-top:1px}
+.vdal .l.e{background:var(--errb);color:var(--err)}.vdal .l.w{background:var(--wrnb);color:var(--wrn)}.vdal .l.i{background:var(--infb);color:var(--inf)}
+.vdempty{padding:40px 20px;text-align:center;color:var(--mut)}
+.vdprog{margin:6px 20px 0;font-size:12.5px;color:var(--inf)}
+@media(max-width:900px){.vdbody{grid-template-columns:1fr}.vdlist{max-height:30vh}}
+`;
+function vdCss(){if(document.getElementById('vdcss'))return;const s=document.createElement('style');s.id='vdcss';s.textContent=CSS;document.head.appendChild(s)}
+
+function vdAbrir(){
+  vdCss();vdFechar();
+  if(typeof prFechar==='function')try{prFechar()}catch(e){}
+  if(typeof rfFechar==='function')try{rfFechar()}catch(e){}
+  const m=document.createElement('div');m.className='modal rlo';m.innerHTML='<div class="card vdcard" role="dialog" aria-label="Validador de XML"></div>';
+  document.body.appendChild(m);VD.m=m;
+  m.addEventListener('click',vdClick);
+  m.addEventListener('change',e=>{if(e.target.id==='vdFile'){vdAdd([...e.target.files]);e.target.value=''}});
+  m.addEventListener('input',e=>{if(e.target.id==='vdTxt')VD.colTxt=e.target.value});
+  m.addEventListener('paste',e=>{
+    const tx=e.clipboardData&&e.clipboardData.getData('text');
+    if(e.target.id==='vdTxt'||!tx||tx.indexOf('<')<0)return;
+    e.preventDefault();VD.colTxt=tx;vdColarEnvia();
+  });
+  m.addEventListener('dragover',e=>{e.preventDefault();const z=m.querySelector('.vddz');z&&z.classList.add('on')});
+  m.addEventListener('dragleave',e=>{if(!e.relatedTarget||!m.contains(e.relatedTarget)){const z=m.querySelector('.vddz');z&&z.classList.remove('on')}});
+  m.addEventListener('drop',e=>{e.preventDefault();const z=m.querySelector('.vddz');z&&z.classList.remove('on');if(e.dataTransfer&&e.dataTransfer.files.length)vdAdd([...e.dataTransfer.files])});
+  document.addEventListener('keydown',vdEsc);
+  vdDesenha();
+}
+function vdFechar(){if(VD.m){VD.m.remove();VD.m=null}document.removeEventListener('keydown',vdEsc)}
+const vdEsc=e=>{if(e.key==='Escape'&&VD.m)vdFechar()};
+window.vdAbrir=vdAbrir;window.vdFechar=vdFechar;
+
+const lvlN={e:'Erro',w:'Atenção',i:'Info'};
+function vdContagem(){
+  const c={tot:VD.res.length,ok:0,err:0,wrn:0,na:0};
+  VD.res.forEach(d=>{c[sitD(d)]++});return c;
+}
+function vdFiltra(){return VD.res.map((d,i)=>[d,i]).filter(([d])=>VD.f==='all'||sitD(d)===VD.f)}
+function vdDesenha(){
+  const m=VD.m;if(!m)return;const card=m.querySelector('.vdcard');
+  const c=vdContagem();
+  const kp=(k,l,n,cls)=>`<div class="vdk ${cls||''} ${VD.f===k?'on':''}" data-vdf="${k}"><b>${n}</b>${l}</div>`;
+  const L=vdFiltra();
+  if(VD.sel<0||!VD.res[VD.sel]||(VD.f!=='all'&&sitD(VD.res[VD.sel])!==VD.f)){const p=L[0];VD.sel=p?p[1]:-1}
+  card.innerHTML=`<div class="vdhd"><div><h2>Validador de XML</h2><p>NF-e · NFC-e · CT-e · MDF-e · NFS-e (padrão nacional) — schema XSD oficial, regras do NF-e Lab e assinatura digital. Nada sai do seu computador.</p></div><div style="display:flex;gap:6px"><button class="btn sm" data-vdexp ${c.tot?'':'disabled'}>Exportar Excel</button><button class="btn sm" data-vdlimpa ${c.tot?'':'disabled'}>Limpar</button><button class="btn sm" data-vdx title="Fechar (Esc)">✕</button></div></div>
+  <div class="vddz"><div><b>Arraste XML ou ZIP aqui</b><br><span class="sm">vários de uma vez; ZIP é aberto e cada XML validado</span></div><button class="btn" data-vdpick>Escolher arquivos</button><button class="btn" data-vdcolar>Colar XML</button><input type="file" id="vdFile" accept=".xml,.zip,.txt,text/xml" multiple hidden></div>
+  ${VD.colAberto?`<div class="vdcol"><textarea id="vdTxt" placeholder="Cole aqui o conteúdo do XML (Ctrl+V). Pode colar vários, um depois do outro, cada um começando em &lt;?xml …">${E(VD.colTxt||'')}</textarea><div class="vdcolb"><button class="btn pri" data-vdcolok>Validar o que colei</button><button class="btn" data-vdcolx>Cancelar</button></div></div>`:''}
+  ${VD.prog?`<div class="vdprog">${E(VD.prog.fase)} ${VD.prog.t?VD.prog.n+' / '+VD.prog.t:''}</div>`:''}
+  ${c.tot?`<div class="vdkp">${kp('all','Arquivos',c.tot)}${kp('ok','Sem erro',c.ok,'ok')}${kp('wrn','Só pelas regras do app',c.wrn,'wrn')}${kp('err','Com erro',c.err,'err')}${c.na?kp('na','Não validáveis',c.na):''}</div>
+  <div class="vdbody"><div class="vdlist">${L.length?L.slice(0,VD.lim).map(([d,i])=>vdItem(d,i)).join('')+(L.length>VD.lim?`<div class="vdempty"><button class="btn sm" data-vdmais>Mostrar mais (${L.length-VD.lim})</button></div>`:''):'<div class="vdempty">Nenhum arquivo neste filtro.</div>'}</div>
+  <div class="vdmain">${VD.res[VD.sel]?vdDetalhe(VD.res[VD.sel]):'<div class="vdempty">Selecione um arquivo.</div>'}</div></div>`
+  :`<div class="vdempty" style="padding:50px 20px"><b>Nenhum arquivo ainda.</b><br>Solte aqui XMLs de NF-e, CT-e, MDF-e ou NFS-e para validar.<br><br><span class="sm" style="font-size:12px">Camadas: <b>Schema</b> (estrutura e formatos do XSD oficial) · <b>Regras</b> (auditoria do NF-e Lab) · <b>Assinatura</b> (integridade e certificado).<br>Não consulta a SEFAZ: situação cadastral, duplicidade, certificado revogado e autorização só a SEFAZ confirma.</span></div>`}`;
+}
+function vdItem(d,i){
+  const s=sitD(d),r=d.resumo||{};
+  const ne=d.schema.erros.length,sg=d.sig?d.sig.itens.filter(x=>x.ok===false).length:0,rg=d.regras?d.regras.al.filter(a=>a.lvl==='e').length:0;
+  const sb=[r.tipo&&r.tipo!=='—'?r.tipo:'',r.numero?'nº '+r.numero:''].filter(Boolean).join(' · ');
+  const tags=[ne?ne+' schema':'',sg?sg+' assin.':'',rg?rg+' regra(s)':''].filter(Boolean).join(' · ');
+  return`<div class="vdit ${i===VD.sel?'on':''}" data-vdi="${i}"><span class="vddot ${s}"></span><div><div class="nm">${E(d.nome)}</div><div class="sb">${E(sb||'—')}${d.schema.estado==='pend'?' · validando…':''}</div>${tags?`<div class="sb" style="color:var(--err)">${E(tags)}</div>`:''}</div></div>`;
+}
+function vdDetalhe(d){
+  const ne=d.schema.erros.length,al=d.regras?d.regras.al:[];
+  const sgBad=d.sig?d.sig.itens.filter(x=>x.ok===false).length:0;
+  const rE=al.filter(a=>a.lvl==='e').length,rW=al.filter(a=>a.lvl==='w').length;
+  const T=(k,l,b,cls)=>`<button class="${VD.tab===k?'on':''}" data-vdt="${k}">${l}${b!==''?`<span class="bd ${cls||''}">${b}</span>`:''}</button>`;
+  const sch=d.schema.estado;
+  const bSch=sch==='ok'?'✓':sch==='erro'||sch==='malformado'?ne:sch==='pend'?'…':'—';
+  return`<div class="vdtabs">${T('schema','Schema',bSch,sch==='ok'?'o':ne?'e':'')}${T('regras','Regras',al.length?rE+rW:'✓',rE?'e':rW?'w':'o')}${T('sig','Assinatura',d.sig&&d.sig.n?(sgBad?sgBad:'✓'):'—',sgBad?'e':d.sig&&d.sig.n?'o':'')}${T('res','Resumo','')}${T('xml','XML','')}</div>
+  <div class="vdpane">${VD.tab==='schema'?vdPSchema(d):VD.tab==='regras'?vdPRegras(d):VD.tab==='sig'?vdPSig(d):VD.tab==='xml'?vdPXml(d):vdPRes(d)}</div>`;
+}
+function vdTrecho(d,ln,ctx){
+  const L=d.pretty.lines;if(!ln||!L.length)return'';
+  const a=Math.max(1,ln-ctx),b=Math.min(L.length,ln+ctx);let h='';
+  for(let i=a;i<=b;i++)h+=`<div class="${i===ln?'hl':''}"><i>${i}</i>${E(L[i-1])}</div>`;
+  return`<div class="vdcode">${h}</div>`;
+}
+function vdPSchema(d){
+  const s=d.schema;let h='';
+  if(s.estado==='pend')return'<div class="vdempty">Validando…</div>';
+  if(s.estado==='na')return`<div class="vdbanner inf">${E(s.nota)}</div>`;
+  if(s.estado==='sem-motor')return`<div class="vdbanner wrn"><b>Schema não validado.</b> ${E(s.nota)}<br>As abas Regras e Assinatura continuam valendo.</div>`;
+  if(s.nota)h+=`<div class="vdbanner inf">${E(s.nota)}</div>`;
+  if(s.estado==='ok')return h+`<div class="vdbanner ok"><b>Estrutura válida.</b> O XML está de acordo com o XSD ${E(d.resumo.pacote)}: todas as tags obrigatórias, a ordem e os formatos (tamanhos, dígitos, valores permitidos) estão corretos.</div><div class="dc" style="color:var(--mut);font-size:12px">Isso ainda não garante que a SEFAZ autoriza: ela também confere regras de negócio, cadastro e duplicidade (veja as outras abas).</div>`;
+  h+=`<div class="vdbanner err"><b>${s.erros.length} erro(s) de schema.</b> A SEFAZ rejeitaria este XML (Rejeição 225 – falha no schema XML). Clique em um erro para ver o trecho.${s.erros.length>=1&&d.det&&d.det.pack?` Pacote usado: ${E(PACOTE[s.pack]||s.pack)}.`:''}</div>`;
+  h+=s.erros.map((e,i)=>`<div class="vder"><div class="h" data-vder="${i}"><span class="ln">${e.line?'linha '+e.line:'—'}</span><div><div class="ms">${E(e.pt)}</div><div class="tg">${E(e.path||'')}</div>${e.dica?`<div class="dc">${E(e.dica)}</div>`:''}</div></div>${VD.er===d.id+':'+i||(s.erros.length<=3&&VD.er!=='x')?vdTrecho(d,e.line,4)+`<div class="dc" style="padding:6px 12px">Mensagem original do validador: <code>${E(e.raw)}</code></div>`:''}</div>`).join('');
+  return h;
+}
+function vdPRegras(d){
+  const r=d.regras;if(!r)return'<div class="vdempty">Sem dados.</div>';
+  if(r.nota&&!r.al.length)return`<div class="vdbanner inf">${E(r.nota)}</div>`;
+  const al=r.al;if(!al.length)return'<div class="vdbanner ok"><b>Nenhum alerta nas regras do NF-e Lab.</b> Chave, cadastro, totais e demais conferências do app passaram.</div>';
+  const ord={e:0,w:1,i:2};
+  return`<div class="vdbanner inf">Estas são as conferências de negócio do próprio NF-e Lab (as mesmas da tela de auditoria), não as rejeições oficiais da SEFAZ. Servem para achar o problema antes de transmitir/escriturar.</div>`+
+    [...al].sort((a,b)=>(ord[a.lvl]??3)-(ord[b.lvl]??3)).map(a=>`<div class="vdal"><span class="l ${a.lvl}">${lvlN[a.lvl]||a.lvl}</span><div><div>${E(a.msg)}</div><div style="font-size:11.5px;color:var(--mut)">${E(a.cat||'')}${a.item?' · item '+E(a.item):''}</div></div></div>`).join('');
+}
+function vdPSig(d){
+  const s=d.sig;if(!s)return'<div class="vdempty">Sem dados.</div>';
+  const todos=[...s.itens,...(d.prot||[])];
+  const bad=todos.filter(i=>i.ok===false).length;
+  let h=bad?`<div class="vdbanner err"><b>${bad} problema(s) na assinatura/protocolo.</b></div>`:s.n?'<div class="vdbanner ok"><b>Assinatura íntegra.</b> O conteúdo assinado não foi alterado e a assinatura confere com o certificado embutido.</div>':'';
+  h+=todos.map(i=>`<div class="vdsg ${i.ok===true?'ok':i.ok===false?'err':'na'}"><span class="ic">${i.ok===true?'✓':i.ok===false?'✗':'•'}</span><span class="t">${E(i.t)}</span><span>${E(i.d)}</span></div>`).join('');
+  h+=`<p style="font-size:12px;color:var(--mut);margin-top:12px">Limite: aqui confirmo a integridade matemática (digest + RSA). Não consulto a cadeia ICP-Brasil nem se o certificado foi revogado — isso depende de listas externas.</p>`;
+  return h;
+}
+function vdPRes(d){
+  const r=d.resumo||{};
+  const kv=[['Arquivo',d.nome+' ('+fmtB(d.tam||0)+')'],['Tipo',r.tipo],['Tag raiz',r.raiz],['Versão do leiaute',r.versao||'—'],['Número',r.numero||'—'],['Emissão',r.emissao||'—'],['Emitente',(r.emit||'—')+(r.emitDoc?' · '+r.emitDoc:'')],['Chave / Id',r.chave||'—'],['Pacote XSD',r.pacote||'—'],['Linhas (formatado)',d.pretty?d.pretty.lines.length:'—']];
+  return`<div class="vdkv">${kv.map(([k,v])=>`<span>${E(k)}</span><span><code>${E(v)}</code></span>`).join('')}</div>`;
+}
+function vdPXml(d){
+  const L=d.pretty.lines;
+  if(L.length>6000)return`<div class="vdbanner inf">XML grande (${L.length} linhas): mostro as primeiras 6000.</div><div class="vdcode">${L.slice(0,6000).map((l,i)=>`<div id="vdl${i+1}"><i>${i+1}</i>${E(l)}</div>`).join('')}</div>`;
+  const bad=new Set(d.schema.erros.map(e=>e.line));
+  return`<div class="vdbanner inf">XML reformatado (uma tag por linha) só para leitura e para localizar erros; o arquivo original não é alterado.</div><div class="vdcode" style="max-height:none">${L.map((l,i)=>`<div id="vdl${i+1}" class="${bad.has(i+1)?'hl':''}"><i>${i+1}</i>${E(l)}</div>`).join('')}</div>`;
+}
+
+function vdClick(e){
+  const t=e.target;
+  if(t.closest('[data-vdx]')||t===VD.m){vdFechar();return}
+  if(t.closest('[data-vdcolar]')){VD.colAberto=!VD.colAberto;vdDesenha();const x=VD.m.querySelector('#vdTxt');x&&x.focus();return}
+  if(t.closest('[data-vdcolok]')){vdColarEnvia();return}
+  if(t.closest('[data-vdcolx]')){VD.colAberto=false;VD.colTxt='';vdDesenha();return}
+  if(t.closest('[data-vdpick]')){VD.m.querySelector('#vdFile').click();return}
+  if(t.closest('[data-vdlimpa]')){VD.res=[];VD.sel=-1;VD.f='all';vdDesenha();return}
+  if(t.closest('[data-vdexp]')){vdExcel();return}
+  if(t.closest('[data-vdmais]')){VD.lim+=300;vdDesenha();return}
+  let b;
+  if((b=t.closest('[data-vdf]'))){VD.f=b.dataset.vdf;vdDesenha();return}
+  if((b=t.closest('[data-vdi]'))){VD.sel=+b.dataset.vdi;vdDesenha();return}
+  if((b=t.closest('[data-vdt]'))){VD.tab=b.dataset.vdt;vdDesenha();return}
+  if((b=t.closest('[data-vder]'))){const d=VD.res[VD.sel];VD.er=d.id+':'+b.dataset.vder;vdDesenha();return}
+}
+async function vdExcel(){
+  try{
+    const res=[['Arquivo','Tipo','Número','Emitente','Chave','Pacote XSD','Schema','Erros de schema','Assinatura','Regras (erros)','Regras (atenções)','Situação']];
+    const err=[['Arquivo','Camada','Linha','Caminho (tag)','Problema','Mensagem original / detalhe']];
+    VD.res.forEach(d=>{
+      const r=d.resumo||{},al=d.regras?d.regras.al:[],sg=d.sig?d.sig.itens:[];
+      const sgBad=sg.filter(i=>i.ok===false).length;
+      const sSch={ok:'Válido',erro:'Com erro',malformado:'XML malformado',na:'Não aplicável',pend:'Pendente','sem-motor':'Não validado'}[d.schema.estado]||d.schema.estado;
+      res.push([d.nome,r.tipo||'',r.numero||'',r.emit||'',r.chave||'',r.pacote||'',sSch,d.schema.erros.length,d.sig&&d.sig.n?(sgBad?'Com problema':'Íntegra'):'Sem assinatura',al.filter(a=>a.lvl==='e').length,al.filter(a=>a.lvl==='w').length,{ok:'OK',err:'Com erro',wrn:'Só avisos',na:'—'}[sitD(d)]]);
+      d.schema.erros.forEach(e=>err.push([d.nome,'Schema',e.line||'',e.path||'',e.pt,e.raw]));
+      sg.filter(i=>i.ok===false).forEach(i=>err.push([d.nome,'Assinatura','','',i.t,i.d]));
+      (d.prot||[]).filter(i=>i.ok===false).forEach(i=>err.push([d.nome,'Protocolo','','',i.t,i.d]));
+      al.forEach(a=>err.push([d.nome,'Regra · '+(lvlN[a.lvl]||a.lvl),'',a.item?'item '+a.item:'',a.msg,a.cat||'']));
+    });
+    const s7=n=>'s'.repeat(n).split('');
+    const nm=`Validacao_XML_${new Date().toISOString().slice(0,10)}.xlsx`;
+    await saveFile(nm,xlBook([{name:'Resumo',rows:res,types:['s','s','s','s','s','s','s','q','s','q','q','s'],widths:[34,18,10,30,46,28,16,10,14,10,10,12]},{name:'Erros',rows:err,types:s7(6),widths:[34,18,8,40,80,80]}]),null);
+  }catch(e){console.error(e);toast('Não consegui gerar o Excel: '+e.message)}
+}
+
+/* ---------- ligação no menu lateral ---------- */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vd]');if(b){e.preventDefault();vdAbrir()}});
+/* ---------- testes: expõe internos ---------- */
+window.VDI={vdPretty,vdDetecta,vdTrad,c14n,vdAssinaturas,vdProcessa,vdValidaSchemas,decodifica,lerCert};
+})();
+
 </script>
 </body>
 </html>
