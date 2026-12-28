@@ -1,4 +1,4 @@
 {
- "build": "2026-12-22.2",
- "nota": "Novo: Buscar pela chave (API do Meu Danfe) no Validador. Formatos de DANFE A5, etiqueta e varejo."
+ "build": "2026-12-28.1",
+ "nota": "Novo layout Profissional (barra enxuta com menus, indicadores em faixa única, ações do documento agrupadas). Botão Layout no topo volta ao Clássico."
 }

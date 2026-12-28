@@ -5375,7 +5375,7 @@ exportarExcel=async function(){
 })();
 
 /* ===================== Versão e aviso de atualização (versao.json ao lado do index.html) ===================== */
-window.NFELAB_BUILD='2026-12-22.2';
+window.NFELAB_BUILD='2026-12-28.1';
 (function(){
   const b=document.querySelector('.brand');if(b)b.title='NF-e Lab · versão '+NFELAB_BUILD;
   function check(){
@@ -6430,6 +6430,109 @@ function dfVar(n){
     const s=sumario(L[0]);
     await saveFile(L.length===1?`DANFE_${f==='a5'?'A5':f==='etq'?'etiqueta':'varejo'}_${s.num}${L[0].chave?'_'+L[0].chave:''}.pdf`:`danfe_${f}_${L.length}.pdf`,pdf.output('blob'));
   };
+})();
+
+/* ===== Layout Profissional (alternável com o Clássico) ===== */
+(function(){
+  const KEY='nfelab-layout';
+  const get=()=>{try{return localStorage.getItem(KEY)||'pro'}catch(e){return'pro'}};
+  const set=v=>{try{localStorage.setItem(KEY,v)}catch(e){}};
+  const ph=new WeakMap();
+  const st=document.createElement('style');
+  st.textContent=`
+.lpmenu{position:relative;display:inline-flex}.lpmenu>.lpm{gap:6px}
+.lppop{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:60;min-width:240px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 32px rgba(0,0,0,.14);flex-direction:column;gap:2px}
+.lpmenu.open>.lppop{display:flex}.lpmenu.r>.lppop{left:auto;right:0}
+.lppop>.btn,.lppop>a.btn,.lppop>label.btn{width:100%;justify-content:flex-start;border:0;background:transparent;box-shadow:none;height:34px;font-weight:500;border-radius:8px}
+.lppop>.btn:hover{background:var(--bg,rgba(0,0,0,.05))}
+.lppop .tx{white-space:nowrap}
+.lpro .cbar{flex-wrap:nowrap;overflow:visible;gap:8px;padding:10px 12px}
+.lpro .cbar .sp{flex:1}
+.lpro .stats{display:flex;gap:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 0;margin:0 0 12px;box-shadow:none}
+.lpro .stat{flex:1;min-width:0;background:transparent;border:0;border-right:1px solid var(--line);border-radius:0;box-shadow:none;padding:8px 16px}
+.lpro .stat:last-child{border-right:0}.lpro .stat:hover:not(:disabled){background:rgba(0,0,0,.03)}
+.lpro .stat.on{box-shadow:inset 0 -2px 0 var(--ok,#1f7a4f)}
+.lpro .stat small{text-transform:none;letter-spacing:0;font-size:12px}
+.lpro .stat b{font-size:17px}.lpro .stat em{display:none!important}.lpro .stat::before,.lpro .stat::after{display:none!important}.lpro .stat{padding:8px 16px!important}.lpro .stat b{display:block}.lpro .tb-bar{height:5px!important}.lpro #typebar{padding:6px 12px!important}
+.lpro .stat>svg,.lpro .stat .ic{display:none}
+.lpro #typebar{padding:8px 12px;box-shadow:none}
+.lpro .card{box-shadow:none}
+.lpro .helpbtn+.lplay{margin-left:6px}
+.lplay{font:inherit;font-size:12px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+`;
+  document.head.appendChild(st);
+  function mk(id,label,right){
+    const w=document.createElement('div');w.className='lpmenu'+(right?' r':'');w.dataset.lp=id;
+    w.innerHTML=`<button type="button" class="btn lpm">${label}<svg class="lu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:14px;height:14px"><path d="M6 9l6 6 6-6"/></svg></button><div class="lppop"></div>`;
+    return w;
+  }
+  function mover(el,pop){
+    if(!el||el.parentNode===pop)return;
+    if(!ph.has(el)){const c=document.createComment('lp');el.parentNode.insertBefore(c,el);ph.set(el,c)}
+    pop.appendChild(el);
+  }
+  function restaura(root){
+    root.querySelectorAll('.lppop').forEach(p=>{[...p.children].forEach(el=>{const c=ph.get(el);if(c&&c.parentNode){c.parentNode.replaceChild(el,c);ph.delete(el)}else p.parentNode.parentNode.appendChild(el)})});
+    root.querySelectorAll('.lpmenu').forEach(m=>m.remove());
+  }
+  function txt(b){return(b.textContent||'').trim()}
+  function reorg(){
+    if(get()!=='pro')return;
+    document.body.classList.add('lpro');
+    obs&&obs.disconnect();
+    try{
+      document.querySelectorAll('.cbar').forEach(bar=>{
+        let m=bar.querySelector('[data-lp="imp"]');
+        if(!m){
+          const first=bar.querySelector('label[for="file"]');
+          if(!first)return;
+          const imp=mk('imp','Importar'),exp=mk('exp','Exportar'),ana=mk('ana','Análises'),mais=mk('mais','<span aria-hidden="true">⋯</span>',true);
+          first.after(imp,exp,ana);
+          const sp=bar.querySelector('.sp');sp?sp.after(mais):bar.appendChild(mais);
+        }
+        const P=id=>bar.querySelector(`[data-lp="${id}"] .lppop`);
+        bar.querySelectorAll('[data-paste],[data-pchave],[data-pasta],.pastatroca').forEach(b=>mover(b,P('imp')));
+        bar.querySelectorAll('#btnXlsx,#btnPdfAll,[data-rel]').forEach(b=>mover(b,P('exp')));
+        bar.querySelectorAll('[data-grupo]').forEach(b=>mover(b,P('ana')));
+        [...bar.querySelectorAll(':scope>.btn')].forEach(b=>{const t=txt(b);if(/Produtos|Reforma/.test(t))mover(b,P('ana'));else if(b.classList.contains('mdb'))mover(b,P('mais'))});
+        bar.querySelectorAll('.lpmenu').forEach(w=>{w.style.display=w.querySelector('.lppop').children.length?'':'none'});
+      });
+      document.querySelectorAll('#detail .row').forEach(row=>{
+        if(!row.querySelector('[data-wide]')||row.querySelector('[data-lp="dmais"]'))return;
+        const mais=mk('dmais','<span aria-hidden="true">⋯</span>',true);row.appendChild(mais);
+        const pop=mais.querySelector('.lppop');
+        [...row.children].forEach(el=>{if(el===mais)return;if(el.matches&&el.matches('.btn')&&!el.matches('[data-wide],[data-act="xmldl"],[data-showlist],[data-pckey]'))pop.appendChild(el)});
+        if(!pop.children.length)mais.remove();
+      });
+    }finally{obs&&obs.observe(document.body,{childList:true,subtree:true})}
+  }
+  let t=0;
+  const obs=new MutationObserver(()=>{if(t)return;t=requestAnimationFrame(()=>{t=0;reorg()})});
+  function aplica(){
+    if(get()==='pro'){reorg()}else{
+      document.body.classList.remove('lpro');
+      obs.disconnect();restaura(document);
+      if(typeof renderDetail==='function')try{renderDetail()}catch(e){}
+      obs.observe(document.body,{childList:true,subtree:true});
+    }
+    document.querySelectorAll('.lplay').forEach(b=>b.textContent='Layout: '+(get()==='pro'?'Profissional':'Clássico'));
+  }
+  function botao(){
+    const h=document.querySelector('.helpbtn');if(!h||document.querySelector('.lplay'))return;
+    const b=document.createElement('button');b.className='lplay';b.title='Alternar entre o layout Profissional (enxuto) e o Clássico (tudo à vista)';
+    b.textContent='Layout: '+(get()==='pro'?'Profissional':'Clássico');
+    b.addEventListener('click',()=>{set(get()==='pro'?'classico':'pro');aplica()});
+    h.after(b);
+  }
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('.lpm');
+    document.querySelectorAll('.lpmenu.open').forEach(m=>{if(!b||m!==b.parentNode)m.classList.remove('open')});
+    if(b){b.parentNode.classList.toggle('open');return}
+    if(e.target.closest('.lppop'))setTimeout(()=>document.querySelectorAll('.lpmenu.open').forEach(m=>m.classList.remove('open')),0);
+  });
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.lpmenu.open').forEach(m=>m.classList.remove('open'))});
+  function init(){botao();aplica();obs.observe(document.body,{childList:true,subtree:true})}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else setTimeout(init,0);
 })();
 
 </script>
