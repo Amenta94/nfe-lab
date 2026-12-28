@@ -1,4 +1,4 @@
 {
- "build": "2026-12-15.2",
- "nota": "Validador de XML: agora dá para COLAR o XML (botão Colar XML ou Ctrl+V). Inclui schema XSD oficial, regras do app e assinatura digital para NF-e, CT-e, MDF-e e NFS-e."
+ "build": "2026-12-22.2",
+ "nota": "Novo: Buscar pela chave (API do Meu Danfe) no Validador. Formatos de DANFE A5, etiqueta e varejo."
 }

@@ -2078,7 +2078,7 @@ function renderDetail(){
   else if(S.sub==='ev')P.innerHTML=renderEventos(d);
   else if(S.sub==='vinc'){P.innerHTML=vincView(d,vk);setTimeout(drawVinc,30)}
   else{
-    P.innerHTML=`<div class="vwrap ${S.fs?'fs':''}" id="vwrap"><div class="vtool"><span class="zgrp"><button class="btn sm ic" data-z="-" title="Diminuir zoom">${LU.minus}</button><span id="zv" class="mono">100%</span><button class="btn sm ic" data-z="+" title="Aumentar zoom">${LU.plus}</button></span><button class="btn sm" data-z="fit" title="Ajustar à largura">${LU.fit}<span class="tx">Ajustar à largura</span></button><button class="btn sm" data-z="full" id="btnFull" title="${S.fs?'Sair da tela cheia (Esc)':'Tela cheia'}">${S.fs?LU.min+'<span class="tx">Sair (Esc)</span>':LU.max+'<span class="tx">Tela cheia</span>'}</button>${S.fs?navHTML(d):''}<span class="vsearch">${LU.search}<input id="dsq" placeholder="Buscar no documento…" value="${esc(S.dsq||'')}"><span id="dsc" class="mono"></span><button class="btn sm" data-ds="-1" title="Anterior (Shift+Enter)">‹</button><button class="btn sm" data-ds="1" title="Próximo (Enter)">›</button></span><span class="sp"></span>${d.tipo==='NFE'?`<button class="btn sm danfelay" data-danfelay title="Alternar entre o novo DANFE da NT 2026.010 (IBS/CBS/IS) e o layout anterior">${D26()?'Layout NT 2026.010':'Layout anterior'} ⇄</button>`:''}<span class="mut vnote">${isN?(d.tipo==='NFE'&&D26()?'DANFE NT 2026.010 (Reforma Tributária) gerado a partir do XML':'DANFE retrato gerado a partir do XML'):d.tipo==='NFSE'||d.tipo==='CTE'||d.tipo==='CTEOS'||d.tipo==='MDFE'?'Layout retrato do manual, gerado a partir do XML':'Layout simplificado gerado a partir do XML'}</span><button class="btn sm" data-act="xmldl" title="Baixar o arquivo XML deste documento">${LU.filedown}<span class="tx">Baixar XML</span></button><button class="btn sm pri" data-act="pdf" title="Baixar PDF">${LU.dl}<span class="tx">Baixar PDF</span></button></div><div class="viewer" id="viewer"><div class="page" id="vpage">${docHTML(d)}</div></div></div>`;
+    P.innerHTML=`<div class="vwrap ${S.fs?'fs':''}" id="vwrap"><div class="vtool"><span class="zgrp"><button class="btn sm ic" data-z="-" title="Diminuir zoom">${LU.minus}</button><span id="zv" class="mono">100%</span><button class="btn sm ic" data-z="+" title="Aumentar zoom">${LU.plus}</button></span><button class="btn sm" data-z="fit" title="Ajustar à largura">${LU.fit}<span class="tx">Ajustar à largura</span></button><button class="btn sm" data-z="full" id="btnFull" title="${S.fs?'Sair da tela cheia (Esc)':'Tela cheia'}">${S.fs?LU.min+'<span class="tx">Sair (Esc)</span>':LU.max+'<span class="tx">Tela cheia</span>'}</button>${S.fs?navHTML(d):''}<span class="vsearch">${LU.search}<input id="dsq" placeholder="Buscar no documento…" value="${esc(S.dsq||'')}"><span id="dsc" class="mono"></span><button class="btn sm" data-ds="-1" title="Anterior (Shift+Enter)">‹</button><button class="btn sm" data-ds="1" title="Próximo (Enter)">›</button></span><span class="sp"></span>${typeof dfSel==='function'?dfSel(d):''}${d.tipo==='NFE'?`<button class="btn sm danfelay" data-danfelay title="Alternar entre o novo DANFE da NT 2026.010 (IBS/CBS/IS) e o layout anterior">${D26()?'Layout NT 2026.010':'Layout anterior'} ⇄</button>`:''}<span class="mut vnote">${isN?(d.tipo==='NFE'&&D26()?'DANFE NT 2026.010 (Reforma Tributária) gerado a partir do XML':'DANFE retrato gerado a partir do XML'):d.tipo==='NFSE'||d.tipo==='CTE'||d.tipo==='CTEOS'||d.tipo==='MDFE'?'Layout retrato do manual, gerado a partir do XML':'Layout simplificado gerado a partir do XML'}</span><button class="btn sm" data-act="xmldl" title="Baixar o arquivo XML deste documento">${LU.filedown}<span class="tx">Baixar XML</span></button><button class="btn sm pri" data-act="pdf" title="Baixar PDF">${LU.dl}<span class="tx">Baixar PDF</span></button></div><div class="viewer" id="viewer"><div class="page" id="vpage">${docHTML(d)}</div></div></div>`;
     applyZoom();if((S.dsq||'').trim().length>=2)docSearch(S.dsq,false);
   }
 }
@@ -5375,7 +5375,7 @@ exportarExcel=async function(){
 })();
 
 /* ===================== Versão e aviso de atualização (versao.json ao lado do index.html) ===================== */
-window.NFELAB_BUILD='2026-12-15.2';
+window.NFELAB_BUILD='2026-12-22.2';
 (function(){
   const b=document.querySelector('.brand');if(b)b.title='NF-e Lab · versão '+NFELAB_BUILD;
   function check(){
@@ -6002,6 +6002,54 @@ async function vdLer(files){
   return out;
 }
 try{if(typeof IE_LEN==='object'&&IE_LEN.MT&&!IE_LEN.MT.includes(9))IE_LEN.MT=[9,10,11]}catch(e){}
+function vdKeyGet(){try{return localStorage.getItem('nfelab-mdkey')||''}catch(e){return ''}}
+const MD='https://api.meudanfe.com.br/v2';
+const vdEsp=ms=>new Promise(r=>setTimeout(r,ms));
+function vdXmlDeResp(txt){
+  const t=(txt||'').trim();if(/^</.test(t))return t;
+  try{const j=JSON.parse(t);
+    const ach=o=>{if(typeof o==='string'){if(/^\s*<\?xml|^\s*<(nfeProc|NFe|cteProc)/.test(o))return o;if(/^[A-Za-z0-9+\/=\s]{200,}$/.test(o)){try{const b=atob(o.replace(/\s/g,''));const u=new TextDecoder('utf-8').decode(Uint8Array.from(b,c=>c.charCodeAt(0)));if(/^\s*<\?xml|^\s*<(nfeProc|NFe|cteProc)/.test(u))return u}catch(e){}}return null}
+      if(o&&typeof o==='object')for(const k of Object.keys(o)){const r=ach(o[k]);if(r)return r}return null};
+    return ach(j)}catch(e){return null}
+}
+async function vdBuscaUma(chave,key){
+  const H={'Api-Key':key};let st='',ult='';
+  for(let i=0;i<25;i++){
+    const r=await fetch(MD+'/fd/add/'+chave,{method:'PUT',headers:H});
+    ult=await r.text();
+    if(r.status===401||r.status===403)throw new Error('Api-Key recusada pelo Meu Danfe (HTTP '+r.status+'). Confira a chave.');
+    let j={};try{j=JSON.parse(ult)}catch(e){}
+    st=String(j.status||'').toUpperCase();
+    if(st==='OK')break;
+    if(st==='NOT_FOUND')throw new Error('Nota não encontrada pelo Meu Danfe.');
+    if(st==='ERROR')throw new Error('Meu Danfe retornou erro: '+ult.slice(0,160));
+    if(!st&&!r.ok)throw new Error('Resposta inesperada (HTTP '+r.status+'): '+ult.slice(0,160));
+    await vdEsp(1300);
+  }
+  if(st!=='OK')throw new Error('Tempo esgotado esperando o Meu Danfe (último status: '+(st||'?')+').');
+  const g=await fetch(MD+'/fd/get/xml/'+chave,{headers:H});const gt=await g.text();
+  if(!g.ok)throw new Error('Falha ao baixar o XML (HTTP '+g.status+'): '+gt.slice(0,160));
+  const x=vdXmlDeResp(gt);if(!x)throw new Error('Não reconheci o XML na resposta: '+gt.slice(0,160));
+  return x;
+}
+async function vdChaveBusca(){
+  const ks=(VD.m.querySelector('#vdChv').value||'').match(/\d{44}/g)||[];
+  const key=(VD.m.querySelector('#vdKey').value||'').trim();
+  VD.chvTxt=VD.m.querySelector('#vdChv').value;
+  if(!ks.length){toast('Cole ao menos uma chave de 44 dígitos.');return}
+  if(!key){toast('Informe a Api-Key do Meu Danfe.');return}
+  try{localStorage.setItem('nfelab-mdkey',key)}catch(e){}
+  const uniq=[...new Set(ks)],fs=[],falhas=[];
+  VD.prog={n:0,t:uniq.length,fase:'Buscando no Meu Danfe…'};vdDesenha();
+  for(const k of uniq){
+    try{const x=await vdBuscaUma(k,key);const buf=new TextEncoder().encode(x);fs.push({name:k+'.xml',type:'text/xml',_texto:x,arrayBuffer:async()=>buf.buffer})}
+    catch(e){falhas.push(k.slice(-8)+': '+(e instanceof TypeError?'o navegador bloqueou a chamada (CORS) ou sem internet — o Meu Danfe pode não aceitar chamadas diretas do navegador':e.message))}
+    VD.prog.n++;vdDesenha();
+  }
+  VD.prog=null;
+  VD.chvErro=falhas.length?'Não consegui buscar '+falhas.length+' de '+uniq.length+':\n'+falhas.join('\n'):'';
+  if(fs.length){VD.chvAberto=!!falhas.length;if(typeof handleFiles==='function')try{handleFiles(fs.map(f=>new File([f._texto],f.name,{type:'text/xml'})))}catch(e){}await vdAdd(fs)}else vdDesenha();
+}
 let _colN=0;
 function vdColarEnvia(){
   let t=(VD.colTxt||'').replace(/^\uFEFF/,'').trim();
@@ -6101,10 +6149,10 @@ function vdAbrir(){
   document.body.appendChild(m);VD.m=m;
   m.addEventListener('click',vdClick);
   m.addEventListener('change',e=>{if(e.target.id==='vdFile'){vdAdd([...e.target.files]);e.target.value=''}});
-  m.addEventListener('input',e=>{if(e.target.id==='vdTxt')VD.colTxt=e.target.value});
+  m.addEventListener('input',e=>{if(e.target.id==='vdTxt')VD.colTxt=e.target.value;if(e.target.id==='vdChv')VD.chvTxt=e.target.value});
   m.addEventListener('paste',e=>{
     const tx=e.clipboardData&&e.clipboardData.getData('text');
-    if(e.target.id==='vdTxt'||!tx||tx.indexOf('<')<0)return;
+    if(e.target.id==='vdTxt'||e.target.id==='vdChv'||e.target.id==='vdKey'||!tx||tx.indexOf('<')<0)return;
     e.preventDefault();VD.colTxt=tx;vdColarEnvia();
   });
   m.addEventListener('dragover',e=>{e.preventDefault();const z=m.querySelector('.vddz');z&&z.classList.add('on')});
@@ -6130,7 +6178,8 @@ function vdDesenha(){
   const L=vdFiltra();
   if(VD.sel<0||!VD.res[VD.sel]||(VD.f!=='all'&&sitD(VD.res[VD.sel])!==VD.f)){const p=L[0];VD.sel=p?p[1]:-1}
   card.innerHTML=`<div class="vdhd"><div><h2>Validador de XML</h2><p>NF-e · NFC-e · CT-e · MDF-e · NFS-e (padrão nacional) — schema XSD oficial, regras do NF-e Lab e assinatura digital. Nada sai do seu computador.</p></div><div style="display:flex;gap:6px"><button class="btn sm" data-vdexp ${c.tot?'':'disabled'}>Exportar Excel</button><button class="btn sm" data-vdlimpa ${c.tot?'':'disabled'}>Limpar</button><button class="btn sm" data-vdx title="Fechar (Esc)">✕</button></div></div>
-  <div class="vddz"><div><b>Arraste XML ou ZIP aqui</b><br><span class="sm">vários de uma vez; ZIP é aberto e cada XML validado</span></div><button class="btn" data-vdpick>Escolher arquivos</button><button class="btn" data-vdcolar>Colar XML</button><input type="file" id="vdFile" accept=".xml,.zip,.txt,text/xml" multiple hidden></div>
+  <div class="vddz"><div><b>Arraste XML ou ZIP aqui</b><br><span class="sm">vários de uma vez; ZIP é aberto e cada XML validado</span></div><button class="btn" data-vdpick>Escolher arquivos</button><button class="btn" data-vdcolar>Colar XML</button><button class="btn" data-vdchv>Buscar pela chave (Meu Danfe)</button><input type="file" id="vdFile" accept=".xml,.zip,.txt,text/xml" multiple hidden></div>
+  ${VD.chvAberto?`<div class="vdcol"><textarea id="vdChv" placeholder="Cole uma ou mais chaves de acesso de 44 dígitos (uma por linha)">${E(VD.chvTxt||'')}</textarea><div class="vdcolb"><input id="vdKey" type="password" autocomplete="off" placeholder="Api-Key do Meu Danfe (fica só neste navegador)" value="${E(vdKeyGet())}" style="flex:1;min-width:220px;font:12px monospace;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg);color:var(--ink)"><button class="btn pri" data-vdchvok>Buscar e validar</button><button class="btn" data-vdchvx>Cancelar</button></div>${VD.chvErro?`<div class="inf" style="color:var(--err);font-size:12px;margin-top:6px;white-space:pre-wrap">${E(VD.chvErro)}</div>`:''}<div class="sm" style="font-size:11.5px;color:var(--mut);margin-top:6px">Cada chave ainda não existente na sua conta custa R$ 0,03 no Meu Danfe. A chave da API é guardada apenas no seu navegador.</div></div>`:''}
   ${VD.colAberto?`<div class="vdcol"><textarea id="vdTxt" placeholder="Cole aqui o conteúdo do XML (Ctrl+V). Pode colar vários, um depois do outro, cada um começando em &lt;?xml …">${E(VD.colTxt||'')}</textarea><div class="vdcolb"><button class="btn pri" data-vdcolok>Validar o que colei</button><button class="btn" data-vdcolx>Cancelar</button></div></div>`:''}
   ${VD.prog?`<div class="vdprog">${E(VD.prog.fase)} ${VD.prog.t?VD.prog.n+' / '+VD.prog.t:''}</div>`:''}
   ${c.tot?`<div class="vdkp">${kp('all','Arquivos',c.tot)}${kp('ok','Sem erro',c.ok,'ok')}${kp('wrn','Só pelas regras do app',c.wrn,'wrn')}${kp('err','Com erro',c.err,'err')}${c.na?kp('na','Não validáveis',c.na):''}</div>
@@ -6204,6 +6253,9 @@ function vdPXml(d){
 function vdClick(e){
   const t=e.target;
   if(t.closest('[data-vdx]')||t===VD.m){vdFechar();return}
+  if(t.closest('[data-vdchv]')){VD.chvAberto=!VD.chvAberto;VD.colAberto=false;vdDesenha();const x=VD.m.querySelector('#vdChv');x&&x.focus();return}
+  if(t.closest('[data-vdchvx]')){VD.chvAberto=false;vdDesenha();return}
+  if(t.closest('[data-vdchvok]')){vdChaveBusca();return}
   if(t.closest('[data-vdcolar]')){VD.colAberto=!VD.colAberto;vdDesenha();const x=VD.m.querySelector('#vdTxt');x&&x.focus();return}
   if(t.closest('[data-vdcolok]')){vdColarEnvia();return}
   if(t.closest('[data-vdcolx]')){VD.colAberto=false;VD.colTxt='';vdDesenha();return}
@@ -6241,6 +6293,143 @@ async function vdExcel(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vd]');if(b){e.preventDefault();vdAbrir()}});
 /* ---------- testes: expõe internos ---------- */
 window.VDI={vdPretty,vdDetecta,vdTrad,c14n,vdAssinaturas,vdProcessa,vdValidaSchemas,decodifica,lerCert};
+})();
+
+/* ===== Formatos de DANFE: A4 (completo), A5 simplificado, etiqueta 100x150, varejo 80 mm ===== */
+const DF_FMT={
+  a4:{nome:'Completo A4'},
+  a5:{nome:'Simplificado A5',w:148,h:210,px:559},
+  etq:{nome:'Etiqueta 100 × 150 mm',w:100,h:150,px:378},
+  var:{nome:'Varejo 80 mm',w:80,h:0,px:302}
+};
+function dfFmt(){let f=(S&&S.dfmt)||null;if(!f){try{f=localStorage.getItem('nfelab-dfmt')}catch(e){}}return DF_FMT[f]?f:'a4'}
+function dfSel(d){
+  if(!d||(d.tipo!=='NFE'&&d.tipo!=='NFCE'))return'';
+  const f=dfFmt();
+  return `<label class="dfsel" title="Formato de impressão do DANFE"><span class="tx">Formato</span><select id="dfmt">${Object.keys(DF_FMT).map(k=>`<option value="${k}"${k===f?' selected':''}>${DF_FMT[k].nome}</option>`).join('')}</select></label>`;
+}
+(function(){
+  const st=document.createElement('style');
+  st.textContent=`.dfsel{display:inline-flex;align-items:center;gap:6px;margin-right:8px;font-size:12px;color:var(--mut)}.dfsel select{font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.sfm{background:#fff;color:#000;font:11px/1.3 Arial,Helvetica,sans-serif;box-sizing:border-box;margin:0}
+.sfm .t{font-weight:700;text-align:center;border-bottom:1px solid #000;padding:4px 2px}
+.sfm .c{text-align:center}.sfm .b{font-weight:700}
+.sfm .bx{border:1px solid #000}
+.sfm .h{font-weight:700;text-align:center;border-top:1px solid #000;border-bottom:1px solid #000;padding:2px;font-size:12px}
+.sfm .cell{border-right:1px solid #000;padding:2px 4px;text-align:center}.sfm .cell:last-child{border-right:0}
+.sfm .row{display:flex;border-bottom:1px solid #000}.sfm .row>.cell.k{font-weight:700;flex:0 0 auto}
+.sfm .bar{margin:4px 8px 2px}.sfm .bar .dn-bar{margin:0}
+.sfm .inf{padding:3px 4px;white-space:pre-wrap;word-break:break-word}
+.sfm.a5{width:559px;min-height:794px;padding:20px 22px;font-size:12px}.sfm.a5 .bx{margin-bottom:12px}
+.sfm.etq{width:378px;min-height:567px;padding:10px;font-size:10px}
+.sfm.etq .ti{font-size:15px;font-weight:700;text-align:center;border-bottom:1px solid #000;padding:3px 0}
+.sfm.etq .sec{border:1px solid #000;border-top:0}
+.sfm.etq .em{text-align:center;padding:3px;border-bottom:1px solid #000;line-height:1.25}
+.sfm.etq .em b{font-size:11px}.sfm.etq .em small{font-size:8px;display:block;line-height:1.2}
+.sfm.etq .lbl{font-style:italic;font-size:9px;color:#222}
+.sfm.etq .dest{padding:4px 6px}.sfm.etq .dest .n{font-weight:700;font-size:12px}
+.sfm.var{width:302px;padding:8px 8px 10px;font-size:10px}
+.sfm.var .ti{font-size:14px;font-weight:700;text-align:center;border:1px solid #000;border-bottom:0;padding:3px 0}
+.sfm.var .box{border:1px solid #000;padding:3px 4px}
+.sfm.var table{width:100%;border-collapse:collapse;font-size:8.5px}.sfm.var th{text-align:left;font-weight:400;font-size:8px}.sfm.var td,.sfm.var th{padding:1px 2px;vertical-align:top}.sfm.var .r{text-align:right}
+.sfm .ck{font-weight:700;text-align:center;letter-spacing:.3px}`;
+  document.head.appendChild(st);
+})();
+function dfDados(n){
+  const e=n.emit||{},d=n.dest||{},T=n.tot||{},tr=n.transp||{},vo=n.vol||{};
+  const end=x=>[x.xLgr,x.nro,x.xCpl].filter(Boolean).join(', ');
+  const cid=x=>[x.xMun,x.UF].filter(Boolean).join(' / ');
+  const prot=n.prot&&n.prot.nProt?`${n.prot.nProt} - ${fdt(n.prot.dh)} ${fhr(n.prot.dh)}`:'';
+  const ped=((n.xml||'').match(/<xPed>([^<]+)<\/xPed>/)||[])[1]||'';
+  const chv=(n.chave||'').replace(/\s/g,'');
+  const nfe=n.tipo==='NFCE'?'NFC-e':'NFe';
+  const tp=n.ide.tpNF==='0'?'0 - Entrada':'1 - Saída';
+  const num=String(+n.ide.nNF||0);
+  return {e,d,T,tr,vo,end,cid,prot,ped,chv,nfe,tp,num,cpl:esc((n.infAdic&&n.infAdic.cpl)||'').replace(/;\s*/g,';\n')};
+}
+function dfBarra(chv,h){return /^\d+$/.test(chv)&&chv.length%2===0?`<div class="bar"><div class="dn-bar" style="height:${h}px">${barcodeHTML(chv)}</div></div>`:''}
+function dfA5(n){
+  const D=dfDados(n),{e,d}=D;
+  const doc=x=>fdoc(x.CNPJ||x.CPF||'').replace(/\D/g,'');
+  return `<div class="sfm a5"><div class="bx"><div class="t" style="font-size:15px">DANFE SIMPLIFICADO</div>
+   <div class="row"><div class="cell k" style="width:25%">TIPO NF</div><div class="cell" style="flex:1">${D.tp.replace('í','i')}</div><div class="cell k" style="width:25%">DATA EMISSAO</div><div class="cell" style="width:22%">${fdt(n.ide.dhEmi)}</div></div>
+   <div class="row"><div class="cell k" style="width:25%">NUMERO</div><div class="cell" style="flex:1">${esc(D.num)}</div><div class="cell k" style="width:25%">SERIE</div><div class="cell" style="width:22%">${esc(+n.ide.serie||n.ide.serie)}</div></div>
+   <div class="row"><div class="cell k" style="width:25%">CHAVE DE ACESSO</div><div class="cell ck" style="flex:1;font-size:11px">${esc(D.chv)}</div></div>
+   <div class="row" style="border-bottom:0"><div class="cell k" style="width:25%">PROTOCOLO</div><div class="cell" style="flex:1">${esc(D.prot)}</div></div></div>
+   ${dfBarra(D.chv,46)}
+   <div class="bx" style="margin-top:12px"><div class="h" style="border-top:0">EMITENTE</div>
+    <div class="c" style="padding:2px">${esc(e.xNome)}</div>
+    <div class="row" style="border-bottom:0"><div class="cell" style="flex:1">CNPJ/CPF ${esc(doc(e))}</div><div class="cell" style="flex:1">RG/IE ${esc(e.IE||'')}</div></div>
+    <div class="c" style="padding:2px">${esc(D.cid(e))} - CEP ${esc(e.CEP||'')}</div>
+    <div class="h">DESTINATARIO</div>
+    <div class="c" style="padding:2px">${esc(d.xNome)}</div>
+    <div class="row" style="border-bottom:0"><div class="cell" style="flex:1">CNPJ/CPF ${esc(doc(d))}</div><div class="cell" style="flex:1">RG/IE ${esc(d.IE||'')}</div></div>
+    <div class="c" style="padding:2px">${esc(D.end(d))}</div>
+    <div class="c" style="padding:2px">${esc(D.cid(d))} - CEP ${esc(d.CEP||'')}</div>
+    <div class="h">TRANSPORTADORA</div>
+    <div class="c" style="padding:2px">${esc(D.tr.xNome||'')||'&nbsp;'}</div>
+    <div class="c" style="padding:2px">${esc([D.vo.qVol?fq(D.vo.qVol):'',D.vo.esp].filter(Boolean).join(' x ')||'')||'&nbsp;'}</div>
+    <div class="c" style="padding:2px">PESO LIQ ${(D.vo.pesoL||0).toLocaleString('pt-BR',{minimumFractionDigits:3})} / PESO BRT ${(D.vo.pesoB||0).toLocaleString('pt-BR',{minimumFractionDigits:3})}</div>
+    <div class="row" style="border-top:1px solid #000;border-bottom:0"><div class="cell b" style="flex:1;font-size:14px">TOTAL DA NF-e</div><div class="cell" style="flex:1;text-align:right">R$ ${f2(D.T.vNF)}</div></div>
+    <div class="h">DADOS ADICIONAIS</div>
+    <div class="inf">${D.cpl||'&nbsp;'}</div></div></div>`;
+}
+function dfEtq(n){
+  const D=dfDados(n),{e,d}=D;
+  return `<div class="sfm etq"><div class="ti">DANFE SIMPLIFICADO - ETIQUETA</div>
+   <div class="sec"><div class="c b" style="padding:2px;border-bottom:1px solid #000;font-size:11px">${D.nfe} n. ${String(+n.ide.nNF||0).padStart(9,'0')} &nbsp;Série: ${String(+n.ide.serie||0).padStart(3,'0')} &nbsp;Tipo ${D.nfe}: ${esc(D.tp)}</div>
+   <div class="em"><b>${esc(e.xNome)}</b><small>CNPJ: ${fdoc(e.CNPJ||e.CPF)} IE: ${esc(e.IE||'')}</small><small>${esc(D.end(e))}</small><small>${esc(e.xBairro||'')}</small><small>${esc(e.xMun||'')}-${esc(e.UF||'')} Fone: ${esc(e.fone||'')}</small></div>
+   ${dfBarra(D.chv,44)}<div class="ck" style="font-size:11px">${esc(fch(D.chv))}</div>
+   <div class="c" style="font-size:9px;padding:2px 0 4px;border-bottom:1px solid #000">PROTOCOLO: ${esc(D.prot)}</div>
+   <div class="lbl" style="padding:2px 4px 0">Destinatário:</div>
+   <div class="dest"><div class="n">${esc(d.xNome)}</div><div class="b">CNPJ/CPF: ${fdoc(d.CNPJ||d.CPF||'')}</div>${d.IE?`<div class="b">IE: ${esc(d.IE)}</div>`:''}<div style="font-size:11px">${esc(D.end(d))}${d.xBairro?' - '+esc(d.xBairro):''}${d.CEP?' - CEP: '+esc(d.CEP):''}</div><div style="font-size:11px">${esc(D.cid(d).replace(' / ','-'))}${d.fone?' Fone: '+esc(d.fone):''}</div></div>
+   ${D.ped?`<div class="b" style="padding:6px 6px 2px;font-size:12px;border-top:1px solid #000;margin-top:4px">PEDIDO: ${esc(D.ped)}</div>`:''}
+   <div class="lbl" style="padding:3px 4px 0;border-top:${D.ped?'0':'1px solid #000'}">Informações Complementares:</div>
+   <div class="inf" style="font-size:10px;padding:3px 6px 6px">${D.cpl||'&nbsp;'}</div></div></div>`;
+}
+function dfVar(n){
+  const D=dfDados(n),{e,d}=D;
+  return `<div class="sfm var"><div class="ti">DANFE SIMPLIFICADO - VAREJO</div>
+   <div class="box c"><div class="b" style="font-size:9.5px">${D.nfe} n. ${String(+n.ide.nNF||0).padStart(9,'0')} &nbsp;Série: ${String(+n.ide.serie||0).padStart(3,'0')} &nbsp;Tipo ${D.nfe}: ${esc(D.tp)}</div></div>
+   <div class="box c" style="border-top:0"><b style="font-size:11px">${esc(e.xNome)}</b><div style="font-size:8px;line-height:1.25">CNPJ: ${fdoc(e.CNPJ||e.CPF)} IE: ${esc(e.IE||'')}<br>${esc(D.end(e))}<br>${esc(e.xBairro||'')}<br>${esc(e.xMun||'')}-${esc(e.UF||'')} Fone: ${esc(e.fone||'')}</div></div>
+   <div class="box" style="border-top:0;padding:3px 0 4px">${dfBarra(D.chv,40)}<div class="ck" style="font-size:9px">${esc(fch(D.chv))}</div><div class="c" style="font-size:8.5px">PROTOCOLO: ${esc(D.prot)}</div></div>
+   <div class="box" style="border-top:0"><div style="font-style:italic;font-size:8.5px">Produtos:</div><table><thead><tr><th>Código</th><th>Descrição</th><th class="r">Qtde</th><th>UN</th><th class="r">Vl Unit</th><th class="r">Vl Total</th></tr></thead><tbody>
+   ${n.itens.map(i=>`<tr><td>${esc(i.cProd)}</td><td>${esc(i.xProd)}</td><td class="r">${fq(i.qCom)}</td><td>${esc(i.uCom)}</td><td class="r">${f2(i.vUnCom)}</td><td class="r">${f2(i.vProd)}</td></tr>`).join('')}</tbody></table>
+   <div style="text-align:right;font-weight:700;border-top:1px solid #000;margin-top:3px;padding-top:2px">TOTAL R$ ${f2(D.T.vNF)}</div></div>
+   <div class="box" style="border-top:0"><div style="font-style:italic;font-size:8.5px">Destinatário:</div><div style="padding:3px 6px;font-size:10.5px"><b style="font-size:11.5px">${esc(d.xNome)}</b><br><b>CNPJ/CPF: ${fdoc(d.CNPJ||d.CPF||'')}</b>${d.IE?`<br><b>IE: ${esc(d.IE)}</b>`:''}<br>${esc(D.end(d))}${d.xBairro?', '+esc(d.xBairro):''}${d.CEP?' - CEP: '+esc(d.CEP):''}<br>${esc(D.cid(d).replace(' / ','-'))}${d.fone?' Fone: '+esc(d.fone):''}</div></div>
+   ${D.ped?`<div class="box b" style="border-top:0;font-size:12px;padding:6px">PEDIDO: ${esc(D.ped)}</div>`:''}
+   <div class="box" style="border-top:0"><div style="font-style:italic;font-size:8.5px">Informações Complementares:</div><div class="inf" style="font-size:9.5px;padding:2px 2px 4px">${D.cpl||'&nbsp;'}</div></div></div>`;
+}
+(function(){
+  const base=danfeHTML;
+  danfeHTML=function(n){
+    if(n&&(n.tipo==='NFE'||n.tipo==='NFCE')){const f=dfFmt();if(f==='a5')return dfA5(n);if(f==='etq')return dfEtq(n);if(f==='var')return dfVar(n)}
+    return base(n);
+  };
+  document.addEventListener('change',e=>{
+    if(e.target&&e.target.id==='dfmt'){S.dfmt=e.target.value;try{localStorage.setItem('nfelab-dfmt',S.dfmt)}catch(x){}render();if(S.sub==='danfe')applyZoom()}
+  });
+  const pdfBase=gerarPDF;
+  gerarPDF=async function(lista){
+    const f=dfFmt();
+    const L=(lista||[]).filter(d=>d.tipo==='NFE'||d.tipo==='NFCE');
+    if(f==='a4'||!L.length||L.length!==(lista||[]).filter(d=>d.tipo!=='RES').length)return pdfBase(lista);
+    const F=DF_FMT[f];toast('Gerando PDF…');
+    try{await loadScript(LIB.h2c);await loadScript(LIB.pdf)}catch(e){toast(e.message);return}
+    const {jsPDF}=window.jspdf;const st=$('#danfeStage');let pdf=null;
+    for(const d of L){
+      st.innerHTML=docHTML(d);
+      const el=st.firstElementChild;st.style.width=(F.px+40)+'px';
+      const canvas=await html2canvas(el,{scale:3,backgroundColor:'#ffffff',logging:false});
+      const w=F.w,h=F.h||Math.max(40,canvas.height*F.w/canvas.width);
+      if(!pdf)pdf=new jsPDF({unit:'mm',format:[w,h],orientation:h>w?'p':'l'});else pdf.addPage([w,h],h>w?'p':'l');
+      const ih=canvas.height*w/canvas.width;
+      pdf.addImage(canvas.toDataURL('image/jpeg',0.95),'JPEG',0,0,w,Math.min(ih,h));
+    }
+    st.innerHTML='';st.style.width='';
+    const s=sumario(L[0]);
+    await saveFile(L.length===1?`DANFE_${f==='a5'?'A5':f==='etq'?'etiqueta':'varejo'}_${s.num}${L[0].chave?'_'+L[0].chave:''}.pdf`:`danfe_${f}_${L.length}.pdf`,pdf.output('blob'));
+  };
 })();
 
 </script>
